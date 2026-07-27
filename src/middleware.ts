@@ -2,21 +2,24 @@ import { NextRequest, NextResponse } from 'next/server';
 import { PREFIXED_LOCALES, DEFAULT_LOCALE } from '@/lib/i18n';
 
 /**
- * Локаль-маршрутизация (схема «скрытая локаль по умолчанию»).
- *
+ * Локаль-маршрутизация (схема «скрытая локаль по умолчанию»):
  *  - /ua/*, /en/*  → проходят как есть (app/[lang]/* с lang=ua|en);
- *  - всё остальное → незаметно переписывается на /ru/* (URL в браузере
- *    НЕ меняется), чтобы существующие RU-URL оставались без префикса.
+ *  - /auth/*       → проходят как есть (route-обработчики вне [lang]);
+ *  - всё остальное → незаметно переписывается на /ru/* (URL не меняется).
  *
- * matcher исключает api, _next, статику и файлы с расширением (sitemap.xml,
- * robots.txt, og/*.jpg, images/*), поэтому переписываются только страницы.
+ * ВАЖНО: middleware намеренно СИНХРОННЫЙ и не делает сетевых вызовов.
+ * Раньше здесь вызывался `supabase.auth.getUser()` для refresh сессии, но при
+ * недоступном Supabase (проект удалён/на паузе/сетевой сбой) этот вызов висел
+ * до лимита Vercel и обрывал КАЖДУЮ страницу с 504 MIDDLEWARE_INVOCATION_TIMEOUT.
+ * Refresh сессии должен жить в route-хендлерах/клиентском коде, а не
+ * блокировать рендер всего сайта. Не возвращать сюда сетевые вызовы.
  */
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const seg = pathname.split('/')[1] ?? '';
 
-  // Префиксные локали — отдаём как есть.
-  if ((PREFIXED_LOCALES as readonly string[]).includes(seg)) {
+  // Префиксные локали и /auth/* — отдаём как есть.
+  if ((PREFIXED_LOCALES as readonly string[]).includes(seg) || seg === 'auth') {
     return NextResponse.next();
   }
 
