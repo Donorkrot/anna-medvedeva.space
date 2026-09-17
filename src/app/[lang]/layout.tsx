@@ -4,6 +4,8 @@ import Script from "next/script";
 import "../globals.css";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import Header from "@/components/Header";
+import ChatWidget from "@/components/ChatWidget";
+import OutboundTracker from "@/components/OutboundTracker";
 import { SITE, absUrl, altLanguages, canonicalFor } from "@/lib/seo";
 import { LOCALES, HTML_LANG, OG_LOCALE } from "@/lib/i18n";
 import type { Lang } from "@/lib/translations";
@@ -171,7 +173,7 @@ export default function RootLayout({
             without depending on viewport-meta tricks. */}
       </head>
       <body>
-        <LanguageProvider lang={lang}><Header />{children}</LanguageProvider>
+        <LanguageProvider lang={lang}><Header />{children}<ChatWidget /><OutboundTracker /></LanguageProvider>
 
         {/* Google Analytics 4 (gtag.js) */}
         <Script

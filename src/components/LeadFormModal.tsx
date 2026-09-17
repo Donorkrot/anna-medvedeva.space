@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from '@/components/LanguageProvider';
 import { localizePath } from '@/lib/i18n';
 import { isValidPhone } from '@/lib/phone';
+import { track } from '@/lib/analytics';
 
 interface LeadFormModalProps {
   open: boolean;
@@ -45,6 +46,9 @@ export default function LeadFormModal({ open, onClose, source = 'first-stage', t
   // Reset state when reopened
   useEffect(() => {
     if (open) {
+      // Верх воронки: сколько людей вообще открыли форму. Пара
+      // lead_form_open → generate_lead показывает, где форма отпугивает.
+      track('lead_form_open', { lead_source: source, lead_topic: topic, language: lang });
       setStatus('idle');
       setErrorMsg('');
       setMessage('');
@@ -52,7 +56,7 @@ export default function LeadFormModal({ open, onClose, source = 'first-stage', t
       setTgNick('');
       setAgreed(false);
     }
-  }, [open]);
+  }, [open, source, topic, lang]);
 
   if (!open) return null;
 
@@ -61,21 +65,25 @@ export default function LeadFormModal({ open, onClose, source = 'first-stage', t
     if (!name.trim() || !phone.trim()) {
       setErrorMsg(tr('lead_form_error_required'));
       setStatus('error');
+      track('lead_form_invalid', { reason: 'required', lead_source: source });
       return;
     }
     if (!isValidPhone(phone)) {
       setErrorMsg(tr('lead_form_error_phone'));
       setStatus('error');
+      track('lead_form_invalid', { reason: 'phone', lead_source: source });
       return;
     }
     if (!messenger) {
       setErrorMsg(tr('lead_form_error_messenger'));
       setStatus('error');
+      track('lead_form_invalid', { reason: 'messenger', lead_source: source });
       return;
     }
     if (!agreed) {
       setErrorMsg(tr('lead_form_error_consent'));
       setStatus('error');
+      track('lead_form_invalid', { reason: 'consent', lead_source: source });
       return;
     }
     setStatus('submitting');
@@ -96,6 +104,14 @@ export default function LeadFormModal({ open, onClose, source = 'first-stage', t
       });
       if (!res.ok) throw new Error('Submit failed');
       setStatus('success');
+      // `generate_lead` — стандартное событие GA4: его можно отметить ключевым
+      // без описания параметров вручную.
+      track('generate_lead', {
+        lead_source: source,
+        lead_topic: topic,
+        messenger,
+        language: lang,
+      });
       setName('');
       setPhone('');
       setMessenger('');
@@ -103,6 +119,9 @@ export default function LeadFormModal({ open, onClose, source = 'first-stage', t
     } catch {
       setErrorMsg(tr('lead_form_error_network'));
       setStatus('error');
+      // Заявка не дошла до сервера — такие случаи не видны в Telegram-бота,
+      // и без события мы бы о них не узнали вовсе.
+      track('lead_form_failed', { lead_source: source });
     }
   };
 

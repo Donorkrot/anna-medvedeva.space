@@ -147,14 +147,10 @@ export default function AboutPage() {
                   <p>{tr('about_a2_r1')}</p>
                   <p className="a2-d-text__sep" aria-hidden="true" />
                   <p>{tr('about_a2_r2')}</p>
+                  <p className="a2-d-text__sep" aria-hidden="true" />
                   <p>{tr('about_a2_r3')}</p>
                   <p className="a2-d-text__sep" aria-hidden="true" />
                   <p>{tr('about_a2_r4')}</p>
-                  <p>{tr('about_a2_r4b')}</p>
-                  <p>{tr('about_a2_r4c')}</p>
-                  <p className="a2-d-text__sep" aria-hidden="true" />
-                  <p>{tr('about_a2_r5')}</p>
-                  <p>{tr('about_a2_r5b')}</p>
                 </div>
               </div>
 
@@ -164,9 +160,10 @@ export default function AboutPage() {
                   <Image src="/images/about/a2-m-bg.jpg" alt="" fill sizes="100vw" quality={90} />
                 </div>
                 <h2 className="a2-m-title">
-                  {tr('about_a2_title').split(' → ')[0]}
+                  {/* 2 строки: «Мой путь» / «в тотальную честность» */}
+                  {tr('about_a2_title').split(' ').slice(0, 2).join(' ')}
                   <br aria-hidden="true" />
-                  {tr('about_a2_title').split(' → ')[1]}
+                  {tr('about_a2_title').split(' ').slice(2).join(' ')}
                 </h2>
                 <div className="a2-m-cards">
                   <div className="a2-m-card a2-m-card--1">
@@ -192,14 +189,10 @@ export default function AboutPage() {
                   <p>{tr('about_a2_r1')}</p>
                   <p className="a2-m-text__sep" aria-hidden="true" />
                   <p>{tr('about_a2_r2')}</p>
+                  <p className="a2-m-text__sep" aria-hidden="true" />
                   <p>{tr('about_a2_r3')}</p>
                   <p className="a2-m-text__sep" aria-hidden="true" />
                   <p>{tr('about_a2_r4')}</p>
-                  <p>{tr('about_a2_r4b')}</p>
-                  <p>{tr('about_a2_r4c')}</p>
-                  <p className="a2-m-text__sep" aria-hidden="true" />
-                  <p>{tr('about_a2_r5')}</p>
-                  <p>{tr('about_a2_r5b')}</p>
                 </div>
               </div>
             </>
@@ -213,7 +206,6 @@ export default function AboutPage() {
                 <h2 className="a3-d-title">{tr('about_a3_title')}</h2>
                 <div className="a3-d-text">
                   <p>{tr('about_a3_p1')}</p>
-                  <p>{tr('about_a3_p1b')}</p>
                   <p className="a3-d-text__sep" aria-hidden="true" />
                   <p>{tr('about_a3_p2')}</p>
                   <p className="a3-d-text__sep" aria-hidden="true" />
@@ -232,7 +224,6 @@ export default function AboutPage() {
                 </h2>
                 <div className="a3-m-text">
                   <p>{tr('about_a3_p1')}</p>
-                  <p>{tr('about_a3_p1b')}</p>
                   <p className="a3-m-text__sep" aria-hidden="true" />
                   <p>{tr('about_a3_p2')}</p>
                   <p className="a3-m-text__sep" aria-hidden="true" />
@@ -438,14 +429,10 @@ export default function AboutPage() {
                 <h2 className="a8-d-title">{tr('about_a8_title')}</h2>
                 <div className="a8-d-text a8-d-text--1">
                   <p>{tr('about_a8_p1')}</p>
-                  <p>{tr('about_a8_p1b')}</p>
                   <p className="a8-d-text__sep" aria-hidden="true" />
                   <p>{tr('about_a8_p2')}</p>
-                </div>
-                <div className="a8-d-text a8-d-text--2">
-                  <p>{tr('about_a8_p3')}</p>
                   <p className="a8-d-text__sep" aria-hidden="true" />
-                  <p>{tr('about_a8_p3b')}</p>
+                  <p>{tr('about_a8_p3')}</p>
                 </div>
                 <span className="a8-d-d a8-d-d--ekol">{tr('about_a8_d1')}</span>
                 <span className="a8-d-d a8-d-d--bere">{tr('about_a8_d4')}</span>
@@ -464,14 +451,10 @@ export default function AboutPage() {
                 <h2 className="a8-m-title">{tr('about_a8_title')}</h2>
                 <div className="a8-m-text a8-m-text--1">
                   <p>{tr('about_a8_p1')}</p>
-                  <p>{tr('about_a8_p1b')}</p>
                   <p className="a8-m-text__sep" aria-hidden="true" />
                   <p>{tr('about_a8_p2')}</p>
-                </div>
-                <div className="a8-m-text a8-m-text--2">
-                  <p>{tr('about_a8_p3')}</p>
                   <p className="a8-m-text__sep" aria-hidden="true" />
-                  <p>{tr('about_a8_p3b')}</p>
+                  <p>{tr('about_a8_p3')}</p>
                 </div>
                 <span className="a8-m-d a8-m-d--ekol">{tr('about_a8_d1')}</span>
                 <span className="a8-m-d a8-m-d--bere">{tr('about_a8_d4')}</span>
@@ -528,7 +511,6 @@ export default function AboutPage() {
                   <p>{tr('about_a6_p1')}</p>
                   <p className="a6-d-text__sep" aria-hidden="true" />
                   <p>{tr('about_a6_p2')}</p>
-                  <p>{tr('about_a6_p2b')}</p>
                 </div>
               </div>
               {/* Mobile a6 «Книга» — Figma 1:2420, 375×1560 */}
@@ -541,7 +523,6 @@ export default function AboutPage() {
                   <p>{tr('about_a6_p1')}</p>
                   <p className="a6-m-text__sep" aria-hidden="true" />
                   <p>{tr('about_a6_p2')}</p>
-                  <p>{tr('about_a6_p2b')}</p>
                 </div>
               </div>
             </>
@@ -584,7 +565,7 @@ export default function AboutPage() {
 
           {/* a5 — "Подробнее о методе" button */}
           {i === 4 && (
-            <a href={localizePath('/method', lang)} className="about-btn-method">
+            <a href={localizePath('/reality-dna-method', lang)} className="about-btn-method">
               <span>{tr('about_btn_method')}</span>
             </a>
           )}

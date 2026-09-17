@@ -4,11 +4,12 @@ import Link from 'next/link';
 import { useTranslation } from '@/components/LanguageProvider';
 import { localizePath } from '@/lib/i18n';
 
-const CTA_HREF = 'https://t.me/medvedieva_anna';
+const CTA_HREF = 'https://anna-medvedeva.store';
 
 export default function ProgramsSection() {
   const { tr, lang } = useTranslation();
   const ACADEMY_HREF = localizePath('/academy', lang);
+  const MENTORSHIP_HREF = localizePath('/mentorship', lang);
 
   return (
     <section id="s11" className="section s11-figma">
@@ -39,7 +40,7 @@ export default function ProgramsSection() {
           <h3 className="s11-card__title">{tr('s11_c3_title')}</h3>
           <p className="s11-card__body">{tr('s11_c3_body')}</p>
           <p className="s11-card__sub">{tr('s11_c3_sub')}</p>
-          <a href={CTA_HREF} target="_blank" rel="noopener noreferrer" className="s11-btn"><span>{tr('s11_btn')}</span></a>
+          <Link href={MENTORSHIP_HREF} className="s11-btn"><span>{tr('s11_btn')}</span></Link>
         </article>
       </div>
 
@@ -91,9 +92,9 @@ export default function ProgramsSection() {
             <p className="s11-m-card-title">{tr('s11_c3_title')}</p>
             <p className="s11-m-card-body">{tr('s11_c3_body')}</p>
             <p className="s11-m-card-sub">{tr('s11_c3_sub')}</p>
-            <a href={CTA_HREF} target="_blank" rel="noopener noreferrer" className="s11-m-btn">
+            <Link href={MENTORSHIP_HREF} className="s11-m-btn">
               <span>{tr('s11_btn')}</span>
-            </a>
+            </Link>
           </div>
 
         </div>

@@ -5,6 +5,7 @@ import { useTranslation } from '@/components/LanguageProvider';
 import { localizePath } from '@/lib/i18n';
 import type { TranslationKey } from '@/lib/translations';
 import Footer from '@/components/Footer';
+import FAQSection from '@/components/FAQSection';
 import LeadFormModal from '@/components/LeadFormModal';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { CourseJsonLd } from '@/components/JsonLd';
@@ -587,6 +588,18 @@ export default function AcademyPage() {
           </div>
         </div>
       </section>
+
+      <FAQSection items={[
+        { q: tr('acad_faq_q1'), a: tr('acad_faq_a1') },
+        { q: tr('acad_faq_q2'), a: tr('acad_faq_a2') },
+        { q: tr('acad_faq_q3'), a: tr('acad_faq_a3') },
+        { q: tr('acad_faq_q4'), a: tr('acad_faq_a4') },
+        { q: tr('acad_faq_q5'), a: tr('acad_faq_a5') },
+        { q: tr('acad_faq_q6'), a: tr('acad_faq_a6') },
+        { q: tr('acad_faq_q7'), a: tr('acad_faq_a7') },
+        { q: tr('acad_faq_q8'), a: tr('acad_faq_a8') },
+        { q: tr('acad_faq_q9'), a: tr('acad_faq_a9') },
+      ]} />
 
       <Footer />
 

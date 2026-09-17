@@ -1,24 +1,22 @@
 'use client';
 import { useEffect } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslation } from '@/components/LanguageProvider';
 import { localizePath } from '@/lib/i18n';
-import { useAuth } from '@/lib/auth';
 
 interface SideMenuProps {
   open: boolean;
   onClose: () => void;
-  /** Открыть модалку входа/регистрации (передаётся из Header). */
-  onLogin: () => void;
 }
 
 const PAGE_ITEMS = [
   { key: 'menu_home',          href: '/' },
-  { key: 'menu_academy',       href: '/academy' },
+  { key: 'menu_method',        href: '/reality-dna-method' },
   { key: 's7_btn2',            href: '/about' },
+  { key: 'menu_academy',       href: '/academy' },
   { key: 'menu_consultations', href: '/consultation' },
   { key: 'menu_first_stage',   href: '/first-stage' },
+  { key: 'menu_mentorship',    href: '/mentorship' },
 ] as const;
 
 const SOCIAL_LINKS = {
@@ -27,9 +25,8 @@ const SOCIAL_LINKS = {
   telegram:  'https://t.me/wayofsoulanna',
 } as const;
 
-export default function SideMenu({ open, onClose, onLogin }: SideMenuProps) {
+export default function SideMenu({ open, onClose }: SideMenuProps) {
   const { tr, lang } = useTranslation();
-  const { user } = useAuth();
 
   // Close on Escape
   useEffect(() => {
@@ -64,9 +61,8 @@ export default function SideMenu({ open, onClose, onLogin }: SideMenuProps) {
           </svg>
         </button>
 
-        {/* Logo */}
+        {/* Название (логотип-картинка убран) */}
         <div className="sidemenu-logo">
-          <Image src="/images/icons/DNA.png" alt="Reality DNA" width={52} height={36} style={{ width: 'auto', height: 'auto' }} />
           <span className="sidemenu-logo-text">REALITY DNA</span>
         </div>
 
@@ -105,27 +101,6 @@ export default function SideMenu({ open, onClose, onLogin }: SideMenuProps) {
             </svg>
           </a>
         </div>
-
-        {/* Вход/Регистрация — если пользователь уже вошёл, ведём в личный
-            кабинет; иначе открываем модалку авторизации. */}
-        {user ? (
-          <Link
-            href={localizePath('/account', lang)}
-            className="sidemenu-cta"
-            style={{ marginTop: 0 }}
-            onClick={onClose}
-          >
-            {tr('nav_account')}
-          </Link>
-        ) : (
-          <button
-            className="sidemenu-cta"
-            style={{ marginTop: 0 }}
-            onClick={() => { onClose(); onLogin(); }}
-          >
-            {tr('nav_login')}
-          </button>
-        )}
 
       </aside>
     </>

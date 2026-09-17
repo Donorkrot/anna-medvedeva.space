@@ -9,6 +9,7 @@ import DNASection from "@/components/DNASection";
 import ArchetypesSection from "@/components/ArchetypesSection";
 import UnitySection from "@/components/UnitySection";
 import ProgramsSection from "@/components/ProgramsSection";
+import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import { HomeJsonLd } from "@/components/JsonLd";
 import type { Lang } from "@/lib/translations";
@@ -31,6 +32,7 @@ export default function Home({ params }: { params: { lang: Lang } }) {
       <ArchetypesSection />
       <UnitySection />
       <ProgramsSection />
+      <FAQSection />
       <Footer />
     </main>
   );

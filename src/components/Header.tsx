@@ -3,8 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslation } from '@/components/LanguageProvider';
-import { localizePath } from '@/lib/i18n';
-import AuthModal from '@/components/AuthModal';
+import { localizePath, stripLocale } from '@/lib/i18n';
 import SideMenu from '@/components/SideMenu';
 import type { Lang } from '@/lib/translations';
 
@@ -12,9 +11,12 @@ export default function Header() {
   const { lang, setLang, tr } = useTranslation();
   const pathname = usePathname();
   const isHome = pathname === '/';
+  /** /links — навигационная страница («таплинк»): там шапка урезана по просьбе
+   *  заказчика — без бургер-меню, логотип некликабельный (уводить со страницы
+   *  должны только кнопки самой страницы). */
+  const isLinksPage = stripLocale(pathname).path === '/links';
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [authOpen, setAuthOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
@@ -106,9 +108,15 @@ export default function Header() {
   return (
     <>
       <header className={`site-header${scrolled ? ' scrolled' : ''}${hidden ? ' hidden' : ''}${isHome ? ' site-header--home' : ''}`}>
-        <Link href={localizePath('/', lang)} className="header-logo">
-          <span className="header-logo-text">REALITY DNA</span>
-        </Link>
+        {isLinksPage ? (
+          <span className="header-logo header-logo--static">
+            <span className="header-logo-text">REALITY DNA</span>
+          </span>
+        ) : (
+          <Link href={localizePath('/', lang)} className="header-logo">
+            <span className="header-logo-text">REALITY DNA</span>
+          </Link>
+        )}
 
         <div className="header-right">
           {/* Переключатель языка — компактный дропдаун: глобус + текущий код,
@@ -152,14 +160,16 @@ export default function Header() {
             )}
           </div>
 
-          {/* Hamburger / burger menu */}
-          <button
-            className="header-burger"
-            onClick={() => setMenuOpen(true)}
-            aria-label={tr('a11y_menu')}
-          >
-            <span /><span /><span />
-          </button>
+          {/* Hamburger / burger menu (на /links не выводится) */}
+          {!isLinksPage && (
+            <button
+              className="header-burger"
+              onClick={() => setMenuOpen(true)}
+              aria-label={tr('a11y_menu')}
+            >
+              <span /><span /><span />
+            </button>
+          )}
 
           <Link
             href={localizePath('/consultation', lang)}
@@ -170,12 +180,9 @@ export default function Header() {
         </div>
       </header>
 
-      <SideMenu
-        open={menuOpen}
-        onClose={() => setMenuOpen(false)}
-        onLogin={() => setAuthOpen(true)}
-      />
-      <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
+      {!isLinksPage && (
+        <SideMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+      )}
     </>
   );
 }

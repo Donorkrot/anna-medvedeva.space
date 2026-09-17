@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { useTranslation } from '@/components/LanguageProvider';
 import Footer from '@/components/Footer';
+import FAQSection from '@/components/FAQSection';
 import LeadFormModal from '@/components/LeadFormModal';
 import MattersEnergy from '@/components/MattersEnergy';
 import ReviewsMarquee from '@/components/ReviewsMarquee';
@@ -543,7 +544,11 @@ export default function FirstStagePage() {
         </div>
         <div className="first-enroll-content">
           <div className="first-enroll-text">
-            <h2 className="first-enroll-title">{tr('s12_fs_academy')}</h2>
+            <h2 className="first-enroll-title">
+              {/* Десктоп — одна строка; мобилка — свой текст в 2 строки */}
+              <span className="first-enroll-title-d">{tr('s12_fs_academy')}</span>
+              <span className="first-enroll-title-m">{tr('s12_fs_academy_m')}</span>
+            </h2>
             <p className="first-enroll-sub">
               {tr('s12_fs_cohorts')}
               <br />
@@ -557,6 +562,20 @@ export default function FirstStagePage() {
           <p className="first-enroll-note">{tr('s12_fs_note')}</p>
         </div>
       </section>
+
+      <FAQSection noImage items={[
+        { q: tr('fs_faq_q1'), a: tr('fs_faq_a1') },
+        { q: tr('fs_faq_q2'), a: tr('fs_faq_a2') },
+        { q: tr('fs_faq_q11'), a: tr('fs_faq_a11') },
+        { q: tr('fs_faq_q3'), a: tr('fs_faq_a3') },
+        { q: tr('fs_faq_q4'), a: tr('fs_faq_a4') },
+        { q: tr('fs_faq_q5'), a: tr('fs_faq_a5') },
+        { q: tr('fs_faq_q6'), a: tr('fs_faq_a6') },
+        { q: tr('fs_faq_q7'), a: tr('fs_faq_a7') },
+        { q: tr('fs_faq_q8'), a: tr('fs_faq_a8') },
+        { q: tr('fs_faq_q9'), a: tr('fs_faq_a9') },
+        { q: tr('fs_faq_q10'), a: tr('fs_faq_a10') },
+      ]} />
 
       <Footer onApply={() => setLeadOpen(true)} />
 

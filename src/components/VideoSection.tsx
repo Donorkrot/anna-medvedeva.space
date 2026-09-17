@@ -1,6 +1,7 @@
 'use client';
 import Image from 'next/image';
 import { useTranslation } from '@/components/LanguageProvider';
+import { localizePath } from '@/lib/i18n';
 import { bgDesktop } from '@/lib/imagePaths';
 import LiteYouTube from '@/components/LiteYouTube';
 
@@ -17,11 +18,7 @@ export default function VideoSection() {
 
       <div className="s6-gradient desktop-only" aria-hidden="true" />
 
-      <a
-        href="#s3"
-        className="s6-btn desktop-only"
-        onClick={e => { e.preventDefault(); document.querySelector('#s3')?.scrollIntoView({ behavior: 'smooth' }); }}
-      >
+      <a href={localizePath('/reality-dna-method', lang)} className="s6-btn desktop-only">
         <span className="s6-btn__label">{tr('s6_btn')}</span>
       </a>
 
@@ -52,11 +49,7 @@ export default function VideoSection() {
         </div>
 
         {/* Button "Метод" — x:30 y:223 w:315 h:47 r:10 (Figma node 1:217) */}
-        <a
-          href="#s3"
-          className="s6-m-btn"
-          onClick={e => { e.preventDefault(); document.querySelector('#s3')?.scrollIntoView({ behavior: 'smooth' }); }}
-        >
+        <a href={localizePath('/reality-dna-method', lang)} className="s6-m-btn">
           <span>{tr('s6_btn')}</span>
         </a>
 

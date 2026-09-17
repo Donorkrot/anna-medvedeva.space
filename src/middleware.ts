@@ -4,22 +4,19 @@ import { PREFIXED_LOCALES, DEFAULT_LOCALE } from '@/lib/i18n';
 /**
  * Локаль-маршрутизация (схема «скрытая локаль по умолчанию»):
  *  - /ua/*, /en/*  → проходят как есть (app/[lang]/* с lang=ua|en);
- *  - /auth/*       → проходят как есть (route-обработчики вне [lang]);
  *  - всё остальное → незаметно переписывается на /ru/* (URL не меняется).
  *
  * ВАЖНО: middleware намеренно СИНХРОННЫЙ и не делает сетевых вызовов.
- * Раньше здесь вызывался `supabase.auth.getUser()` для refresh сессии, но при
- * недоступном Supabase (проект удалён/на паузе/сетевой сбой) этот вызов висел
- * до лимита Vercel и обрывал КАЖДУЮ страницу с 504 MIDDLEWARE_INVOCATION_TIMEOUT.
- * Refresh сессии должен жить в route-хендлерах/клиентском коде, а не
- * блокировать рендер всего сайта. Не возвращать сюда сетевые вызовы.
+ * Однажды здесь стоял сетевой вызов авторизации — при недоступном бэкенде он
+ * висел до лимита Vercel и обрывал КАЖДУЮ страницу с 504
+ * MIDDLEWARE_INVOCATION_TIMEOUT. Не добавлять сюда сетевые вызовы.
  */
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const seg = pathname.split('/')[1] ?? '';
 
-  // Префиксные локали и /auth/* — отдаём как есть.
-  if ((PREFIXED_LOCALES as readonly string[]).includes(seg) || seg === 'auth') {
+  // Префиксные локали — отдаём как есть.
+  if ((PREFIXED_LOCALES as readonly string[]).includes(seg)) {
     return NextResponse.next();
   }
 

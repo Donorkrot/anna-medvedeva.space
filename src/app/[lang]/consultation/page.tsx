@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import LeadFormModal from '@/components/LeadFormModal';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { ConsultationServiceJsonLd } from '@/components/JsonLd';
+import FAQSection from '@/components/FAQSection';
 
 const ASSET_VERSION = 'r-' + 'a8f3d2e9b';
 const v = (p: string) => `${p}?v=${ASSET_VERSION}`;
@@ -271,6 +272,21 @@ export default function ConsultationPage() {
           )}
         </section>
       ))}
+      <FAQSection
+        noImage
+        className="faq-section--black"
+        items={[
+          { q: tr('cons_faq_q1'), a: tr('cons_faq_a1') },
+          { q: tr('cons_faq_q2'), a: tr('cons_faq_a2') },
+          { q: tr('cons_faq_q3'), a: tr('cons_faq_a3') },
+          { q: tr('cons_faq_q4'), a: tr('cons_faq_a4') },
+          { q: tr('cons_faq_q5'), a: tr('cons_faq_a5') },
+          { q: tr('cons_faq_q6'), a: tr('cons_faq_a6') },
+          { q: tr('cons_faq_q7'), a: tr('cons_faq_a7') },
+          { q: tr('cons_faq_q8'), a: tr('cons_faq_a8') },
+          { q: tr('cons_faq_q9'), a: tr('cons_faq_a9') },
+        ]}
+      />
       <LeadFormModal open={leadOpen} onClose={() => setLeadOpen(false)} source={leadSource} topic={leadTopic} />
       <Footer />
     </main>
