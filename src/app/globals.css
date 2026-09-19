@@ -18885,8 +18885,9 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   align-items: center;
   min-height: 100vh;
   min-height: 100dvh;
-  /* сверху — запас под фиксированную шапку (56px мобилка / 72px десктоп) */
-  padding: 88px 20px 40px;
+  /* сверху — запас под фиксированную шапку (56px мобилка / 72px десктоп);
+     держим его небольшим, чтобы фото не проваливалось вниз экрана */
+  padding: 74px 20px 40px;
   /* базовый тон — на случай, если картинка ещё не загрузилась */
   background-color: #e4d9c9;
 }
@@ -18933,8 +18934,8 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 
 .tl-avatar {
   position: relative;
-  width: 128px;
-  height: 128px;
+  width: 152px;
+  height: 152px;
   margin: 0 auto 18px;
   border-radius: 50%;
   overflow: hidden;
@@ -19144,7 +19145,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 
 /* ——— десктоп/планшет ——— */
 @media (min-width: 769px) {
-  .tl { padding: 116px 24px 56px; }
+  .tl { padding: 100px 24px 56px; }
   /* на широком экране — исходный горизонтальный кадр, вертикальный кроп там
      растянулся бы и потерял узор */
   .tl::before {
@@ -19152,7 +19153,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
       linear-gradient(180deg, rgba(118, 90, 52, 0.18) 0%, rgba(104, 78, 44, 0.28) 100%),
       url('/images/backgrounds/links-bg-v2.jpg');
   }
-  .tl-avatar { width: 124px; height: 124px; margin-bottom: 18px; }
+  .tl-avatar { width: 168px; height: 168px; margin-bottom: 20px; }
   .tl-btn { min-height: 60px; padding: 15px 20px; font-size: 16px; }
   .tl-group + .tl-group { margin-top: 30px; }
 }

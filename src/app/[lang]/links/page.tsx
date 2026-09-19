@@ -167,10 +167,10 @@ export default function LinksPage() {
         <header className="tl-head">
           <div className="tl-avatar">
             <Image
-              src="/images/content/anna-avatar-v3.jpg"
+              src="/images/content/anna-avatar-v4.jpg"
               alt="Анна Медведева"
               fill
-              sizes="160px"
+              sizes="200px"
               quality={95}
               priority
               style={{ objectFit: 'cover' }}
