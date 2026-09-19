@@ -15,9 +15,17 @@ import type { TranslationKey } from '@/lib/translations';
  * нет, всё резиновое (flex + clamp), поэтому список одинаково корректен на
  * 320, 375, 430 и на десктопе без vw-пересчёта под базу 375.
  *
+ * Иерархия (иначе 13 одинаковых карточек читаются как реестр):
+ *   1. книга — акцентная карточка с двумя действиями (читать / слушать);
+ *   2. обычные карточки разделов со значком площадки;
+ *   3. тёмная кнопка связи перед соцсетями.
+ *
  * Юридические страницы (/privacy, /offer) намеренно не выводятся — они
  * доступны из футера сайта.
  */
+
+/** Площадка, куда ведёт ссылка: её значок рисуется слева в карточке. */
+type IconName = 'drive' | 'telegram' | 'youtube' | 'store' | 'site';
 
 type Item = {
   key: TranslationKey;
@@ -25,32 +33,35 @@ type Item = {
   href?: string;
   /** Внешняя ссылка — открывается в новой вкладке. */
   url?: string;
+  icon: IconName;
 };
 
-/** Книга и аудиокнига — главный бесплатный вход в метод. */
-const BOOK: Item[] = [
-  { key: 'links_book_read', url: 'https://drive.google.com/drive/folders/1V5KF6JG-TGjbRFOk_Y0n7wxdmd0SG49V' },
-  { key: 'links_book_listen', url: 'https://t.me/+VvkBk9x7J6cxNWQ6' },
+const BOOK_URL = 'https://drive.google.com/drive/folders/1V5KF6JG-TGjbRFOk_Y0n7wxdmd0SG49V';
+const AUDIOBOOK_URL = 'https://t.me/+VvkBk9x7J6cxNWQ6';
+const WRITE_URL = 'https://t.me/medvedieva_anna';
+
+/** Платные материалы — магазин записей курсов и расстановок. */
+const PAID: Item[] = [
+  { key: 'links_store', url: 'https://anna-medvedeva.store', icon: 'store' },
 ];
 
 /** Разделы сайта (без /privacy и /offer — они живут в футере).
  *  Порядок задан заказчиком — не пересортировывать. */
 const SITE_PAGES: Item[] = [
-  { key: 'links_academy', href: '/academy' },
-  { key: 'links_first_stage', href: '/first-stage' },
-  { key: 'links_about', href: '/about' },
-  { key: 'links_method', href: '/reality-dna-method' },
-  { key: 'links_mentorship', href: '/mentorship' },
-  { key: 'links_consultation', href: '/consultation' },
-  { key: 'links_home', href: '/' },
+  { key: 'links_academy', href: '/academy', icon: 'site' },
+  { key: 'links_first_stage', href: '/first-stage', icon: 'site' },
+  { key: 'links_mentorship', href: '/mentorship', icon: 'site' },
+  { key: 'links_consultation', href: '/consultation', icon: 'site' },
+  { key: 'links_home', href: '/', icon: 'site' },
+  { key: 'links_method', href: '/reality-dna-method', icon: 'site' },
+  { key: 'links_about', href: '/about', icon: 'site' },
 ];
 
-/** Внешние площадки: YouTube, магазин записей, Telegram-сообщества. */
+/** Внешние площадки: YouTube и Telegram-сообщества. */
 const COMMUNITY: Item[] = [
-  { key: 'links_youtube', url: 'https://www.youtube.com/playlist?list=PLUN2ypslFjMYiVH537Q-jvibMh7f2mckE' },
-  { key: 'links_store', url: 'https://anna-medvedeva.store' },
-  { key: 'links_tg_one', url: 'https://t.me/+317LqWEcuXw3MzIy' },
-  { key: 'links_tg_transition', url: 'https://t.me/+Kjmb9UNDaNtmODAy' },
+  { key: 'links_youtube', url: 'https://www.youtube.com/playlist?list=PLUN2ypslFjMYiVH537Q-jvibMh7f2mckE', icon: 'youtube' },
+  { key: 'links_tg_one', url: 'https://t.me/+317LqWEcuXw3MzIy', icon: 'telegram' },
+  { key: 'links_tg_transition', url: 'https://t.me/+Kjmb9UNDaNtmODAy', icon: 'telegram' },
 ];
 
 const SOCIALS = {
@@ -58,6 +69,50 @@ const SOCIALS = {
   youtube: 'https://www.youtube.com/@medvedievaanna',
   telegram: 'https://t.me/wayofsoulanna',
 } as const;
+
+/** Значок площадки — подсказывает, уведёт ссылка со страницы или нет. */
+function PlatformIcon({ name }: { name: IconName }) {
+  const stroke = {
+    stroke: 'currentColor',
+    strokeWidth: 1.5,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+  };
+  return (
+    <span className="tl-btn__icon" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        {name === 'drive' && (
+          <>
+            <path d="M4.5 5.5A1.5 1.5 0 0 1 6 4h8.5L19.5 9v9.5A1.5 1.5 0 0 1 18 20H6a1.5 1.5 0 0 1-1.5-1.5v-13Z" {...stroke} />
+            <path d="M14 4v5h5M8 12.5h7M8 16h5" {...stroke} />
+          </>
+        )}
+        {name === 'telegram' && (
+          <path d="M21.5 4.5 2.8 11.2l5.6 1.9M21.5 4.5 9.4 13.6m0 0 .4 5.6 3-3.2M9.4 13.6l6 4.5 6.1-13.6" {...stroke} />
+        )}
+        {name === 'youtube' && (
+          <>
+            <rect x="2.5" y="5.5" width="19" height="13" rx="3.5" {...stroke} />
+            <path d="M10.2 9.4 15 12l-4.8 2.6V9.4Z" fill="currentColor" />
+          </>
+        )}
+        {name === 'store' && (
+          <>
+            <path d="M4.8 8h14.4l-1 11.4a1.5 1.5 0 0 1-1.5 1.35H7.3a1.5 1.5 0 0 1-1.5-1.35L4.8 8Z" {...stroke} />
+            <path d="M9 8V6.5a3 3 0 1 1 6 0V8" {...stroke} />
+          </>
+        )}
+        {name === 'site' && (
+          <>
+            <circle cx="12" cy="12" r="8.5" {...stroke} />
+            <path d="M3.5 12h17" {...stroke} />
+            <path d="M12 3.5c2.2 2.3 3.4 5.3 3.4 8.5S14.2 18.2 12 20.5c-2.2-2.3-3.4-5.3-3.4-8.5S9.8 5.8 12 3.5Z" {...stroke} />
+          </>
+        )}
+      </svg>
+    </span>
+  );
+}
 
 /** Стрелка в кнопке: «↗» для внешних ссылок, «→» для внутренних. */
 function Arrow({ external }: { external: boolean }) {
@@ -89,11 +144,13 @@ export default function LinksPage() {
           <li key={item.key}>
             {item.url ? (
               <a className="tl-btn" href={item.url} target="_blank" rel="noopener noreferrer">
+                <PlatformIcon name={item.icon} />
                 <span className="tl-btn__text">{tr(item.key)}</span>
                 <Arrow external />
               </a>
             ) : (
               <Link className="tl-btn" href={localizePath(item.href as string, lang)}>
+                <PlatformIcon name={item.icon} />
                 <span className="tl-btn__text">{tr(item.key)}</span>
                 <Arrow external={false} />
               </Link>
@@ -113,7 +170,7 @@ export default function LinksPage() {
               src="/images/content/anna-avatar-v3.jpg"
               alt="Анна Медведева"
               fill
-              sizes="128px"
+              sizes="160px"
               quality={95}
               priority
               style={{ objectFit: 'cover' }}
@@ -123,28 +180,60 @@ export default function LinksPage() {
             <span>{tr('links_title_1')}</span>
             <span>{tr('links_title_2')}</span>
           </h1>
+          <p className="tl-tagline">{tr('links_tagline')}</p>
         </header>
 
-        {renderGroup('links_group_book', BOOK)}
+        {/* Книга — главный бесплатный вход: одна акцентная карточка вместо двух
+            равнозначных кнопок, формат выбирается действием внутри неё. */}
+        <section className="tl-group">
+          <h2 className="tl-group__title">{tr('links_group_book')}</h2>
+          <div className="tl-book">
+            <div className="tl-book__head">
+              <PlatformIcon name="drive" />
+              <p className="tl-book__title">
+                {tr('links_book_card')}
+                <span className="tl-book__note">{tr('links_book_card_note')}</span>
+              </p>
+            </div>
+            <div className="tl-book__actions">
+              <a className="tl-book__btn" href={BOOK_URL} target="_blank" rel="noopener noreferrer">
+                <span>{tr('links_book_read_btn')}</span>
+                <Arrow external />
+              </a>
+              <a className="tl-book__btn" href={AUDIOBOOK_URL} target="_blank" rel="noopener noreferrer">
+                <span>{tr('links_book_listen_btn')}</span>
+                <Arrow external />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {renderGroup('links_group_paid', PAID)}
         {renderGroup('links_group_site', SITE_PAGES)}
         {renderGroup('links_group_more', COMMUNITY)}
 
+        {/* Прямой контакт: на мобильной кнопка «Консультация» из шапки скрыта,
+            без этой кнопки написать со страницы было бы нечем. */}
+        <a className="tl-cta" href={WRITE_URL} target="_blank" rel="noopener noreferrer">
+          <span>{tr('links_cta_write')}</span>
+        </a>
+
         <nav className="tl-socials" aria-label={tr('links_socials')}>
           <a href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer" className="tl-social" aria-label="Instagram">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
               <circle cx="12" cy="12" r="4" />
               <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none" />
             </svg>
           </a>
           <a href={SOCIALS.youtube} target="_blank" rel="noopener noreferrer" className="tl-social" aria-label="YouTube">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
               <rect x="2" y="5" width="20" height="14" rx="4" />
               <polygon points="10,8.5 16,12 10,15.5" fill="currentColor" stroke="none" />
             </svg>
           </a>
           <a href={SOCIALS.telegram} target="_blank" rel="noopener noreferrer" className="tl-social" aria-label="Telegram">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
               <path d="M22 3L2 10.5l7 2.5M22 3L9.5 13m0 0v7l3.5-3.5M9.5 13L16 18l6-15" />
             </svg>
           </a>

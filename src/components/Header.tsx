@@ -107,7 +107,7 @@ export default function Header() {
 
   return (
     <>
-      <header className={`site-header${scrolled ? ' scrolled' : ''}${hidden ? ' hidden' : ''}${isHome ? ' site-header--home' : ''}`}>
+      <header className={`site-header${scrolled ? ' scrolled' : ''}${hidden ? ' hidden' : ''}${isHome ? ' site-header--home' : ''}${isLinksPage ? ' site-header--light' : ''}`}>
         {isLinksPage ? (
           <span className="header-logo header-logo--static">
             <span className="header-logo-text">REALITY DNA</span>

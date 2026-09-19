@@ -1,5 +1,7 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import { stripLocale } from '@/lib/i18n';
 
 interface ChatMessage {
   role: 'user' | 'bot';
@@ -26,6 +28,10 @@ function renderContent(text: string) {
 }
 
 export default function ChatWidget() {
+  const pathname = usePathname();
+  /** /links — навигационная страница: там только кнопки-ссылки, виджет чата
+   *  по просьбе заказчика не показываем (он перекрывал правый нижний угол). */
+  const isLinksPage = stripLocale(pathname).path === '/links';
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([WELCOME]);
   const [input, setInput] = useState('');
@@ -134,6 +140,9 @@ export default function ChatWidget() {
     e.target.style.height = 'auto';
     e.target.style.height = Math.min(e.target.scrollHeight, 120) + 'px';
   }
+
+  // Хуки выше вызваны безусловно — ранний выход только перед рендером.
+  if (isLinksPage) return null;
 
   return (
     <div className="chat-widget">
