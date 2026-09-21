@@ -40,9 +40,11 @@ const BOOK_URL = 'https://drive.google.com/drive/folders/1V5KF6JG-TGjbRFOk_Y0n7w
 const AUDIOBOOK_URL = 'https://t.me/+VvkBk9x7J6cxNWQ6';
 const WRITE_URL = 'https://t.me/medvedieva_anna';
 
-/** Платные материалы — магазин записей курсов и расстановок. */
+/** Платное — магазин записей курсов и расстановок плюс личная работа. */
 const PAID: Item[] = [
   { key: 'links_store', url: 'https://anna-medvedeva.store', icon: 'store' },
+  { key: 'links_consultation', href: '/consultation', icon: 'site' },
+  { key: 'links_mentorship', href: '/mentorship', icon: 'site' },
 ];
 
 /** Разделы сайта (без /privacy и /offer — они живут в футере).
@@ -50,18 +52,18 @@ const PAID: Item[] = [
 const SITE_PAGES: Item[] = [
   { key: 'links_academy', href: '/academy', icon: 'site' },
   { key: 'links_first_stage', href: '/first-stage', icon: 'site' },
-  { key: 'links_mentorship', href: '/mentorship', icon: 'site' },
-  { key: 'links_consultation', href: '/consultation', icon: 'site' },
-  { key: 'links_home', href: '/', icon: 'site' },
   { key: 'links_method', href: '/reality-dna-method', icon: 'site' },
-  { key: 'links_about', href: '/about', icon: 'site' },
 ];
 
-/** Внешние площадки: YouTube и Telegram-сообщества. */
-const COMMUNITY: Item[] = [
-  { key: 'links_youtube', url: 'https://www.youtube.com/playlist?list=PLUN2ypslFjMYiVH537Q-jvibMh7f2mckE', icon: 'youtube' },
+/** Бесплатные продукты помимо книги — идут в той же секции, под её карточкой. */
+const FREE: Item[] = [
   { key: 'links_tg_one', url: 'https://t.me/+317LqWEcuXw3MzIy', icon: 'telegram' },
   { key: 'links_tg_transition', url: 'https://t.me/+Kjmb9UNDaNtmODAy', icon: 'telegram' },
+];
+
+/** Внешние площадки: YouTube-плейлист с разборами. */
+const COMMUNITY: Item[] = [
+  { key: 'links_youtube', url: 'https://www.youtube.com/playlist?list=PLUN2ypslFjMYiVH537Q-jvibMh7f2mckE', icon: 'youtube' },
 ];
 
 const SOCIALS = {
@@ -136,28 +138,32 @@ function Arrow({ external }: { external: boolean }) {
 export default function LinksPage() {
   const { tr, lang } = useTranslation();
 
+  const renderList = (items: Item[]) => (
+    <ul className="tl-list">
+      {items.map((item) => (
+        <li key={item.key}>
+          {item.url ? (
+            <a className="tl-btn" href={item.url} target="_blank" rel="noopener noreferrer">
+              <PlatformIcon name={item.icon} />
+              <span className="tl-btn__text">{tr(item.key)}</span>
+              <Arrow external />
+            </a>
+          ) : (
+            <Link className="tl-btn" href={localizePath(item.href as string, lang)}>
+              <PlatformIcon name={item.icon} />
+              <span className="tl-btn__text">{tr(item.key)}</span>
+              <Arrow external={false} />
+            </Link>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+
   const renderGroup = (titleKey: TranslationKey, items: Item[]) => (
     <section className="tl-group">
       <h2 className="tl-group__title">{tr(titleKey)}</h2>
-      <ul className="tl-list">
-        {items.map((item) => (
-          <li key={item.key}>
-            {item.url ? (
-              <a className="tl-btn" href={item.url} target="_blank" rel="noopener noreferrer">
-                <PlatformIcon name={item.icon} />
-                <span className="tl-btn__text">{tr(item.key)}</span>
-                <Arrow external />
-              </a>
-            ) : (
-              <Link className="tl-btn" href={localizePath(item.href as string, lang)}>
-                <PlatformIcon name={item.icon} />
-                <span className="tl-btn__text">{tr(item.key)}</span>
-                <Arrow external={false} />
-              </Link>
-            )}
-          </li>
-        ))}
-      </ul>
+      {renderList(items)}
     </section>
   );
 
@@ -206,6 +212,7 @@ export default function LinksPage() {
               </a>
             </div>
           </div>
+          {renderList(FREE)}
         </section>
 
         {renderGroup('links_group_paid', PAID)}

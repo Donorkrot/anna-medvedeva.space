@@ -19268,6 +19268,12 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   align-items: center;
   gap: 12px;
 }
+/* Бесплатные продукты под книгой: тот же шаг, что между кнопками списка,
+   иначе карточка и первая кнопка слипаются в один блок. */
+.tl-book + .tl-list {
+  margin-top: 13px;
+}
+
 .tl-book .tl-btn__icon {
   background: rgba(201, 169, 110, 0.22);
   color: var(--gold-light);
