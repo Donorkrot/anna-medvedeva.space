@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useTranslation } from '@/components/LanguageProvider';
 import { localizePath, stripLocale } from '@/lib/i18n';
 import SideMenu from '@/components/SideMenu';
+import ChatWidget from '@/components/ChatWidget';
 import type { Lang } from '@/lib/translations';
 
 export default function Header() {
@@ -170,6 +171,12 @@ export default function Header() {
               <span /><span /><span />
             </button>
           )}
+
+          {/* Кнопка AI-ассистента. Раньше висела плавающей в правом нижнем
+              углу; по просьбе заказчика переехала в шапку — квадратная, в
+              одну линию с «Консультацией». Сам виджет (окно чата) живёт в
+              том же компоненте и открывается под шапкой. */}
+          <ChatWidget />
 
           <Link
             href={localizePath('/consultation', lang)}

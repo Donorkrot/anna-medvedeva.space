@@ -53,6 +53,7 @@ export async function POST(request: Request) {
       'first-stage': 'Первая ступень — кнопка «Вход в метод» (/first-stage)',
       'academy-hero': 'Академия — кнопка «Подать заявку» в шапке (/academy)',
       'academy-step1': 'Академия — блок «1 ступень», «Оставить заявку» (/academy)',
+      'academy-whatif': 'Академия — блок «Что с вами произойдёт», «Оставить заявку» (/academy)',
       'consultation-card-1': 'Консультация — карточка «Индивидуальная консультация», Техподдержка (/consultation)',
       'consultation-card-2': 'Консультация — карточка «Срочная консультация», Техподдержка (/consultation)',
       'consultation-card-3': 'Консультация — карточка «Дистанционная консультация», Техподдержка (/consultation)',

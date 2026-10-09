@@ -4,10 +4,14 @@ import Link from 'next/link';
 import { useTranslation } from '@/components/LanguageProvider';
 import { localizePath } from '@/lib/i18n';
 
-const CTA_HREF = 'https://anna-medvedeva.store';
+/* Карточка «Управление реальностью» ведёт в НАШ магазин (08.10.2026, просьба
+   заказчика). Раньше здесь стоял внешний `https://anna-medvedeva.store`
+   с `target="_blank"` — теперь это внутренний раздел сайта, поэтому ссылка
+   локализуется и открывается в той же вкладке, как у соседних карточек. */
 
 export default function ProgramsSection() {
   const { tr, lang } = useTranslation();
+  const SHOP_HREF = localizePath('/shop', lang);
   const ACADEMY_HREF = localizePath('/academy', lang);
   const MENTORSHIP_HREF = localizePath('/mentorship', lang);
 
@@ -26,7 +30,7 @@ export default function ProgramsSection() {
           <h3 className="s11-card__title">{tr('s11_c1_title')}</h3>
           <p className="s11-card__body">{tr('s11_c1_body')}</p>
           <p className="s11-card__sub">{tr('s11_c1_sub')}</p>
-          <a href={CTA_HREF} target="_blank" rel="noopener noreferrer" className="s11-btn"><span>{tr('s11_btn')}</span></a>
+          <Link href={SHOP_HREF} className="s11-btn"><span>{tr('s11_btn')}</span></Link>
         </article>
 
         <article className="s11-card s11-card--yellow">
@@ -72,9 +76,9 @@ export default function ProgramsSection() {
             <p className="s11-m-card-title">{tr('s11_c1_title')}</p>
             <p className="s11-m-card-body">{tr('s11_c1_body')}</p>
             <p className="s11-m-card-sub">{tr('s11_c1_sub')}</p>
-            <a href={CTA_HREF} target="_blank" rel="noopener noreferrer" className="s11-m-btn">
+            <Link href={SHOP_HREF} className="s11-m-btn">
               <span>{tr('s11_btn')}</span>
-            </a>
+            </Link>
           </div>
 
           {/* Card 2 — yellow gradient (node 1:454) — internal link to /academy */}

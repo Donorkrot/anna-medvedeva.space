@@ -70,9 +70,16 @@
 html {
   scroll-behavior: smooth;
   background: #000;
+  /* Без этого Safari/iOS «отбивает» страницу за край при прокрутке вверх от
+     самого верха и вниз от самого низа: фиксированная шапка уезжает вместе
+     со страницей, а из-под подвала выглядывает подложка html. Отскок выключен
+     — шапка и подвал на краях стоят неподвижно (просьба заказчика 07.10.2026).
+     Побочный эффект: на мобильных отключается pull-to-refresh. */
+  overscroll-behavior-y: none;
 }
 body {
   background: var(--dark-brown);
+  overscroll-behavior-y: none;
   color: var(--cream);
   font-family: var(--font-body);
   font-size: 16px;
@@ -1856,7 +1863,13 @@ img.desktop-only { display: block !important; }
   opacity: 0.7;
 }
 
-/* ===== SIDE MENU ===== */
+/* ===== SIDE MENU =====
+   Оформлено в визуальном языке страницы /links («таплинк»): светлый фон-узор
+   под вуалью, белые кнопки-карточки со значком раздела слева и стрелкой
+   справа, круглые кнопки соцсетей. Размеры резиновые (px + clamp), без
+   пересчёта в vw: панель короткая и одинаково корректна на 320…430.
+   Значения заливок, рамок и теней намеренно повторяют .tl-btn / .tl-social —
+   меню и таплинк должны читаться как одна пара. */
 .sidemenu-overlay {
   position: fixed;
   inset: 0;
@@ -1879,222 +1892,372 @@ img.desktop-only { display: block !important; }
   top: 0;
   right: 0;
   bottom: 0;
-  width: 320px;
-  background: #120801;
+  width: 368px;
   z-index: 201;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 40px 32px 48px;
+  /* отступы задаёт .sidemenu-inner — панель только кадрирует фон */
+  padding: 0;
+  overflow: hidden;
+  /* базовый тон — на случай, если картинка ещё не загрузилась */
+  background-color: #e4d9c9;
+  border-left: 1px solid rgba(160, 120, 64, 0.35);
+  box-shadow: -18px 0 50px rgba(45, 30, 10, 0.3);
   transform: translateX(100%);
-  transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1);
-  border-left: 1px solid rgba(201, 169, 110, 0.1);
+  transition: transform 0.38s var(--ease-luxe);
 }
 
 .sidemenu-panel.open {
   transform: translateX(0);
 }
 
+/* Фон отдельным слоем, а не background у панели: только так его можно
+   размыть, не размывая текст. scale — чтобы blur не оголил кромки. */
+.sidemenu-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* Только градиент: сама картинка подключается, когда панель открыта (см.
+     правило ниже). Меню есть в DOM каждой страницы, и фон (96 КБ) грузился
+     при загрузке любой страницы, хотя его никто не видит. */
+  background-image:
+    linear-gradient(180deg, rgba(96, 72, 40, 0.34) 0%, rgba(74, 54, 28, 0.46) 100%);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  filter: blur(3px);
+  transform: scale(1.06);
+}
+/* Кадр фона панели — только при открытом меню: так он не висит в загрузке
+   каждой страницы (08.10.2026, оптимизация скорости). */
+.sidemenu-panel.open .sidemenu-bg {
+  background-image:
+    linear-gradient(180deg, rgba(96, 72, 40, 0.34) 0%, rgba(74, 54, 28, 0.46) 100%),
+    url('/images/backgrounds/links-bg-mobile-v3.jpg');
+}
+
+.sidemenu-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 56px 20px 26px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  /* Полосу прокрутки не показываем: она резала правый край карточек и на
+     светлой панели читалась как лишний элемент. Прокрутка остаётся —
+     скрыт только индикатор (нужен лишь в landscape, где список длиннее). */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.sidemenu-inner::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+/* Крестик — внутри панели (раньше висел слева от неё): на светлом фоне
+   он повторяет круглую кнопку соцсетей, иначе терялся бы в узоре. */
 .sidemenu-close {
-  position: fixed;
-  top: 22px;
-  right: 332px;
-  background: none;
-  border: none;
-  color: var(--cream);
-  opacity: 0.8;
-  cursor: pointer;
-  padding: 6px;
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.2s, transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-  transform: translateX(60px);
-}
-
-.sidemenu-panel.open .sidemenu-close {
-  transform: translateX(0);
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(160, 120, 64, 0.34);
+  background: rgba(255, 253, 250, 0.9);
+  color: #5c3c12;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(74, 54, 28, 0.14);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.6s var(--ease-luxe),
+    border-color 0.6s var(--ease-luxe),
+    transform 0.18s var(--ease-luxe);
 }
 
 .sidemenu-close:hover {
-  opacity: 1;
+  background: #fff;
+  border-color: rgba(160, 120, 64, 0.8);
 }
+.sidemenu-close:active { transform: scale(0.94); }
+.sidemenu-close:focus-visible { outline: 1px solid rgba(51, 32, 0, 0.65); outline-offset: 2px; }
 
+/* Кнопка AI-чата висит в правом нижнем углу поверх всего, в том числе
+   поверх открытой панели — там, где у меню соцсети. Пока меню открыто,
+   прячем её: класс на body ставит SideMenu. */
+body.sidemenu-open .chat-widget { display: none; }
+
+/* ——— название ——— */
 .sidemenu-logo {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 28px;
+  margin-bottom: 20px;
 }
 
+/* Один в один логотип шапки (.header-logo-text): Raleway 14/400, трекинг 3px,
+   цвет --cream — по просьбе заказчика 06.10.2026. Прежде здесь был
+   Cormorant 20/600 с тёмным ореолом (как заголовок /links); ореол сняли
+   вместе с остальным — в шапке его нет. */
 .sidemenu-logo-text {
-  font-family: var(--font-heading);
-  font-size: 20px;
-  font-weight: 500;
-  letter-spacing: 5px;
-  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 3px;
   text-transform: uppercase;
-  text-shadow: 0 0 18px rgba(201, 169, 110, 0.35);
+  color: #FFF5EF;
 }
-/* Золотая черта под названием — как акцент */
 .sidemenu-logo::after {
   content: '';
   display: block;
   width: 56px;
   height: 1px;
   margin: 10px auto 0;
-  background: linear-gradient(90deg, transparent, #c9a96e, transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
 }
 
-/* Ссылки посадочных — сетка квадратных плиток-кнопок (все устройства). */
-.sidemenu-nav {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  width: 100%;
-  margin-bottom: 16px;
+/* ——— список разделов ——— */
+.sidemenu-nav { width: 100%; }
+
+.sidemenu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
 }
 
 .sidemenu-link {
   display: flex;
   align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  aspect-ratio: 1.55 / 1;
-  padding: 8px;
-  border: 1px solid rgba(201, 169, 110, 0.35);
-  border-radius: 12px;
-  background: rgba(201, 169, 110, 0.07);
-  font-family: var(--font-heading);
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.3;
-  color: var(--cream);
+  justify-content: space-between;
+  gap: 14px;
+  /* 56px — комфортная зона нажатия на телефоне (как кнопки /links) */
+  min-height: 56px;
+  padding: 13px 16px;
+  border: 1px solid rgba(160, 120, 64, 0.34);
+  border-radius: 14px;
+  background: rgba(255, 253, 250, 0.9);
+  /* три слоя тени: контактная кромка + мягкий рассеянный ореол */
+  box-shadow:
+    0 1px 2px rgba(74, 54, 28, 0.05),
+    0 8px 20px rgba(74, 54, 28, 0.12),
+    0 20px 40px rgba(74, 54, 28, 0.09);
+  color: var(--text-dark);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.32;
   text-decoration: none;
-  text-align: center;
-  cursor: pointer;
-  letter-spacing: 0.02em;
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.6s var(--ease-luxe),
+    border-color 0.6s var(--ease-luxe),
+    box-shadow 0.6s var(--ease-luxe),
+    transform 0.18s var(--ease-luxe);
 }
 
-/* «Главная» — широкая плитка на всю ширину, повыше */
-.sidemenu-nav .sidemenu-link:first-child {
-  grid-column: 1 / -1;
-  aspect-ratio: auto;
-  padding: 18px 10px;
+.sidemenu-link__icon {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: rgba(201, 169, 110, 0.16);
+  color: #8a6330;
 }
 
-.sidemenu-link:hover,
+.sidemenu-link__text {
+  /* длинные подписи (UA/EN длиннее RU) переносятся, а не режутся */
+  min-width: 0;
+  overflow-wrap: anywhere;
+  /* забирает свободное место, иначе space-between центрирует текст */
+  flex: 1 1 auto;
+  text-align: left;
+}
+
+.sidemenu-link__arrow {
+  flex: 0 0 auto;
+  color: #a07840;
+  opacity: 0.9;
+  transition: transform 0.35s var(--ease-luxe), opacity 0.35s var(--ease-luxe);
+}
+
+/* ── Акцентный пункт меню («Магазин») ──────────────────────────────────
+   Оформлен как кнопка AI-ассистента в шапке (`.chat-btn`): тот же тёмный
+   радиальный градиент, золотой текст и внутренние блики. Так заказчик просил
+   выделить магазин среди светлых карточек меню (01.10.2026). */
+.sidemenu-link--accent {
+  border-color: rgba(224, 145, 47, 0.42);
+  background: radial-gradient(circle at 40% 32%, #3d3126 0%, #241a12 45%, #14100c 100%);
+  box-shadow:
+    inset 0 1px 5px rgba(224, 145, 47, 0.35),
+    inset 0 -4px 9px rgba(0, 0, 0, 0.5),
+    0 8px 20px rgba(20, 16, 12, 0.28),
+    0 20px 40px rgba(20, 16, 12, 0.2);
+  color: #f4cd8f;
+}
+.sidemenu-link--accent .sidemenu-link__icon {
+  background: rgba(244, 205, 143, 0.14);
+  color: #f4cd8f;
+}
+.sidemenu-link--accent .sidemenu-link__arrow { color: #f4cd8f; }
+.sidemenu-link--accent:hover {
+  background: radial-gradient(circle at 40% 32%, #4a3b2c 0%, #2c2016 45%, #191410 100%);
+  border-color: rgba(224, 145, 47, 0.7);
+  box-shadow:
+    inset 0 1px 6px rgba(224, 145, 47, 0.55),
+    inset 0 -4px 9px rgba(0, 0, 0, 0.5),
+    0 14px 30px rgba(20, 16, 12, 0.34),
+    0 30px 56px rgba(20, 16, 12, 0.24);
+}
+.sidemenu-link--accent:focus-visible { outline-color: rgba(244, 205, 143, 0.8); }
+
+.sidemenu-link:hover {
+  background: rgba(255, 255, 255, 0.97);
+  border-color: rgba(201, 169, 110, 0.9);
+  transform: translateY(-2px);
+  box-shadow:
+    0 2px 4px rgba(74, 54, 28, 0.06),
+    0 14px 30px rgba(74, 54, 28, 0.16),
+    0 30px 56px rgba(74, 54, 28, 0.12);
+}
+.sidemenu-link:hover .sidemenu-link__arrow { opacity: 1; transform: translateX(2px); }
 .sidemenu-link:active {
-  background: rgba(201, 169, 110, 0.18);
-  border-color: rgba(201, 169, 110, 0.6);
-  color: var(--gold);
+  transform: translateY(0) scale(0.988);
+  box-shadow:
+    0 1px 2px rgba(74, 54, 28, 0.06),
+    0 4px 10px rgba(74, 54, 28, 0.10);
+}
+.sidemenu-link:focus-visible {
+  outline: 1px solid rgba(51, 32, 0, 0.65);
+  outline-offset: 2px;
 }
 
+/* ——— соцсети ——— */
+/* margin-top: auto прижимает их к низу панели: список коротких пунктов
+   не растягивается, а нижний край меню остаётся заполненным. */
 .sidemenu-socials {
   display: flex;
-  gap: 24px;
-  align-items: center;
-  margin-bottom: 32px;
+  justify-content: center;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 26px;
 }
 
 .sidemenu-social {
-  color: var(--cream);
-  opacity: 0.65;
   display: flex;
   align-items: center;
-  transition: opacity 0.2s;
-}
-
-.sidemenu-social:hover {
-  opacity: 1;
-}
-
-.sidemenu-cta {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: 14px 0;
-  background: transparent;
-  border: 1px solid rgba(245, 240, 232, 0.7);
-  border-radius: 10px;
-  color: var(--cream);
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 400;
-  cursor: pointer;
-  letter-spacing: 0.05em;
-  /* Центрируем текст: <button> делает это сам, но в варианте-ссылке
-     (<a>, когда пользователь вошёл) текст без этого прижимается влево. */
-  text-align: center;
-  text-decoration: none;
-  margin-bottom: 32px;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(160, 120, 64, 0.34);
+  background: rgba(255, 253, 250, 0.92);
+  color: #7d5722;
+  box-shadow: 0 6px 18px rgba(74, 54, 28, 0.14);
+  -webkit-tap-highlight-color: transparent;
   transition:
-    background 0.55s var(--ease-luxe),
-    color 0.55s var(--ease-luxe),
-    border-color 0.55s var(--ease-luxe);
+    color 0.6s var(--ease-luxe),
+    border-color 0.6s var(--ease-luxe),
+    background 0.6s var(--ease-luxe),
+    transform 0.18s var(--ease-luxe);
 }
-
-.sidemenu-cta:hover {
-  background: var(--cream);
-  color: var(--dark-brown);
-  border-color: var(--cream);
+.sidemenu-social svg { stroke-width: 1.7; }
+.sidemenu-social:hover {
+  color: #5c3c12;
+  background: #fff;
+  border-color: rgba(160, 120, 64, 0.8);
 }
+.sidemenu-social:active { transform: scale(0.94); }
+.sidemenu-social:focus-visible { outline: 1px solid rgba(51, 32, 0, 0.65); outline-offset: 2px; }
 
-.sidemenu-cta:focus-visible {
-  outline: 1px solid rgba(255, 245, 239, 0.6);
-  outline-offset: 3px;
-}
-
-/* Кнопка входа/ЛК в меню — на всех устройствах. */
-.sidemenu-cta--auth {
-  border-color: rgba(201, 169, 110, 0.7);
-  color: var(--gold);
-  margin-bottom: 24px;
-}
-
-/* ── Боковое меню — МОБИЛЬНЫЙ ПОРТРЕТ (≤767px): панель шире, компактная
-   вертикаль — всё меню помещается в один экран без скролла (включая соцсети). */
+/* ── Боковое меню — МОБИЛЬНЫЙ ПОРТРЕТ (≤767px) ──
+   Панель занимает весь экран (ширину задаёт общий блок @media max-width:768),
+   поэтому здесь только отступы и кегли. */
 @media (max-width: 767px) and (orientation: portrait) {
-  .sidemenu-panel {
-    width: min(340px, 92vw);
-    padding: 44px 18px 16px;
-    overflow-y: auto;
-  }
-  .sidemenu-close { top: 22px; right: 18px; }
-  .sidemenu-logo { margin-bottom: 14px; }
-  .sidemenu-logo-text { font-size: 18px; }
-  .sidemenu-logo::after { margin-top: 7px; }
-  .sidemenu-nav { gap: 8px; margin-bottom: 12px; }
-  /* Плитки ниже (шире пропорция), чтобы сетка не выталкивала соцсети за экран */
-  .sidemenu-link { aspect-ratio: 1.9 / 1; }
-  .sidemenu-nav .sidemenu-link:first-child { padding: 13px 10px; }
-  .sidemenu-cta--auth { padding: 12px 0; margin-bottom: 14px; }
-  .sidemenu-socials { margin-bottom: 0; }
+  .sidemenu-inner { padding: 54px 18px 22px; }
+  .sidemenu-logo { margin-bottom: 18px; }
+  .sidemenu-logo-text { font-size: 3.2vw; letter-spacing: 0; }
+  .sidemenu-list { gap: 12px; }
+  .sidemenu-link { min-height: 56px; }
+  .sidemenu-socials { padding-top: 22px; }
 }
 
 /* ── Боковое меню — узкий LANDSCAPE (≤768 landscape, напр. 667×375) ──
-   Портретные размеры (пункты 26px + крупные отступы) требуют ~570px высоты
-   и не влезают в 375px. Компактим и центрируем по вертикали, чтобы логотип,
-   5 пунктов, соцсети и кнопка входа помещались на экране без скролла. */
+   В 375px высоты семь карточек портретного размера не влезают: ужимаем
+   строку до 40px и убираем лишние отступы, список при нехватке скроллится
+   внутри .sidemenu-inner. */
 @media (max-width: 768px) and (orientation: landscape) {
-  .sidemenu-panel {
-    padding: 14px 32px 16px;
-    justify-content: center;
+  .sidemenu-inner { padding: 34px 14px 12px; }
+  .sidemenu-logo { margin-bottom: 10px; }
+  .sidemenu-logo-text { font-size: 13px; letter-spacing: 2px; }
+  .sidemenu-logo::after { margin-top: 7px; }
+  /* Столбцом семь карточек требуют ~470px высоты и в 375 не помещаются:
+     раскладываем их в две колонки (как было у прежних плиток), «Главная»
+     остаётся во всю ширину. Меню снова умещается в экран без прокрутки. */
+  .sidemenu-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
   }
-  .sidemenu-logo { margin-bottom: 10px; gap: 3px; }
-  .sidemenu-logo-text { font-size: 14px; letter-spacing: 3px; }
-  .sidemenu-logo::after { margin-top: 5px; }
-  /* Плитки в ландшафте — компактные по высоте, чтобы всё влезло в 375px */
-  .sidemenu-nav { gap: 6px; margin-bottom: 10px; }
-  .sidemenu-link { aspect-ratio: auto; min-height: 38px; padding: 6px 8px; font-size: 13px; border-radius: 9px; }
-  .sidemenu-nav .sidemenu-link:first-child { padding: 8px; }
-  .sidemenu-socials { gap: 20px; margin-bottom: 10px; }
-  .sidemenu-social svg { width: 22px; height: 22px; }
-  .sidemenu-cta { width: 100%; max-width: 300px; padding: 9px 0; font-size: 12px; margin-bottom: 0; }
-  .sidemenu-cta--auth { margin-bottom: 10px; }
-  .sidemenu-close { top: 14px; right: 16px; }
+  .sidemenu-list li:first-child { grid-column: 1 / -1; }
+  .sidemenu-link {
+    min-height: 38px;
+    padding: 6px 10px;
+    gap: 9px;
+    border-radius: 11px;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .sidemenu-link__icon { width: 24px; height: 24px; border-radius: 7px; }
+  .sidemenu-link__icon svg { width: 15px; height: 15px; }
+  .sidemenu-link__arrow { width: 14px; height: 14px; }
+  .sidemenu-socials { gap: 12px; padding-top: 12px; }
+  .sidemenu-social { width: 34px; height: 34px; }
+  .sidemenu-social svg { width: 17px; height: 17px; }
+  .sidemenu-close { top: 10px; right: 12px; width: 32px; height: 32px; }
+}
+
+/* ── Десктоп ── */
+/* Компактнее базовых (мобильных) значений: восемь карточек + название +
+   соцсети обязаны умещаться в один экран без прокрутки даже на ноутбуке с
+   невысоким вьюпортом (просьба заказчика 06.10.2026 — раньше при 58px на
+   карточку колонка требовала ~775px и на 1440×800 уже скроллилась).
+   Замер итоговой высоты содержимого — ~600px. */
+@media (min-width: 1024px) {
+  .sidemenu-inner { padding: 44px 22px 22px; }
+  .sidemenu-logo { margin-bottom: 14px; }
+  .sidemenu-logo::after { margin-top: 7px; }
+  .sidemenu-list { gap: 8px; }
+  .sidemenu-link {
+    min-height: 46px;
+    padding: 9px 16px;
+    font-size: 15px;
+    border-radius: 12px;
+  }
+  .sidemenu-link__icon { width: 26px; height: 26px; border-radius: 8px; }
+  .sidemenu-link__icon svg { width: 16px; height: 16px; }
+  .sidemenu-socials { gap: 14px; padding-top: 16px; }
+  .sidemenu-social { width: 38px; height: 38px; }
+  .sidemenu-social svg { width: 19px; height: 19px; }
+  .sidemenu-close { top: 12px; right: 14px; width: 34px; height: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidemenu-panel,
+  .sidemenu-link,
+  .sidemenu-link__arrow,
+  .sidemenu-social,
+  .sidemenu-close { transition: none; }
 }
 
 .sidemenu-lang {
@@ -4483,13 +4646,10 @@ img.desktop-only { display: block !important; }
   }
 
   /* === SIDE MENU === */
+  /* На телефоне панель занимает весь экран; положение крестика и отступы
+     задаются в базовом блоке и в портрет/landscape-медиа выше. */
   .sidemenu-panel {
     width: 100%;
-  }
-  .sidemenu-close {
-    right: 4.2667vw;
-    top: 4.2667vw;
-    position: absolute;
   }
 
   /* === S1 HERO === */
@@ -8617,6 +8777,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   font-weight: 500;
   line-height: 1.4;
   color: #fff5ef;
+  white-space: pre-line;        /* текст разбит на два абзаца \n\n в переводах */
 }
 
 /* Декоративный divider — только на mobile */
@@ -8690,21 +8851,23 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
     background: url('/images/academy/hero-divider.svg') center / contain no-repeat;
   }
 
-  /* Subtitle — 12px Raleway, w=247, top=359 */
+  /* Subtitle — 15px Raleway (макетные 12 мелковаты на телефоне), w=247, top=359 */
   .acad-hero-subtitle {
     margin-top: 5.067vw;        /* 19/375 — divider→subtitle gap */
-    font-size: min(3.2vw, 12px);;           /* 12/375 */
+    font-size: min(4vw, 15px);              /* 15/375 */
     line-height: 1.45;
     width: 65.867vw;            /* 247/375 */
     font-weight: 400;
   }
 
-  /* CTA Button — top=549, w=315×h=47 */
+  /* CTA Button — top=549; шире и выше макетных 315×47, чтобы палец попадал:
+     330×54 (min-height 48px — нижняя граница комфортной тач-цели). */
   .acad-hero-cta {
     top: 76.676%;               /* 549/716 */
-    width: 84vw;                /* 315/375 */
+    width: 88vw;                /* 330/375 */
     max-width: none;
-    height: 12.533vw;           /* 47/375 */
+    height: 14.4vw;             /* 54/375 */
+    min-height: 48px;
     font-size: min(4.267vw, 16px);;         /* 16/375 */
   }
 }
@@ -8906,7 +9069,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
     width: 100%;
   }
   .acad-about-subtitle {
-    font-size: min(3.2vw, 12px);;             /* 12/375 — мобильный размер */
+    font-size: min(4vw, 15px);                /* 15/375 — мобильный размер */
     font-weight: 400;
     line-height: 1.4;
     text-align: center;
@@ -8914,13 +9077,16 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 
   /* Info card — full-width left=30, top=(50%+8) Figma */
   .acad-about-info {
-    left: 8vw;                    /* 30/375 */
-    top: calc(50% + 2.133vw);     /* 50% + 8/375 — Figma offset */
+    left: 6vw;                    /* 22.5/375 — карточка расширена под 15px текст */
+    top: calc(50% + 10.133vw);    /* 50% + 38/375 — Figma 8 + 30 вниз:
+                                     подзаголовок на 15px стал в 4 строки
+                                     и упирался в верхнюю кромку карточки */
     transform: translateY(-50%);
-    width: 84vw;                  /* 315/375 */
+    width: 88vw;                  /* 330/375 */
     padding: 2.667vw;             /* 10/375 */
     gap: 2.667vw;                 /* 10/375 */
     border-radius: 5.333vw;       /* 20/375 */
+    border-color: rgba(255, 200, 0, 0.4);  /* приглушённое золото */
   }
   .acad-about-info-title {
     font-size: min(7.467vw, 28px);;           /* 28/375 — H3 Medium */
@@ -8932,7 +9098,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
     gap: 1.333vw;                 /* 5/375 */
   }
   .acad-about-tag {
-    gap: 5.333vw;                 /* 20/375 */
+    gap: 4vw;                     /* 15/375 — ужат под 15px текст */
     padding: 1.333vw 2.667vw;     /* 5×10/375 */
     border-radius: 3.2vw;         /* 12/375 */
   }
@@ -8941,7 +9107,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
     height: 10.667vw;
   }
   .acad-about-tag-text {
-    font-size: min(3.2vw, 12px);;             /* 12/375 */
+    font-size: min(4vw, 15px);                /* 15/375 */
     line-height: 1.3;
     flex: 1;
   }
@@ -8951,7 +9117,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
      ниже, чтобы подзаголовок не пересекался с "In the process you:".
      RU (1-строчный заголовок) не трогаем. */
   .academy[data-lang="en"] .acad-about-info {
-    top: 58.5%;
+    top: 62.4%;                   /* 58.5% + 30/766 — тот же сдвиг вниз */
   }
 }
 
@@ -8961,7 +9127,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 .acad-study {
   position: relative;
   width: 100%;
-  aspect-ratio: 1440 / 751;
+  aspect-ratio: 1440 / 830;       /* Figma 751 + 79 под кнопку «Узнать подробнее» */
   overflow: hidden;
   background: #0a0703;
 }
@@ -8980,8 +9146,8 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   position: absolute;
   left: 0;
   right: 0;
-  top: 40.746%;                   /* 306/751 */
-  height: 52.464%;                /* 394/751 */
+  top: 36.867%;                   /* 306/830 */
+  height: 63.133%;                /* 524/830 — до низа секции, под кнопку тоже */
   z-index: 1;
   pointer-events: none;
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.8) 70.584%);
@@ -8994,7 +9160,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 .acad-study-title {
   position: absolute;
   left: 10.764%;                  /* 155/1440 */
-  top: 13.316%;                   /* 100/751 */
+  top: 12.048%;                   /* 100/830 */
   width: 29.722%;                 /* 428/1440 */
   margin: 0;
   z-index: 2;
@@ -9007,15 +9173,49 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 }
 .acad-study-title__em { color: #ffc800; }
 
+/* CTA под карточками — ведёт на /first-stage. top=681 при высоте 830
+   (30px воздуха под сеткой), низ кнопки ~87.6% — выше нижней растушёвки (90%). */
+.acad-study-btn {
+  position: absolute;
+  left: 10.764%;                  /* 155/1440 — по левому краю сетки карточек */
+  top: 82.048%;                   /* 681/830 */
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 20px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid #ffc800;
+  border-radius: 10px;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: min(1.111vw, 16px);  /* 16/1440 */
+  font-weight: 400;
+  color: #fff5ef;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.6s var(--ease-luxe), transform 0.18s var(--ease-luxe);
+}
+.acad-study-btn:hover {
+  background: rgba(255, 200, 0, 0.12);
+  transform: translateY(-1px);
+}
+.acad-study-btn:active { transform: scale(0.986); }
+@media (prefers-reduced-motion: reduce) {
+  .acad-study-btn { transition: none; }
+  .acad-study-btn:hover,
+  .acad-study-btn:active { transform: none; }
+}
+
 /* Cards — Figma 673:729 (left=155, top=306, w=900, h=345).
    Grid rows зафиксированы по Figma: row1=99 (3 text lines), row2=116
    (2 text lines, центрировано), row3=90 (wide card, top-aligned). */
 .acad-study-cards {
   position: absolute;
   left: 10.764%;                  /* 155/1440 */
-  top: 40.746%;                   /* 306/751 */
+  top: 36.867%;                   /* 306/830 */
   width: 62.5%;                   /* 900/1440 */
-  height: 45.939%;                /* 345/751 */
+  height: 41.566%;                /* 345/830 */
   z-index: 2;
   margin: 0;
   padding: 0;
@@ -9031,7 +9231,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   gap: min(1.389vw, 20px);        /* 20 */
   padding: min(1.389vw, 20px);
   background: rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(255, 200, 0, 0.5);
+  border: 1px solid rgba(255, 200, 0, 0.3);
   border-radius: 12px;
   min-width: 0;
 }
@@ -9091,7 +9291,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
    Wide card 7 — горизонтальная (icon left, text right). */
 @media (max-width: 768px) and (orientation: portrait) {
   .acad-study {
-    aspect-ratio: 375 / 1111;
+    aspect-ratio: 375 / 1220;      /* Figma 1111 + 109 под кнопку «Узнать подробнее» */
     overflow: hidden;
   }
   /* Bg image — Figma 686:1288 — теперь 375×1111 portrait, идеально fit в
@@ -9118,7 +9318,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   .acad-study-title {
     position: absolute;
     left: 12.533%;                 /* 47/375 ≈ Figma (375/2 - 140.5)/375 */
-    top: 5.310%;                   /* 59/1111 */
+    top: 4.836%;                   /* 59/1220 */
     width: 77.067%;                /* 289/375 */
     font-size: min(8.533vw, 36px);;            /* 36/375 → но скейлим под 32 для нашего шрифта */
     line-height: 1.06;             /* ≈ 33.6/36 */
@@ -9131,15 +9331,27 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   .acad-study-cards {
     position: absolute;
     left: 8vw;                     /* 30/375 */
-    top: 44.374%;                  /* 493/1111 */
+    top: 40.410%;                  /* 493/1220 */
     width: 84vw;                   /* 315/375 */
-    height: 53.555%;               /* 595/1111 */
+    height: 48.770%;               /* 595/1220 */
     grid-template-columns: repeat(2, 1fr);
     /* 3 ряда по 160 + 1 wide ~94, gap 7 */
     grid-template-rows: repeat(3, 42.667vw) 25.067vw;
     gap: 1.867vw;                  /* 7/375 */
     z-index: 2;
   }
+
+  /* CTA — под сеткой карточек (она кончается на 1088), по центру */
+  .acad-study-btn {
+    left: 50%;
+    top: 91.230%;                  /* 1113/1220 */
+    transform: translateX(-50%);
+    padding: 3.733vw 5.333vw;      /* 14/20 → vw */
+    font-size: min(4.267vw, 16px);
+    border-radius: 2.667vw;        /* 10/375 */
+  }
+  .acad-study-btn:hover { transform: translateX(-50%) translateY(-1px); }
+  .acad-study-btn:active { transform: translateX(-50%) scale(0.986); }
 
   /* Cards 1-6 — Figma 686:1292+: bg rgba(0,0,0,0.8), border #ffc800 solid,
      padding 20/10/10/10 (top/right/bottom/left), gap 15 icon→text. */
@@ -9150,7 +9362,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
     gap: 4vw;                      /* 15/375 — icon→text */
     padding: 5.333vw 2.667vw 2.667vw; /* 20 top / 10 sides / 10 bottom */
     background: rgba(0, 0, 0, 0.8);    /* mobile darker per Figma */
-    border: 1px solid #ffc800;          /* mobile solid gold */
+    border: 1px solid rgba(255, 200, 0, 0.4);  /* приглушённое золото — рамка не спорит с CTA */
     border-radius: 3.2vw;          /* 12/375 */
     min-width: 0;
   }
@@ -9183,7 +9395,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
     padding: 2.667vw;              /* 10/375 */
     gap: 2.667vw;                  /* 10/375 — icon→text */
     background: rgba(0, 0, 0, 0.8);
-    border: 1px solid #ffc800;
+    border: 1px solid rgba(255, 200, 0, 0.4);  /* как у остальных карточек */
   }
   .acad-study-card--wide .acad-study-card-text {
     width: auto;
@@ -9344,7 +9556,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 .acad-whatif {
   position: relative;
   width: 100%;
-  aspect-ratio: 1440 / 700;
+  aspect-ratio: 1440 / 800;       /* Figma 700 + 100 под кнопку «Оставить заявку» */
   overflow: hidden;
   background: #0a0703;
 }
@@ -9354,14 +9566,17 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   z-index: 0;
   pointer-events: none;
 }
-.acad-whatif-bg img { object-fit: cover; }
+/* Фон чуть притушен, чтобы карточки и финальная фраза читались спокойнее.
+   Затемняем саму картинку, а не накладываем слой: растушёвка стыков живёт
+   на ::after этой же обёртки и её трогать нельзя. */
+.acad-whatif-bg img { object-fit: cover; filter: brightness(0.82); }
 
 /* Title — Figma 673:799: left=155 (calc(50%-565px)), top=100, 2 lines
    "Что с вами" (white) / "произойдёт" (gold), Cormorant SemiBold 52 */
 .acad-whatif-title {
   position: absolute;
   left: 10.764%;                  /* 155/1440 */
-  top: 14.286%;                   /* 100/700 */
+  top: 12.5%;                     /* 100/800 */
   margin: 0;
   z-index: 2;
   font-family: var(--font-heading);
@@ -9379,7 +9594,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 .acad-whatif-subtitle {
   position: absolute;
   left: 10.764%;                  /* 155/1440 */
-  top: 38%;                       /* 266/700 */
+  top: 33.25%;                    /* 266/800 */
   width: 21.458%;                 /* 309/1440 */
   margin: 0;
   z-index: 2;
@@ -9395,7 +9610,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 .acad-whatif-cards {
   position: absolute;
   left: 18.75%;                   /* 270/1440 */
-  top: 50.286%;                   /* 352/700 */
+  top: 44%;                       /* 352/800 */
   z-index: 2;
   margin: 0;
   padding: 0;
@@ -9464,7 +9679,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 .acad-whatif-footer {
   position: absolute;
   left: 50%;
-  top: 86.714%;                   /* 607/700 */
+  top: 75.875%;                   /* 607/800 */
   transform: translateX(-50%);
   margin: 0;
   z-index: 2;
@@ -9475,6 +9690,40 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   color: #fff;
   white-space: nowrap;
   text-align: center;
+}
+
+/* CTA под фразой-финалом — top=660 при высоте 800 (30px воздуха под текстом);
+   низ кнопки на ~88% высоты, то есть выше нижней растушёвки стыка (с 90%). */
+.acad-whatif-btn {
+  position: absolute;
+  left: 50%;
+  top: 82.5%;                     /* 660/800 */
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 20px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid #ffc800;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: min(1.111vw, 16px);  /* 16/1440 */
+  font-weight: 400;
+  color: #fff5ef;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.6s var(--ease-luxe), transform 0.18s var(--ease-luxe);
+}
+.acad-whatif-btn:hover {
+  background: rgba(255, 200, 0, 0.12);
+  transform: translateX(-50%) translateY(-1px);
+}
+.acad-whatif-btn:active { transform: translateX(-50%) scale(0.986); }
+@media (prefers-reduced-motion: reduce) {
+  .acad-whatif-btn { transition: none; }
+  .acad-whatif-btn:hover,
+  .acad-whatif-btn:active { transform: translateX(-50%); }
 }
 
 /* ── Mobile — Figma 686:1049 (375×1075) ────────────────────────────────── */
@@ -9550,6 +9799,13 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
     font-size: min(6.4vw, 24px);;             /* 24/375 */
     line-height: 1.05;            /* небольшой воздух между строками */
     white-space: normal;
+  }
+  /* CTA под фразой: фраза занимает 930-980, дальше 20px воздуха */
+  .acad-whatif-btn {
+    top: 93.023%;                 /* 1000/1075 */
+    padding: 3.733vw 5.333vw;     /* 14/20 → vw */
+    font-size: min(4.267vw, 16px);
+    border-radius: 2.667vw;       /* 10/375 */
   }
 }
 
@@ -10231,6 +10487,17 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 .acad-step1-line-prefix {
   display: block; /* desktop: «Ближайший старт:» на отдельной строке */
 }
+/* Пояснение под статусом набора («Вы можете оставить заявку на поток в 2027г.»):
+   та же гарнитура, что у строки выше, но мельче и приглушённее — статус должен
+   читаться первым. */
+.acad-step1-note {
+  display: block;
+  margin-top: 4px;
+  font-size: min(1.0417vw, 15px);
+  font-weight: 400;
+  line-height: 1.35;
+  opacity: 0.8;
+}
 .acad-step1-date {
   display: block; /* desktop: «Сентябрь 2026» на отдельной 3-й строке */
   font-family: var(--font-heading);
@@ -10334,6 +10601,14 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
     inset: auto 0 0 0;
     height: 64.9%;                       /* 490/755 */
   }
+  /* Растушёвка стыков (.acad-step1-bg::after) живёт на bg-обёртке, а на мобиле
+     обёртка — только нижние 64.9% секции. Из-за этого верхний стоп градиента
+     (#140b04 → прозрачный) рисовался не по верхней кромке блока, а на 35% его
+     высоты — тёмная полоса поперёк экрана. Вытягиваем псевдоэлемент на всю
+     секцию, чтобы растушёвка снова села на её верхний стык. */
+  .acad-step1-bg.mobile-only::after {
+    top: -54.08%;                        /* 265/490 — верхняя кромка секции */
+  }
   .acad-step1-title {
     top: 9.4%;                           /* 71/755 */
     font-size: 9.6vw;                    /* 36/375 */
@@ -10363,11 +10638,16 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
     font-size: 4.267vw;                  /* 16/375 — Raleway */
     line-height: 1.4;
   }
-  /* На мобиле «Ближайший старт: Сентябрь 2026» — одной строкой (per Figma) */
+  /* ⚠️ Раньше здесь было `display: inline` — «Ближайший старт: Сентябрь 2026»
+     в макете стояло одной строкой. С 08.10.2026 текст другой («Поток закрыт» +
+     пояснение про поток 2027), и склеивать их в строку нельзя: остаются
+     блоками, как на десктопе. */
   .acad-step1-line-prefix,
-  .acad-step1-date {
-    display: inline;
+  .acad-step1-date,
+  .acad-step1-note {
+    display: block;
   }
+  .acad-step1-note { font-size: 3.7333vw; }   /* 14/375 */
   .acad-step1-date {
     font-size: 6.4vw;                    /* 24/375 — Cormorant Light */
     line-height: 1.4;
@@ -13409,10 +13689,18 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   color: #fff5ef;
   text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
+/* Пояснение под статусом набора. ⚠️ 08.10.2026 роль строки изменилась: раньше
+   здесь стояла дата «Сентябрь 2026» тем же кеглем, что строка выше, и шла с ней
+   встык; теперь это «Вы можете оставить заявку на поток в 2027г.» — отдельной
+   строкой, мельче и приглушённее, чтобы «Поток закрыт» читалось первым. */
 .first-enroll-date {
+  display: block;
+  margin-top: 4px;
   font-family: var(--font-heading);
   font-weight: 300;
-  font-size: min(1.435vw, 24px);     /* 24/1672 */
+  font-size: min(1.077vw, 18px);
+  line-height: 1.2;
+  opacity: 0.8;
 }
 .first-enroll-btn {
   display: inline-flex;
@@ -13494,7 +13782,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   .first-enroll-title-d { display: none; }
   .first-enroll-title-m { display: block; white-space: pre-line; text-transform: uppercase; }
   .first-enroll-sub { font-size: min(4.8vw, 20px); }   /* 18/375 (было 14 — мелко для серифа Light) */
-  .first-enroll-date { font-size: min(5.9vw, 24px); }  /* 22/375 */
+  .first-enroll-date { font-size: min(4.267vw, 17px); }  /* пояснение мельче статуса */
   .first-enroll-btn { width: 86vw; height: auto; padding: 4vw 5vw; font-size: min(4vw, 16px); margin-top: 4vw; border-radius: 2.6vw; }   /* высота от паддингов (в базе фикс. height) */
   .first-enroll-note { max-width: 88vw; font-size: min(3.2vw, 13px); margin-top: 5vw; padding: 4vw 5vw; border-radius: 3vw; }   /* 12/375 (было 10) */
 }
@@ -13947,7 +14235,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   .first-enroll-text { gap: min(4.5vh, 22px); }
   .first-enroll-title { font-size: min(6.6vh, 32px); }
   .first-enroll-sub { font-size: min(3.2vh, 16px); }
-  .first-enroll-date { font-size: min(3.2vh, 16px); }
+  .first-enroll-date { font-size: min(2.6vh, 13px); }
   .first-enroll-note { max-width: 80vw; font-size: min(1.7vh, 9.5px); margin-top: 1.6vh; padding: 1.6vh 3vh; border-radius: 1.2vh; }
   .first-enroll-btn {
     width: min(46vw, 300px);
@@ -14284,22 +14572,22 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   }
 }
 
-/* ───── Chat Widget ───── */
+/* ───── Chat Widget ─────
+   Кнопка живёт в шапке (Header.tsx), рядом с «Консультацией», поэтому сам
+   виджет — обычный элемент потока, а не плавающий блок в углу. Окно чата
+   при этом остаётся фиксированным и открывается под шапкой справа. */
 .chat-widget {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 9999;
+  position: static;
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
+  align-items: center;
 }
 
 .chat-btn {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
+  /* Квадрат в одну линию с кнопкой «Консультация» (её высота — 33px). */
+  width: 33px;
+  height: 33px;
+  border-radius: 8px;
+  flex: none;
   border: none;
   background: radial-gradient(circle at 40% 32%, #3d3126 0%, #241a12 45%, #14100c 100%);
   color: #fff;
@@ -14326,7 +14614,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   left: 0;
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  border-radius: 8px;
   background: radial-gradient(circle at 50% 50%, rgba(224, 145, 47, 0.45), transparent 70%);
   pointer-events: none;
   transform-origin: center;
@@ -14342,7 +14630,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 }
 .chat-btn-ai {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 19px;
+  font-size: 14px;
   letter-spacing: 0.5px;
   color: #f4cd8f;
   line-height: 1;
@@ -14357,8 +14645,14 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 .chat-btn--open .chat-btn-icon--chat { opacity: 0; transform: scale(0.6) rotate(45deg); }
 
 .chat-window {
+  /* Кнопка теперь в шапке, а окно остаётся плавающим: открывается под
+     шапкой у правого края экрана. */
+  position: fixed;
+  top: 84px;
+  right: 24px;
+  z-index: 9998;
   width: 360px;
-  height: 500px;
+  height: min(500px, calc(100vh - 108px));
   background: #0d0d0d;
   border-radius: 16px;
   overflow: hidden;
@@ -14527,22 +14821,19 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 .chat-send:hover:not(:disabled) { background: #5c3000; }
 .chat-send:disabled { opacity: 0.35; cursor: not-allowed; }
 
-/* Горизонтальный телефон (≤768 landscape): плавающая кнопка чата садилась
-   ровно на строку «Публичная оферта | Политика конфиденциальности» в подвале
-   и перекрывала ссылку — приподнимаем её над этой строкой. */
-@media (max-width: 768px) and (orientation: landscape) {
-  .chat-widget { bottom: 64px; right: 14px; }
+/* На узких экранах окно занимает почти всю ширину и открывается под
+   мобильной шапкой (56px). Кнопка стоит в шапке и отдельных правил не
+   требует. */
+@media (max-width: 768px) {
+  .chat-window {
+    top: 66px;
+    right: 12px;
+    width: calc(100vw - 24px);
+    height: min(430px, calc(100vh - 90px));
+  }
 }
 
 @media (max-width: 480px) {
-  .chat-widget {
-    bottom: 16px;
-    right: 16px;
-  }
-  .chat-window {
-    width: calc(100vw - 32px);
-    height: 430px;
-  }
   body {
     padding-bottom: 0;
   }
@@ -18861,10 +19152,8 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 @media (min-width: 600px) and (max-width: 1023px) {
   .sidemenu-panel { width: 420px; }
   .sidemenu-close {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    transform: none;
+    top: 18px;
+    right: 18px;
   }
 }
 
@@ -19379,4 +19668,3599 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 
 @media (prefers-reduced-motion: reduce) {
   .tl-book__btn, .tl-cta { transition: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   /shop — интернет-магазин. Блок 1: витрина записей и курсов.
+   Figma desktop: node 883:1256 (1440×1075).
+
+   Фон — запечённая картинка (нейросеть), текст и карточки — живой DOM
+   поверх неё. Координаты — в % от секции с комментарием-замером из макета.
+   Мобильного макета пока нет: <768px карточки складываются в одну колонку.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Высота НЕ фиксирована: каталог будет пополняться, и при втором ряде карточек
+   секция с `aspect-ratio` просто обрезала бы их (overflow: hidden). Поэтому всё
+   содержимое блока лежит в потоке, а замеры макета переведены в отступы (vw от
+   базы 1440). При одном ряде высота складывается ровно в 1155 — как было.
+   Фон-картинка держит свои пропорции вверху, ниже секция залита тоном её
+   нижней кромки — стык картинки и заливки не виден. */
+.shop-hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: rgb(190, 180, 172);   /* = нижняя кромка фонового кадра */
+  padding: 5.9722vw 0 7.1528vw;     /* 86/1440 сверху, 103/1440 снизу */
+}
+.shop-hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  /* Фон занимает секцию целиком, но не выше пропорции кадра (1155 при 1440):
+     на коротком каталоге он ровно по секции, а когда добавится второй ряд —
+     остановится на своей высоте, дальше идёт заливка. Через `aspect-ratio`
+     не выходит: при коротком блоке кадр вылезал за низ и обрезался. */
+  height: 100%;
+  max-height: 74.6528vw;            /* 1075/1440 — пропорция кадра из макета */
+  z-index: 0;
+  pointer-events: none;
+}
+/* Кадр заканчивается там, где начинается заливка секции, поэтому растворяем
+   последние ~120px картинки в тон заливки — иначе на длинном каталоге виден
+   обрыв фона. */
+.shop-hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(190, 180, 172, 0) calc(100% - 120px),
+    rgb(190, 180, 172) 100%
+  );
+}
+
+/* ── Шапка блока ──────────────────────────────────────────────────────── */
+.shop-overline,
+.shop-title,
+.shop-note {
+  position: relative;
+  z-index: 2;
+  margin: 0 auto;
+  text-align: center;
+  white-space: pre-line;            /* переносы \n приходят из translations */
+  color: #000;
+}
+.shop-overline {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(12px, 1.1111vw, 16px);   /* 16/1440 */
+  line-height: 1.375;               /* 44px на 2 строки */
+}
+.shop-title {
+  margin-top: 0.7639vw;             /* 11px — зазор до заголовка (141 в макете) */
+  width: 52.6389%;                  /* 758/1440 */
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(26px, 3.0556vw, 44px);   /* 44/1440 — 52 из макета оказалось
+                                              крупно; 44 = кегль H1 на сайте */
+  line-height: 1.212;               /* 126px на 2 строки */
+  text-transform: uppercase;
+  font-feature-settings: 'lnum' 1, 'pnum' 1;
+}
+/* EN длиннее RU: «CONSTELLATIONS AND COURSES» при 52px не влезает в 758px и
+   уходит в третью строку, наезжая на подпись. Сбавляем кегль до 46px — строка
+   ложится в две, как в макете. */
+html[data-lang='en'] .shop-title {
+  font-size: clamp(22px, 2.7083vw, 39px);   /* 39/1440 — EN длиннее, тот же запас */
+}
+
+.shop-note {
+  margin-top: 0.7639vw;             /* 11px — подпись (278 в макете) */
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: clamp(16px, 1.6667vw, 24px);   /* 24/1440 */
+  line-height: 1.2;
+}
+
+/* ── Панель навигации: тип продукта + поиск ──────────────────────────────
+   В макете её нет — собрана в стилистике витрины: та же ширина, что у сетки,
+   те же скругления и кегли, что у карточек. ── */
+.shop-toolbar {
+  position: relative;
+  z-index: 2;
+  width: 92.3611%;                  /* 1330/1440 */
+  margin: 2.2917vw 3.4722% 0 4.1667%;   /* 33px сверху; поля 60 и 50 из макета */
+  display: flex;
+  align-items: center;
+  /* Поиск и фильтры — единой группой слева, поиск первым (он же первый в DOM,
+     так что и по Tab попадаешь сначала в него). */
+  justify-content: flex-start;
+  gap: min(1.1111vw, 16px);
+}
+.shop-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: min(0.5556vw, 8px);
+}
+/* Вертикальная черта между группами «тип» и «стоимость». */
+.shop-toolbar-sep {
+  flex: none;
+  width: 1px;
+  height: min(1.5278vw, 22px);
+  background: rgba(51, 32, 0, 0.3);
+}
+.shop-filter {
+  height: min(2.2222vw, 32px);
+  padding: 0 min(0.9028vw, 13px);
+  border: 1px solid rgba(51, 32, 0, 0.35);
+  border-radius: min(0.5556vw, 8px);
+  background: rgba(255, 255, 255, 0.4);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(10px, 0.8333vw, 12px);
+  color: var(--text-mid);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.6s var(--ease-luxe), color 0.6s var(--ease-luxe),
+              border-color 0.6s var(--ease-luxe), transform 0.18s var(--ease-luxe);
+}
+.shop-filter:hover { border-color: var(--text-dark); color: var(--text-dark); }
+.shop-filter:active { transform: scale(0.986); }
+.shop-filter--active,
+/* :hover идёт следом за кликом (курсор остаётся на кнопке) и с равной
+   специфичностью перебивал цвет активной — поэтому дублируем явно. */
+.shop-filter--active:hover {
+  background: #432913;
+  border-color: #432913;
+  color: var(--cream);
+}
+
+.shop-search {
+  display: flex;
+  align-items: center;
+  width: min(16.6667vw, 240px);     /* 240/1440 */
+  height: min(2.2222vw, 32px);
+  border: 1px solid rgba(51, 32, 0, 0.35);
+  border-radius: min(0.5556vw, 8px);
+  background: rgba(255, 255, 255, 0.4);
+  transition: border-color 0.6s var(--ease-luxe);
+}
+.shop-search:focus-within { border-color: var(--text-dark); }
+.shop-search__icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0 7px 0 10px;
+  color: var(--text-mid);
+}
+.shop-search__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding-right: 11px;
+  border: 0;
+  background: none;
+  outline: none;
+  font-family: var(--font-body);
+  /* 16px не уменьшаем даже здесь: iOS Safari (в том числе iPad в ландшафте,
+     который проходит под десктопные правила) зумит страницу при фокусе. */
+  font-size: 16px;
+  color: var(--text-dark);
+}
+.shop-search__input::placeholder { color: rgba(74, 56, 40, 0.6); }
+
+.shop-empty {
+  position: relative;
+  z-index: 2;
+  width: 92.3611%;
+  margin: 2.2222vw 3.4722% 0 4.1667%;
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.1111vw, 16px);
+  color: var(--text-mid);
+}
+
+/* ── Сетка карточек ──────────────────────────────────────────────────── */
+.shop-grid {
+  position: relative;
+  z-index: 2;
+  width: 92.3611%;                  /* 1330/1440 */
+  margin: 2.2222vw 3.4722% 0 4.1667%;   /* 32px сверху: по макету было 63px,
+                                           заказчик попросил поднять карточки */
+  display: grid;
+  /* 5 карточек в ряд вместо 4 из макета — по просьбе заказчика. Колонка =
+     (1330 − 4×34) / 5 ≈ 239px (в макете 307), то есть 17.955% ширины сетки.
+     Ширина фиксированная (не 1fr) + `auto-fit`: при полном ряде он занимает
+     всю сетку, а размер карточки НЕ меняется — он утверждён заказчиком.
+     ⚠️ Неполный ряд прижат ВЛЕВО (08.10.2026, просьба заказчика «при
+     фильтрации выравнивание по левому краю»). До этого стояло
+     `justify-content: center`, и выбранная пара карточек уезжала на середину
+     полосы, не совпадая с левым полем заголовка, панели и FAQ. Теперь первая
+     карточка всегда стоит на поле сетки — и в полном ряде, и под фильтром. */
+  grid-template-columns: repeat(auto-fit, 17.955%);
+  justify-content: start;
+  /* column-gap в процентах считается от ширины СЕТКИ (1330), а не от секции:
+     34/1330 = 2.556%. row-gap в % от auto-высоты схлопнулся бы в 0 — он в vw. */
+  column-gap: 2.556%;               /* 34/1330 */
+  row-gap: 2.3611vw;                /* 34/1440 — зазор между рядами карточек */
+}
+
+.shop-card {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 307 / 601;
+  background: #432913;
+  border: 1px solid rgba(64, 54, 36, 0.9);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.shop-card-media {
+  position: relative;
+  flex: none;
+  aspect-ratio: 1 / 1;              /* 306×306 */
+  /* Обложка кликабельна (07.10.2026), и этот же класс стоит на <a>/<Link>:
+     без display:block ссылка остаётся строчной и aspect-ratio к ней не
+     применяется — картинка схлопывается в ноль. */
+  display: block;
+  overflow: hidden;
+}
+/* Отклик на наведение такой же мягкий, как у названия-ссылки. */
+a.shop-card-media { transition: opacity 0.6s var(--ease-luxe); }
+a.shop-card-media:hover { opacity: 0.85; }
+/* Мобильная обложка (если у товара она есть) показывается вместо основной
+   ниже 700px — см. @media (max-width: 699px). */
+.shop-card-img--m { display: none; }
+
+.shop-card-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  /* Ритм и поля ужаты пропорционально сужению колонки (307 → 239).
+     Сверху больше: в макете блок текста начинается не вплотную к картинке. */
+  gap: min(0.5556vw, 8px);
+  padding: min(1.1806vw, 17px) min(0.9722vw, 14px) min(0.8333vw, 12px);
+}
+
+/* Тип + название — одна группа: свой мелкий зазор, а не общий ритм тела. */
+.shop-card-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  /* 06.10.2026 зазор ужали вдвое (4 → 2) — строки стояли слишком далеко.
+     07.10.2026 заказчик попросил наоборот, воздуха: название и тип читались
+     одной строкой-«забором», как в шапке лендинга. Вернули 5px — поровну
+     между тем и другим. */
+  gap: min(0.3472vw, 5px);
+}
+
+.shop-card-type {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  /* Надпись типа — служебная: по просьбе заказчицы мельче названия и тише по
+     цвету, чтобы первым читалось имя товара. */
+  font-size: clamp(9px, 0.6944vw, 10px);
+  line-height: 1.05;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+/* Название товара. В макете витрины его нет — добавлено по просьбе
+   заказчицы: строка типа, под ней имя расстановки/курса. Две строки максимум:
+   карточка фиксированной высоты, а UA/EN длиннее RU. */
+.shop-card-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(12px, 1.0417vw, 15px);
+  line-height: 1.08;                  /* было 1.15 — строка стояла далеко от типа */
+  color: #fff;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Название — ссылка на страницу товара (если лендинг есть), но выглядит как
+   обычный заголовок: на телефоне «ПОДРОБНЕЕ» скрыто и переход идёт отсюда. */
+.shop-card-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+.shop-card-title-link:hover { opacity: 0.8; }
+
+.shop-card-meta,
+.shop-card-desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(10px, 0.7639vw, 11px);   /* 13 в макете */
+  color: #fff;
+}
+.shop-card-meta { line-height: 1.4; }
+.shop-card-desc {
+  line-height: 1.462;                       /* 19/13 */
+  /* Анонс — ровно 2 строки, как в макете: иначе длинный текст (и особенно
+     UA/EN, которые на 10–30% длиннее RU) выдавливает кнопку и цену и ломает
+     карточку фиксированной высоты. Полный текст — на странице товара. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.shop-card-head,
+.shop-card-type,
+.shop-card-title,
+.shop-card-meta,
+.shop-card-desc,
+.shop-card-divider,
+.shop-card-buy,
+.shop-card-price { flex: none; }
+
+.shop-card-more {
+  flex: none;
+  margin: auto 0 0;                 /* свободное место уходит над ссылкой */
+  padding: 0;
+  border: 0;
+  background: none;
+  align-self: stretch;
+  text-align: right;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(8px, 0.625vw, 9px);      /* 11 в макете */
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.6s var(--ease-luxe);
+}
+.shop-card-more:hover { opacity: 0.7; }
+/* Ссылка и кнопка «ПОДРОБНЕЕ» выглядят одинаково; у товара без лендинга
+   кнопка неактивна — вести пока некуда. */
+a.shop-card-more { text-decoration: none; display: block; }
+.shop-card-more[disabled] { opacity: 0.45; cursor: default; }
+.shop-card-more[disabled]:hover { opacity: 0.45; }
+/* Товар без страницы: надписи нет, остаётся только распорка с margin-top:auto —
+   строка не занимает высоты, освободившееся место уходит в отступ над ней. */
+.shop-card-more--empty { display: block; height: 0; line-height: 0; }
+
+.shop-card-divider {
+  display: block;
+  height: 1px;
+  background: #fff;
+}
+
+/* Один и тот же вид у платной кнопки (<button>) и у бесплатной ссылки (<a>). */
+.shop-card-buy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  height: min(2.5694vw, 37px);      /* 47 в макете */
+  border: 1px solid var(--cream);
+  border-radius: min(0.5556vw, 8px);
+  background: none;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(11px, 0.9028vw, 13px);   /* 16 в макете */
+  color: var(--cream);
+  cursor: pointer;
+  font-feature-settings: 'lnum' 1, 'pnum' 1;
+  transition: background 0.6s var(--ease-luxe), color 0.6s var(--ease-luxe),
+              transform 0.18s var(--ease-luxe);
+}
+.shop-card-buy:hover {
+  background: var(--cream);
+  color: #432913;
+}
+.shop-card-buy:active { transform: scale(0.986); }
+
+.shop-card-price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.shop-card-price-label {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(10px, 0.8333vw, 12px);   /* 15 в макете */
+  color: var(--cream);
+  font-feature-settings: 'lnum' 1, 'pnum' 1;
+}
+.shop-card-price-value {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(16px, 1.4583vw, 21px);   /* 27 в макете */
+  line-height: 1.2;
+  color: #fff;
+  white-space: nowrap;
+  font-feature-settings: 'lnum' 1, 'pnum' 1;
+}
+
+/* ── Узкие экраны: отдельного макета витрины ещё нет ─────────────────────
+   Макет прислан только десктопный (1440). Пока его нет для планшета и
+   телефона — не растягиваем абсолютную раскладку (при height:auto проценты
+   считаются от вычисленной высоты и текст наезжает друг на друга), а честно
+   переводим шапку блока и сетку в обычный поток. ── */
+@media (max-width: 1100px) {
+  .shop-hero {
+    aspect-ratio: auto;
+    /* Снизу 130px — ровно высота растушёвки стыка: иначе её перекрывают
+       карточки (они выше по z-index) и переход к FAQ снова выглядит резким. */
+    padding: calc(56px + 7vw) 0 130px;  /* сверху — под фиксированную шапку */
+  }
+  /* position: relative, а НЕ static: z-index работает только на
+     позиционированных элементах, иначе абсолютный фон-картинка (z-index:0)
+     ложится поверх текста в потоке и блок выглядит пустым. */
+  .shop-overline,
+  .shop-title,
+  .shop-note {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: auto;
+    max-width: 88%;
+    margin: 0 auto;
+  }
+  .shop-title { margin-top: 2.2vw; }
+  .shop-note { margin-top: 1.8vw; }
+  .shop-toolbar,
+  .shop-empty {
+    position: relative;
+    z-index: 2;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: 92%;
+    margin: 5vw auto 0;
+  }
+  .shop-toolbar { flex-wrap: wrap; gap: 12px; }
+  /* Панель здесь уже переносится по строкам — черта повисала бы в конце
+     строки; группы и так разделены переносом. */
+  .shop-toolbar-sep { display: none; }
+  .shop-filter { height: 36px; padding: 0 12px; font-size: 12px; border-radius: 8px; }
+  .shop-search { height: 36px; width: min(260px, 100%); border-radius: 8px; }
+  .shop-grid {
+    position: relative;
+    z-index: 2;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: 92%;
+    margin: 2.5vw auto 0;
+    gap: 3vw;
+  }
+  .shop-card { aspect-ratio: auto; }
+  .shop-card-body {
+    gap: 14px;
+    padding: 24px 18px 18px;
+  }
+}
+
+/* Планшет (и портрет 700–768, где сайт уже показывает десктопный футер) — 2×2. */
+@media (min-width: 700px) and (max-width: 1100px) {
+  .shop-grid { grid-template-columns: repeat(2, 1fr); }
+  /* ⚠️ В ландшафте планшета (от 900px — это iPad 1024, 1180 и 1366 лежащий)
+     два столбца давали карточку 456×766: обложка во всю ширину колонки и
+     огромный пустой низ. Три столбца возвращают ей пропорции, близкие к
+     десктопным (на 1024 — 299×560 против 239×467). Правило ниже по тексту
+     блока, чтобы перебить `repeat(2, 1fr)`. */
+  .shop-overline { font-size: 16px; }
+  .shop-title { font-size: 34px; }
+  html[data-lang='en'] .shop-title { font-size: 30px; }
+  .shop-note { font-size: 22px; }
+  .shop-card-type { font-size: 12px; }
+  .shop-card-title { font-size: 20px; }
+  .shop-card-meta,
+  .shop-card-desc { font-size: 13px; }
+  .shop-card-more { font-size: 11px; }
+  .shop-card-buy { height: 47px; font-size: 15px; border-radius: 10px; }
+  .shop-card-price-label { font-size: 14px; }
+  .shop-card-price-value { font-size: 24px; }
+}
+
+/* Ландшафт планшета — три карточки в ряд (см. комментарий выше).
+   ⚠️ Второе условие — лежачие телефоны шире 699 (844×390, 932×430 и т.п.):
+   08.10.2026 витрину адаптировали под горизонтальный телефон, и там
+   действует то же соглашение, что на лендингах — планшетная раскладка.
+   Двумя столбцами на 844 карточка выходила 376×685, во весь экран. */
+@media (min-width: 900px) and (max-width: 1100px),
+       (min-width: 700px) and (max-width: 899px) and (orientation: landscape) {
+  .shop-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Телефон — одна колонка, размеры в vw от базы 375 (конвенция проекта). */
+@media (max-width: 699px) {
+  .shop-toolbar,
+  .shop-empty { width: 84%; }       /* 315/375 — по ширине карточек */
+  .shop-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3.2vw;
+  }
+  .shop-toolbar-sep { display: none; }
+  /* ── Фильтры — два ряда кнопок по ширине колонки ─────────────────────
+     09.10.2026, просьба заказчика «фильтр и кнопки поехали, адаптируй 375».
+     До этого каждая группа была горизонтальной ЛЕНТОЙ с прокруткой (приём от
+     01.10.2026, когда 4 типа и 3 цены занимали три строки): лента выезжала за
+     поля до краёв экрана. С возвратом кнопки «Все» строка типов выросла до
+     425px при экране 375 — «Вебинары» торчали за край обрезанными, без всякого
+     намёка на прокрутку, и панель читалась сломанной.
+     Кнопок стало меньше (у цен их две), поэтому лента больше не нужна: кегли
+     ужаты, и ряды переносятся внутри колонки 315 — типы в одну строку, цены во
+     вторую. ⚠️ Размеры в px (34/12), а не в vw: в vw кнопки ужимаются вместе с
+     экраном и на узких телефонах текст мельчает (та же причина, что была у
+     ленты). 12px ниже принятой в проекте нижней границы 13 — осознанно, как и
+     в карточках витрины. */
+  .shop-filters {
+    gap: 8px;
+    flex-wrap: wrap;
+    overflow: visible;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .shop-filter {
+    flex: 0 0 auto;
+    height: 34px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .shop-search { width: 100%; height: 10.1333vw; }
+  .shop-grid {
+    width: 84%;                     /* 315/375 */
+    grid-template-columns: 1fr;
+    gap: 4.2667vw;                  /* 16/375 — карточки стали ниже */
+  }
+  .shop-overline { font-size: 4.267vw; }      /* 16/375 */
+  /* Заголовок витрины на телефоне уменьшен по просьбе заказчика (01.10.2026):
+     было 8.8vw (33px при 375). 26px — крупнейший кегль, при котором строка
+     «Расстановки и курсы» ещё влезает в колонку целиком (замер: 311 из 325);
+     на 28 она переносилась, и заголовок ложился в три строки вместо двух. */
+  .shop-title { font-size: 6.9333vw; }        /* 26/375 */
+  /* EN длиннее: «Constellations and courses» влезает в строку только с 20px
+     (замер: 311 из 325) — иначе заголовок распадается на три строки. */
+  html[data-lang='en'] .shop-title { font-size: 5.3333vw; }   /* 20/375 */
+  .shop-note { font-size: 5.333vw; }          /* 20/375 */
+
+  /* ── Карточка на телефоне ──────────────────────────────────────────
+     По просьбе заказчика (01.10.2026): обложка сверху — прямоугольник 2:1,
+     под ней текст — квадратное поле. До этого пробовали горизонтальную карточку (обложка слева) и
+     оверлей (текст поверх кадра): на обложках с собственным крупным текстом
+     оверлей давал кашу. Десктоп и планшет (2 колонки) не тронуты. */
+  .shop-card { aspect-ratio: auto; }
+  /* Обложка — прямоугольник 2:1: по высоте ровно половина ширины карточки. */
+  .shop-card-media {
+    flex: none;
+    aspect-ratio: 2 / 1;
+  }
+  /* У кого есть свой мобильный кадр — показываем его вместо квадратного. */
+  .shop-card-media:has(.shop-card-img--m) .shop-card-img--d { display: none; }
+  .shop-card-img--m { display: block; }
+  .shop-card-body {
+    /* Поле под обложкой. Было квадратом (1/1), но на RU контент до него не
+       дотягивал и свободные 27px уходили в зазор перед «ПОДРОБНЕЕ» — заказчик
+       попросил его сократить (06.10.2026). 0.926 оставляет над строкой
+       «ПОДРОБНЕЕ» воздух примерно в полторы строки вместо трёх.
+       Пропорция по-прежнему предпочтительная, а не жёсткая: на UA/EN текст
+       длиннее, и пусть поле вырастет, чем обрежет строку. */
+    aspect-ratio: 1 / 0.926;
+    min-width: 0;
+    gap: 2.9333vw;                  /* 11/375 */
+    padding: 5.3333vw 4.8vw;        /* 20/375 и 18/375 */
+  }
+  /* На телефоне заголовок крупнее (20px), и даже 2px зазора читались щелью. */
+  /* На телефоне заголовок крупнее (20px), поэтому и зазор больше. */
+  .shop-card-head { gap: 2.1333vw; }            /* 8/375 */
+  .shop-card-type { font-size: 3.2vw; }       /* 12/375 */
+  .shop-card-title { font-size: 5.3333vw; }   /* 20/375 */
+  .shop-card-meta,
+  .shop-card-desc { font-size: 3.4667vw; }    /* 13/375 */
+  .shop-card-more { font-size: 2.9333vw; }    /* 11/375 */
+  .shop-card-buy {
+    height: 11.7333vw;                        /* 44/375 */
+    font-size: 4.267vw;                       /* 16/375 — меньше нельзя */
+    border-radius: 2.4vw;
+  }
+  .shop-card-price-label { font-size: 3.7333vw; }   /* 14/375 */
+  .shop-card-price-value { font-size: 6.4vw; }      /* 24/375 */
+}
+
+/* ── Горизонтальный телефон — раскладка планшета 1024 ────────────────────
+   08.10.2026, просьба заказчика «адаптировать 667×375 магазина». Берём то же
+   соглашение, что уже действует на лендингах товаров: лежачий телефон живёт
+   по планшетной раскладке, пропорционально уменьшенной, а не по мобильной.
+   Было: две колонки с мобильными кеглями в px — карточка 290×620 во весь
+   экран, обложка мобильным кадром 2:1, подвал мобильный. Стало: сетка как на
+   1024 (три в ряд) и кегли в его долю 0.65 (667/1024) — карточка 191×390
+   против 294×603 на планшете. */
+@media (max-width: 699px) and (orientation: landscape) {
+  .shop-hero { padding: calc(56px + 4vw) 0 130px; }
+  .shop-toolbar,
+  .shop-empty { width: 92%; }
+  .shop-toolbar {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+  /* Лента с прокруткой — приём мобильного портрета; здесь кнопки мелкие и
+     помещаются в строку, поэтому возвращаем обычный перенос. */
+  .shop-filters {
+    gap: 6px;
+    flex-wrap: wrap;
+    overflow: visible;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .shop-toolbar-sep { display: none; }
+  .shop-filter {
+    flex: none;
+    height: 30px;
+    padding: 0 9px;
+    font-size: 10px;
+    border-radius: 7px;
+  }
+  /* ⚠️ Поле поиска 30px, а не 23 «строго по пропорции»: кегль у `input`
+     остаётся 16px (iOS Safari зумит страницу при фокусе на меньшем), и в
+     более низкое поле строка не влезает.
+     ⚠️ Шире делать нельзя: панель в строке — поиск + шесть кнопок + зазоры,
+     и на 667 это уже 569 из 614. Поэтому плейсхолдер здесь короткий
+     («Название или тип»), а полная формулировка живёт в `aria-label`. */
+  .shop-search { width: min(190px, 40%); height: 30px; border-radius: 7px; }
+  .shop-overline { font-size: 10px; }
+  .shop-title { font-size: 22px; }
+  html[data-lang='en'] .shop-title { font-size: 20px; }
+  .shop-note { font-size: 14px; }
+  .shop-grid {
+    width: 92%;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3vw;
+  }
+  /* Обложка снова квадрат, как на планшете и десктопе: мобильный кадр 2:1 из
+     блока ≤699 рассчитан на карточку во всю ширину экрана. */
+  .shop-card-media { aspect-ratio: 1 / 1; }
+  .shop-card-media:has(.shop-card-img--m) .shop-card-img--d { display: block; }
+  .shop-card-img--m { display: none; }
+  .shop-card-body {
+    /* `aspect-ratio` мобильного поля снимаем — высоту задаёт содержимое. */
+    aspect-ratio: auto;
+    gap: 9px;
+    padding: 16px 11px 11px;
+  }
+  .shop-card-head { gap: 3px; }
+  .shop-card-type { font-size: 8px; }
+  .shop-card-title { font-size: 13px; }
+  .shop-card-meta,
+  .shop-card-desc { font-size: 9px; }
+  .shop-card-more { font-size: 7px; }
+  .shop-card-buy { height: 31px; font-size: 10px; border-radius: 7px; }
+  .shop-card-price-label { font-size: 9px; }
+  .shop-card-price-value { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-card-more,
+  .shop-card-buy { transition: none; }
+  .shop-card-buy:active { transform: none; }
+}
+
+/* ── /shop: светлая тема FAQ и подвала ───────────────────────────────────
+   Блок 2 (Figma 871:1056) и подвал (871:1101) на витрине магазина — те же
+   компоненты сайта (<FAQSection />, <Footer />) с теми же текстами и
+   координатами, но на светлом камне: фон другой, текст чёрный.
+   Переопределяем только цвета и убираем тёмные растушёвки. ── */
+
+/* FAQ — светлый */
+#s-faq.faq-light { background: #ece3d6; }         /* тон камня — пока грузится фон */
+#s-faq.faq-light .faq-bg::after,
+#s-faq.faq-light::after { content: none; }        /* тёмные градиенты не нужны */
+#s-faq.faq-light .faq-bg img { object-position: right center; }
+#s-faq.faq-light .faq-inner { max-width: 1120px; }   /* 1040 + поля, как в макете */
+#s-faq.faq-light .faq-title { color: #000; }
+#s-faq.faq-light .faq-list,
+#s-faq.faq-light .faq-item { border-color: rgba(0, 0, 0, 0.12); }
+#s-faq.faq-light .faq-item__q { color: #1a1a1a; }
+#s-faq.faq-light .faq-item--open .faq-item__q { color: var(--gold-dim); }
+#s-faq.faq-light .faq-item__icon::before,
+#s-faq.faq-light .faq-item__icon::after { background: #000; }
+#s-faq.faq-light .faq-item--open .faq-item__icon::before,
+#s-faq.faq-light .faq-item--open .faq-item__icon::after { background: var(--gold-dim); }
+#s-faq.faq-light .faq-item__a { color: rgba(0, 0, 0, 0.7); }
+#s-faq.faq-light .faq-item__link { color: var(--gold-dim); }
+
+/* Подвал — светлый. Только от 700px: ниже работает отдельная мобильная
+   разметка подвала (.s12-m-*) со своими градиентами, и светлого мобильного
+   макета магазина ещё нет — там остаётся общий тёмный подвал.
+   ⚠️ Второе условие — горизонтальный телефон (08.10.2026): у лендингов там
+   раскладка макета, как на 1024, и подвал тоже десктопный. На витрине это
+   ничего не меняет — у неё в landscape остаётся мобильная разметка подвала,
+   и правила ложатся на скрытые элементы. */
+@media (min-width: 700px), (max-width: 699px) and (orientation: landscape) {
+.s12-footer.s12-figma.s12-light { background: #e7ddcd; }
+#s12.s12-figma.s12-light::before { content: none; }  /* чёрная растушёвка сверху */
+/* objectFit: fill — конвенция проекта для запечённых фонов: пропорции кадра и
+   секции расходятся на 0.5%, а cover срезал бы кромки. */
+#s12.s12-figma.s12-light .s12-bg img { object-fit: fill; }
+#s12.s12-figma.s12-light .s12-headline-block,
+#s12.s12-figma.s12-light .s12-currency-block,
+#s12.s12-figma.s12-light .s12-headline__hl,
+#s12.s12-figma.s12-light .s12-headline__rest,
+#s12.s12-figma.s12-light .s12-tagline,
+#s12.s12-figma.s12-light .s12-currency-title,
+#s12.s12-figma.s12-light .s12-currency-body,
+#s12.s12-figma.s12-light .s12-book,
+#s12.s12-figma.s12-light .s12-book__title,
+#s12.s12-figma.s12-light .s12-book__sub,
+#s12.s12-figma.s12-light .s12-legal__link,
+#s12.s12-figma.s12-light .s12-legal__sep,
+#s12.s12-figma.s12-light .s12-logo { color: #000; }
+#s12.s12-figma.s12-light .s12-book { border-color: #000; }
+#s12.s12-figma.s12-light .s12-book:hover { background: rgba(0, 0, 0, 0.06); }
+/* Иконки соцсетей — один и тот же svg, что и на тёмных страницах: brightness(0)
+   красит его в чёрный, как в макете, без второго комплекта файлов. */
+#s12.s12-figma.s12-light .s12-social__link img { filter: brightness(0); }
+}
+
+
+/* Сетка макета — на десктопе и на планшете (07.10.2026, просьба заказчика
+   «в планшетной версии поправить подвал, посмотри как в десктопе»).
+   Раньше правила жили только от 1101px, и на планшете подвал оставался в
+   общей раскладке сайта: левая колонка стояла на 110 вместо 146 (в долях
+   макета), а блок «Состояние» — на 146 вместо 184, то есть выше кнопки
+   книги, тогда как в макете они на одной линии.
+   ⚠️ Кегли подвала на планшете заданы в px (заголовок 20, абзац 12 — см.
+   медиа 769–1100 выше), а колонки здесь в % от 1440. На 1024 абзац «Состояние»
+   в ширине 315/1440 (224px) ложится в две строки, как в макете, а вот на
+   768–900 колонка всего 168px — там он рассыпался на три, и юр-ссылки тоже
+   ломались на две строки. Для этого диапазона кегли ужаты отдельным блоком
+   ниже. */
+@media (min-width: 700px), (max-width: 699px) and (orientation: landscape) {
+  /* ── Раскладка подвала магазина — Figma 893:1645 ───────────────────────
+     Общий подвал сайта (s12) собран по старому узлу 740:5xx, а у магазина
+     свой: левая колонка сдвинута вправо (202/206 вместо 154/155), правый
+     блок «Состояние» опущен на одну линию с кнопкой книги (259 вместо 207),
+     нижняя строка поднята (411/412 вместо 424/425). Переопределяем только
+     координаты и межстрочные, разметка та же. Все значения — % от 1440×495
+     с замером из макета рядом. ── */
+  #s12.s12-figma.s12-light .s12-headline-block {
+    top: 21.6162%;           /* 107/495 */
+    left: 14.0278%;          /* 202/1440 */
+    transform: none;         /* в макете это верхняя кромка блока, не центр */
+  }
+  /* В макете строка заголовка занимает 34px при кегле 28 — от этого зависит,
+     где начинается подпись (54px от верха блока). */
+  #s12.s12-figma.s12-light .s12-headline { line-height: 1.2143; }  /* 34/28 */
+  #s12.s12-figma.s12-light .s12-tagline { line-height: 1.1875; }   /* 19/16 */
+
+  #s12.s12-figma.s12-light .s12-book {
+    left: 14.3056%;          /* 206/1440 */
+    top: 52.3232%;           /* 259/495 */
+  }
+  /* Рамка книги в макете 210×67 — у неё те же поля 10/14, но строки выше. */
+  #s12.s12-figma.s12-light .s12-book__title { line-height: 1.2; }   /* 24/20 */
+  #s12.s12-figma.s12-light .s12-book__sub { line-height: 1.1875; }  /* 19/16 */
+
+  #s12.s12-figma.s12-light .s12-social {
+    left: 14.3056%;          /* 206/1440 */
+    top: 78.1818%;           /* 387/495 */
+  }
+
+  /* ⚠️ Правый край правой колонки — на том же поле, что и левая (202/1440),
+     а не на 1226 из макета (08.10.2026, просьба заказчика: «текст справа
+     съехал немного влево, поправь по внутренней сетке»). В макете левое поле
+     202, а правое выходило 214 — асимметрия в 12px читалась сдвигом всего
+     правого блока. Левая граница (911) и вертикали из макета не тронуты,
+     меняется только правая: колонка от этого шире на 12px. */
+  #s12.s12-figma.s12-light .s12-currency-block {
+    top: 52.3232%;           /* 259/495 — одна линия с кнопкой книги */
+    left: 63.2639%;          /* 911/1440 */
+    right: 14.0278%;         /* 202/1440 — симметрично левому полю подвала */
+    width: auto;
+    transform: none;
+  }
+  #s12.s12-figma.s12-light .s12-currency-title { line-height: 1.2143; }  /* 34/28 */
+  #s12.s12-figma.s12-light .s12-currency-body {
+    width: 100%;
+    line-height: 1.1875;     /* 19/16 — в макете абзац занимает 38px на две строки */
+    /* Перенос по ширине колонки, а не по \n из перевода: в макете строка
+       ломается по 315px, и жёсткий перенос давал третью строку. */
+    white-space: normal;
+  }
+
+  #s12.s12-figma.s12-light .s12-logo { top: 83.2323%; }   /* 412/495 */
+  #s12.s12-figma.s12-light .s12-legal {
+    top: 83.0303%;           /* 411/495 */
+    left: 63.2639%;          /* 911/1440 */
+    right: 14.0278%;         /* 202/1440 — то же правое поле, что у «Состояния» */
+    width: auto;
+  }
+  /* В макете разделитель — тонкая вертикальная линия 1×20, а не символ «|». */
+  #s12.s12-figma.s12-light .s12-legal__sep {
+    flex: none;              /* иначе флекс сжимает пустой span в ноль */
+    width: 1px;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.9);
+    color: transparent;
+    overflow: hidden;
+  }
+}
+
+/* ── Стык витрины и FAQ ──────────────────────────────────────────────────
+   Кромки двух фонов расходятся по тону: низ витрины — rgb(186,168,156)
+   (замер по первой строке кадра: фон отражён по вертикали), верх FAQ —
+   rgb(245,230,209). На границе это читалось ступенькой.
+
+   Лечим как на /reality-dna-method: обе стороны уводим в один тон. Берём не
+   среднюю точку, а светлый тон FAQ rgb(245,230,209) — на среднем получался
+   заметный сероватый пояс поперёк стыка. ── */
+.shop-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* Длинная и мягкая: на коротком градиенте осветление с rgb(190,180,172) до
+     тона FAQ читалось горизонтальной полосой поперёк страницы, даже когда сам
+     стык уже был бесшовным. */
+  height: 19.4444vw;                /* 280px при 1440 */
+  z-index: 1;                       /* поверх фона, но под текстом и карточками */
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(245, 230, 209, 0) 0%,
+    rgba(245, 230, 209, 0.25) 40%,
+    rgba(245, 230, 209, 0.6) 70%,
+    rgba(245, 230, 209, 0.88) 88%,
+    rgb(245, 230, 209) 100%
+  );
+}
+/* Вернуть псевдоэлемент фона FAQ (в светлой теме он выключен) — теперь он
+   растворяет верхнюю кромку в тот же тон. */
+#s-faq.faq-light .faq-bg::after {
+  content: '';
+  background: linear-gradient(
+    to bottom,
+    rgb(245, 230, 209) 0,
+    rgba(245, 230, 209, 0.5) 130px,
+    rgba(245, 230, 209, 0) 300px
+  );
+}
+
+@media (max-width: 1100px) {
+  .shop-hero::after { height: 220px; }
+}
+
+/* ── Стык FAQ и подвала (Figma 893:1645) ─────────────────────────────────
+   Второй жёсткий стык на странице. В том же узле макета заказчица заменила и
+   сам кадр подвала на более светлый — `shop-footer-bg-v3.png`, верх
+   rgb(236,215,186) вместо rgb(222,194,157) у прежнего v2. Тона сошлись, но
+   ровная линия по границе всё равно читалась.
+
+   Обе стороны уводим в среднюю точку rgb(239,223,202) между низом кадра FAQ
+   rgb(243,232,218) и верхом нового кадра подвала. Оба псевдоэлемента в светлой
+   теме были выключены — включаем их обратно уже светлыми. Только от 700px:
+   ниже светлого подвала нет. ── */
+/* Планшет-портрет 700–768: общий мобильный блок сайта прячет кадр FAQ
+   (.faq-bg { display: none }), но светлый подвал здесь уже включён — и между
+   витриной и подвалом оставалась плоская заливка с двумя видимыми линиями на
+   границах. В светлой теме кадр возвращаем: стыки тогда растушёвываются так же,
+   как на десктопе. */
+@media (min-width: 700px) and (max-width: 768px) {
+  #s-faq.faq-light .faq-bg { display: block; }
+  /* Та же щель в полпикселя, что и под подвалом, — теперь на стыке с витриной. */
+  #s-faq.faq-light { margin-top: -1px; }
+  /* ⚠️ Здесь был запас 230px — он остался от тёмного мобильного подвала,
+     куда уводила ЧЁРНАЯ растушёвка в 160px: без отступа она ложилась на
+     последний вопрос и тот тонул в затемнении. Но на 700–768 подвал давно
+     светлый, растушёвка тоже светлая (`#s-faq.faq-light::after`), и текст в
+     ней не тонет — 230px превратились в пустое поле. 07.10.2026, после того
+     как вопросов в магазине стало пять вместо восьми, заказчик это заметил
+     («очень много воздуха между FAQ и подвалом»). Приводим к общему запасу
+     светлого FAQ — 64px, как на планшете и десктопе. */
+  #s-faq.faq-light .faq-inner { padding-bottom: 64px; }
+  /* Высота секции FAQ здесь дробная, и между ней и подвалом оставалась
+     щель в полпикселя, сквозь которую просвечивал тёмный фон body —
+     тонкая линия ровно по стыку. Подтягиваем подвал на 1px. */
+  .s12-footer.s12-figma.s12-light { margin-top: -1px; }
+}
+
+@media (min-width: 700px) {
+  /* Запас под списком у светлого FAQ — 64px вместо общих 96px (07.10.2026,
+     просьба заказчика «убери воздух»). Общий FAQ сайта (8–9 вопросов) не
+     трогаем: там поле читается как часть ритма, а в магазине вопросов пять,
+     и под коротким списком та же величина выглядела дырой. Верхнее поле
+     списка (80px) оставлено как есть — иначе заголовок «FAQ» прижимается
+     к первому вопросу. */
+  #s-faq.faq-light .faq-inner { padding-bottom: 64px; }
+
+  /* Растушёвка живёт ТОЛЬКО на стороне FAQ и доводит его низ ровно до тона
+     верхней кромки кадра подвала — rgb(236,215,186). Градиент поверх самого
+     подвала не нужен: он приглушал верх кадра с золотой жилой, а в макете
+     она там яркая. */
+  #s-faq.faq-light::after {
+    content: '';
+    height: 260px;
+    background: linear-gradient(
+      to bottom,
+      rgba(236, 215, 186, 0) 0%,
+      rgba(236, 215, 186, 0.3) 45%,
+      rgba(236, 215, 186, 0.7) 75%,
+      rgb(236, 215, 186) 100%
+    );
+  }
+  /* Встречный градиент со стороны подвала. Тон на самой кромке у обеих сторон
+     одинаковый, но у подвала сразу под ней начинается ТЕКСТУРА — справа туда
+     попадает тёмная золотая жила, и она проявлялась скачком (замер по
+     колонкам: перепад до 78 единиц в правой трети при 4 в центре).
+     Поэтому раскрываем кадр медленно: сплошной тон на кромке и полная
+     картинка только к 150px. */
+  #s12.s12-figma.s12-light::before {
+    content: '';
+    height: 30.3%;                  /* 150/495 */
+    background: linear-gradient(
+      to bottom,
+      rgb(236, 215, 186) 0%,
+      rgba(236, 215, 186, 0.92) 12%,
+      rgba(236, 215, 186, 0.62) 40%,
+      rgba(236, 215, 186, 0.28) 70%,
+      rgba(236, 215, 186, 0) 100%
+    );
+  }
+}
+
+/* Телефон: светлого подвала нет — ниже 700px работает общая тёмная мобильная
+   разметка (.s12-m-*), и светлый FAQ обрывался в чёрное ровной линией
+   (замер: rgb(229,220,207) → rgb(1,1,0) на соседних строках). Возвращаем
+   штатную нижнюю растушёвку FAQ: она как раз уходит в #000, то есть ровно в
+   тон верхней кромки мобильного подвала. */
+@media (max-width: 699px) {
+  /* Затемнения внизу светлого FAQ на телефоне НЕТ (просьба заказчика
+     06.10.2026): градиент заезжал на блок FAQ и читался как грязь поверх
+     вопросов. Светлая секция просто обрывается в тёмный подвал — у мобильного
+     кадра подвала верх и так чёрный. В светлой теме ::after выключен выше по
+     файлу, поэтому здесь ничего включать обратно не нужно. */
+  /* Кадра FAQ на телефоне нет — секция залита ровным #ece3d6, поэтому низ
+     витрины уводим в него, а не в тон кадра. Плюс −1px: дробная высота
+     секции оставляла щель, сквозь которую просвечивал тёмный body. */
+  #s-faq.faq-light { margin-top: -1px; }
+  .shop-hero::after {
+    height: 200px;
+    background: linear-gradient(
+      to bottom,
+      rgba(236, 227, 214, 0) 0%,
+      rgba(236, 227, 214, 0.3) 45%,
+      rgba(236, 227, 214, 0.7) 75%,
+      rgb(236, 227, 214) 100%
+    );
+  }
+}
+
+/* Телефон: пропорции десктопного кадра (1440/1155) дают на 375px всего ~300px
+   фона — картинка обрывалась прямо под подписью. Берём мобильную базу проекта
+   375×667 и показываем кадр по cover: !important нужен, потому что objectFit
+   у next/image задан инлайном (для десктопа там 'fill', как в макете). */
+@media (max-width: 699px) {
+  /* Высоту на телефоне задаёт мобильная пропорция, а не секция: при height:100%
+     кадр растягивался бы на весь длинный столбец карточек, а десктопный
+     max-height (74.65vw = 280px) обрезал бы его на трети экрана. */
+  .shop-hero-bg {
+    aspect-ratio: 375 / 667;
+    height: auto;
+    max-height: none;
+  }
+  /* Кадрируем по ПРАВОМУ верхнему углу (01.10.2026, просьба заказчика): на
+     телефон берётся правая часть десктопного кадра — россыпь боке и тонкие
+     линии сети. Раньше брали левый угол с крупными узлами. */
+  .shop-hero-bg img { object-fit: cover !important; object-position: right top; }
+}
+
+/* ── Телефон, портрет: стык витрины и FAQ ──
+   Две правки по замечанию заказчика (06.10.2026):
+   1. Над заголовком FAQ зияла пустота ~170px: у витрины снизу 130px поля
+      (оно держит растушёвку стыка, чтобы её не перекрывали карточки) плюс
+      32px собственного поля FAQ. На десктопе эти 130px — часть макета, на
+      телефоне поле просто читается как дыра. Сокращаем до 60 и вместе с ним
+      укорачиваем растушёвку до 120px: перепад тона на стыке ~46 единиц, на
+      120px это ~15 единиц на 40px — в пределах принятого в проекте предела.
+   2. Нижняя чёрная растушёвка (200px, переход в тёмный мобильный подвал)
+      ложилась на два последних вопроса, и чёрный текст в ней тонул: под
+      списком было всего 40px. Даём тот же запас 230px, что и на 700–768.
+      Он в px, а не в vw, потому что завязан на длину растушёвки. ── */
+@media (max-width: 699px) and (orientation: portrait) {
+  .shop-hero { padding-bottom: 16vw; }        /* 60/375 */
+  .shop-hero::after { height: 120px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Подвал магазина — ТЕЛЕФОН (портрет).  Figma 965:2049, 375×612.
+
+   Витрина /shop и страницы товаров /shop/<slug> используют общую мобильную
+   разметку подвала (.s12-m-*), но со своими координатами и светлой темой.
+   07.10.2026 макет заменён: был тёмный подвал по узлу 949:1923 (375×631,
+   «мраморная река из золота»), стал светлый — тот же камень с золотой жилой,
+   что на десктопе, и чёрный текст. Отличия от прежнего, кроме цвета:
+   книга переехала влево вверх (27/217 вместо 164/352), блок «Состояние» —
+   вправо вниз (168/375 вместо 34/192), **логотипа REALITY DNA больше нет**,
+   а юр-ссылки стоят не рядом, а по краям строки (44.2 и 164).
+
+   Кадр — слой `965:2070` «Золотой шов на мраморе 2» (в макете 375×616,
+   `object-position: bottom`), файл `shop-footer-mobile-seam-v1.jpg`
+   (750×1232 — размер слоя при DPR 2) из оригинала 641×1024, апскейл 1.2×.
+   Сверка с рендером макета по трём полосам без текста — расхождение ≤1.2
+   единицы. ⚠️ Это НЕ кадр десктопного подвала: у него своя диагональ шва,
+   рассчитанная под вертикальный формат.
+   ⚠️ Исходник кадра маленький (слой Figma — 1024×365), поэтому апскейл 2.47×;
+   камень мягкий и переживает, но резких деталей от него ждать не нужно.
+
+   Гейт `orientation: portrait` обязателен — ниже в общем мобильном блоке
+   есть landscape-раскладка подвала (строка в ряд), и без гейта эти
+   координаты (проценты от 612) ломали бы её.
+   ⚠️ И граница именно **699**, а не 768: на 700–768 у магазина уже работает
+   ДЕСКТОПНЫЙ светлый подвал, и мобильная пропорция 375/612 ломала бы ему
+   высоту секции.
+   ═══════════════════════════════════════════════════════════════════════ */
+/* Светлая тема подвала — во ВСЕЙ мобильной части, не только в портрете:
+   в landscape раскладка своя (строка в ряд), но кадр и цвета те же. Иначе там
+   оставался кремовый текст на светлом мраморе. */
+@media (max-width: 699px) {
+  .s12-figma.s12-light .s12-m-grad-top,
+  .s12-figma.s12-light .s12-m-grad-bot { display: none; }
+  /* В landscape поверх кадра лежит затемнение rgba(0,0,0,0.78) — оно сделано
+     под тёмный подвал сайта и светлый мрамор превращает в грязь. */
+  .s12-figma.s12-light .s12-mobile-html::before { display: none; }
+
+  .s12-footer.s12-figma.s12-light { background: #e7ddcd !important; }
+
+  /* Весь текст подвала в светлой теме — чёрный (в макете `text-black`). */
+  .s12-figma.s12-light .s12-m-left-rest,
+  .s12-figma.s12-light .s12-m-left-tagline,
+  .s12-figma.s12-light .s12-m-right-heading,
+  .s12-figma.s12-light .s12-m-right-body,
+  .s12-figma.s12-light .s12-m-book-label,
+  .s12-figma.s12-light .s12-m-book-title,
+  .s12-figma.s12-light .s12-m-logo,
+  .s12-figma.s12-light .s12-m-legal-link,
+  .s12-figma.s12-light .s12-m-copy { color: #000; }
+  /* Надстрочник в новом макете чуть другого золота, чем на тёмном фоне. */
+  .s12-figma.s12-light .s12-m-left-hl { color: #e07d00; }
+  /* Иконки те же svg — перекрашиваем в чёрный, как в десктопном подвале. */
+  .s12-figma.s12-light .s12-m-social img { filter: brightness(0); }
+}
+
+@media (max-width: 699px) and (orientation: portrait) {
+  .s12-footer.s12-figma.s12-light { aspect-ratio: 375 / 612 !important; }
+  /* В макете слой кадра на 4px выше секции и прижат низом (object-bottom). */
+  .s12-figma.s12-light .s12-m-bg-img { object-position: center bottom; }
+
+  /* Логотипа REALITY DNA в новом макете нет. В landscape он остаётся:
+     там раскладка своя, нижняя строка на нём и держится. */
+  .s12-figma.s12-light .s12-m-logo { display: none; }
+
+  /* Заголовок + подпись — Frame 9182: x 27, y 36, w 315, зазор 17 */
+  .s12-figma.s12-light .s12-m-left {
+    left: 7.2%;                         /* 27/375 */
+    top: 5.8824%;                       /* 36/612 */
+    width: 84%;                         /* 315/375 */
+    transform: none;
+    gap: 4.5333vw;                      /* 17/375 */
+  }
+  .s12-figma.s12-light .s12-m-left-heading { line-height: 1.2143; }   /* 34/28 */
+  .s12-figma.s12-light .s12-m-left-tagline { line-height: 1.1875; }   /* 19/16 */
+
+  /* Книга — x 27, y 217 (в новом макете слева вверху) */
+  .s12-figma.s12-light .s12-m-book {
+    left: 7.2%;                         /* 27/375 */
+    top: 35.4575%;                      /* 217/612 */
+  }
+  .s12-figma.s12-light .s12-m-book-label { line-height: 1.1667; }     /* 14/12 */
+  .s12-figma.s12-light .s12-m-book-title { line-height: 1.2; }        /* 24/20 */
+
+  /* «Состояние / новая валюта» — x 168, y 375, w 182 (справа внизу) */
+  .s12-figma.s12-light .s12-m-right {
+    left: 44.8%;                        /* 168/375 */
+    top: 61.2745%;                      /* 375/612 */
+    width: 48.5333vw;                   /* 182/375 */
+    transform: none;
+    gap: 2.6667vw;                      /* 10/375 */
+  }
+  /* Как и в прежнем макете, вторая строка налезает на первую: шаг базовых
+     линий 24 при кегле 28. Вертикальные поля по 5px возвращают боксу высоту
+     58 — без них абзац под ним поднимался на 10px. */
+  .s12-figma.s12-light .s12-m-right-heading {
+    line-height: 0.8571;                /* 24/28 */
+    padding: 1.3333vw 0;                /* 5/375 */
+  }
+  .s12-figma.s12-light .s12-m-right-body { line-height: 1.1667; }     /* 14/12 */
+
+  /* Соцсети — x 161.8, y 498.5, w 190, иконки 40 */
+  .s12-figma.s12-light .s12-m-social {
+    left: 43.1467%;                     /* 161.8/375 */
+    top: 81.4542%;                      /* 498.5/612 */
+  }
+
+  /* Юр-ссылки в новом макете стоят не рядом, а по краям строки: оферта на
+     44.2, политика с 164 и до 346. Поэтому не общий зазор, а space-between
+     по ширине 44.2…346. */
+  .s12-figma.s12-light .s12-m-legal {
+    left: 11.7867%;                     /* 44.2/375 */
+    top: 90.0327%;                      /* 551/612 */
+    width: 80.48%;                      /* (346 − 44.2)/375 */
+    transform: none;
+    gap: 0;
+    justify-content: space-between;
+  }
+  .s12-figma.s12-light .s12-m-legal-link { line-height: 1.1667; }     /* 14/12 */
+
+  /* © 2026 — y 587.8; центр строки в макете на 182 против середины 187.5,
+     разница 5px — оставляем центрирование. */
+  .s12-figma.s12-light .s12-m-copy {
+    top: 96.0425%;                      /* 587.78/612 */
+    bottom: auto;
+    line-height: 1.1667;                /* 14/12 */
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Посадочная страница товара магазина — /shop/<slug>   (префикс .pl-)
+
+   Макет (Figma RWzfD6FiQ0FxXAkZv2zZLU): блок 1 — 825:2670 (1440×800),
+   блок 2 — 824:2484 (1440×700), блок 3 — 824:2546 (1440×977),
+   блок 4 — 871:1031 (1440×433); FAQ и подвал — общие компоненты сайта.
+
+   Схема как везде в проекте: запечённый фон + абсолютный текст-оверлей,
+   координаты в % от секции с замером из макета в комментарии.
+   Мобильного макета нет — ниже 1100px блоки переходят в поток.
+   ═══════════════════════════════════════════════════════════════════════ */
+.pl { background: #ece3d6; }
+/* Страница светлая, а `html`/`body` у сайта тёмные (#000 и --dark-brown): при
+   резиновой прокрутке и в момент, пока грузится фон секции, сквозь неё
+   просвечивал чёрный. Красим подложку под цвет страницы — только здесь. */
+html:has(.pl),
+body:has(.pl) { background: #ece3d6; }
+/* Витрина магазина светлая целиком (камень → FAQ → светлый подвал), а
+   подложка сайта тёмная — на краях прокрутки она просвечивала чужим тоном. */
+html:has(.shop),
+body:has(.shop) { background: #ece3d6; }
+/* Лендинг с тёмным hero («Зрелая сексуальность») — подложка тёмная, под тон
+   правого края кадра. Пока у товара собран только первый экран; когда придут
+   светлые блоки 2–4, подложку нужно будет вернуть к светлой. */
+.pl-dark { background: #0b0806; }
+html:has(.pl-dark),
+body:has(.pl-dark) { background: #0b0806; }
+/* Полосу прокрутки на лендинге и на витрине магазина не показываем (просьба
+   заказчика): у сайта она своя — золотой ползунок на тёмном треке
+   (`::-webkit-scrollbar` вверху файла), и на светлых страницах магазина она
+   резала правый край. Прокрутка сохраняется, скрыта только сама полоса. */
+html:has(.pl),
+html:has(.shop) { scrollbar-width: none; }         /* Firefox */
+html:has(.pl)::-webkit-scrollbar,
+html:has(.shop)::-webkit-scrollbar { width: 0; height: 0; }
+
+/* ── Блок 1 — hero ───────────────────────────────────────────────────── */
+.pl-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / 800;
+  overflow: hidden;
+  background: #e9e2d8;
+}
+.pl-hero-bg { position: absolute; inset: 0; z-index: 0; }
+
+.pl-hero-overline,
+.pl-hero-title,
+.pl-hero-tagline,
+.pl-hero-price,
+.pl-hero-duration,
+.pl-hero-access,
+.pl-hero-btn,
+.pl-hero-payments,
+.pl-hero-tags {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  color: #000;
+}
+.pl-hero-overline {
+  left: 52.0833%;                   /* 750/1440 */
+  top: 25.875%;                     /* 207/800 */
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: min(1.1111vw, 16px);
+  line-height: 1.17;
+  letter-spacing: 0.1875em;         /* 3/16 */
+  text-transform: uppercase;
+}
+.pl-hero-title {
+  left: 51.5278%;                   /* 742/1440 */
+  top: 28.375%;                     /* 227/800 */
+  width: 36.8056%;                  /* 530/1440 — колонка из макета */
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: min(5.2778vw, 76px);
+  line-height: 1.0789;              /* 82/76 */
+  font-feature-settings: 'lnum' 1, 'pnum' 1;
+}
+.pl-hero-tagline {
+  left: 52.0139%;                   /* 749/1440 */
+  top: 39.25%;                      /* 314/800 */
+  width: 34.7222%;                  /* 500/1440 */
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: min(1.6667vw, 24px);
+  line-height: 1.4167;              /* 34/24 */
+}
+.pl-hero-price {
+  left: 52.0833%;
+  top: 49.5%;                       /* 396/800 */
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: min(1.6667vw, 24px);
+  line-height: 1.2;
+  font-feature-settings: 'lnum' 1, 'pnum' 1;
+}
+.pl-hero-duration,
+.pl-hero-access {
+  left: 52.0833%;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: min(1.1111vw, 16px);
+  line-height: 1.2;
+}
+.pl-hero-duration { top: 58%; }     /* 464/800 */
+.pl-hero-access { top: 61.875%; }   /* 495/800 */
+
+.pl-hero-btn {
+  left: 52.0139%;                   /* 749/1440 */
+  top: 68.25%;                      /* 546/800 */
+  width: 20.8333%;                  /* 300/1440 */
+  height: 7.25%;                    /* 58/800 */
+}
+/* Ссылка в личку Анны — выглядит как подпись из макета, без подчёркивания. */
+.pl-hero-payments {
+  left: 75%;                        /* 1080/1440 */
+  top: 69.625%;                     /* 557/800 */
+  width: 23.6111%;                  /* 340/1440 */
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: min(0.9722vw, 14px);
+  line-height: 1.35;
+  white-space: pre-line;            /* \n в переводе = перенос, как в макете */
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.6s var(--ease-luxe);
+}
+.pl-hero-payments:hover { opacity: 0.65; }
+.pl-hero-payments:focus-visible { outline: 1px solid #432913; outline-offset: 4px; }
+
+/* Ряд ключевых слов под кнопкой — только в макете «Стань ТОЙ Самой». */
+.pl-hero-tags {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: min(0.9028vw, 13px);
+  line-height: 1.6923;              /* 22/13 */
+}
+
+/* ── Блок 1 — светлый hero «Стань ТОЙ Самой» (Figma 789:350) ────────────
+   Тот же каркас, что у «Проявленности», но колонка стоит по своим отметкам:
+   заголовок в две строки поднят почти под шапку, надстрочник золотой и
+   мельче, а под кнопкой добавлен ряд ключевых слов. Замеры — из макета
+   1440×800. ── */
+.pl-hero-stan .pl-hero-overline {
+  left: 54.0278%;                   /* 778/1440 */
+  top: 10.75%;                      /* 86/800 */
+  width: 15.2778%;                  /* 220/1440 */
+  font-weight: 600;
+  font-size: min(0.9028vw, 13px);
+  letter-spacing: 0.02em;
+  color: #d48c2d;
+}
+/* Перенос жёсткий (`\n` в данных): в одну строку заголовок в колонку 530 не
+   ложится, а сам он не переносится по словам так, как в макете. */
+.pl-hero-stan .pl-hero-title {
+  left: 53.4722%;                   /* 770/1440 */
+  top: 13.25%;                      /* 106/800 */
+  width: 36.8056%;                  /* 530/1440 */
+  white-space: pre-line;
+}
+.pl-hero-stan .pl-hero-tagline {
+  left: 54.0278%;                   /* 778/1440 */
+  top: 37.25%;                      /* 298/800 */
+  width: 34.7222%;                  /* 500/1440 */
+}
+/* ⚠️ `line-height` из макета (58 при кегле 24), а не типовые 1.2: строка
+   стоит по центру такого бокса — при 1.2 цена встаёт выше, чем в макете. */
+.pl-hero-stan .pl-hero-price {
+  left: 54.0278%;
+  top: 54.375%;                     /* 435/800 */
+  line-height: 2.4167;              /* 58/24 */
+}
+.pl-hero-stan .pl-hero-duration,
+.pl-hero-stan .pl-hero-access { left: 54.0278%; }
+.pl-hero-stan .pl-hero-duration { top: 61.5%; }    /* 492/800 */
+.pl-hero-stan .pl-hero-access { top: 65.375%; }    /* 523/800 */
+/* Хвост строки под ценой — полужирный: в макете выделен состав курса. */
+.pl-hero-stan .pl-hero-duration strong { font-weight: 600; }
+.pl-hero-stan .pl-hero-btn {
+  left: 53.4722%;                   /* 770/1440 */
+  top: 71.125%;                     /* 569/800 */
+}
+.pl-hero-stan .pl-hero-payments {
+  left: 76.3889%;                   /* 1100/1440 */
+  top: 72.625%;                     /* 581/800 */
+}
+.pl-hero-stan .pl-hero-tags {
+  left: 53.4722%;                   /* 770/1440 */
+  top: 83.375%;                     /* 667/800 */
+  width: 30.5556%;                  /* 440/1440 */
+}
+/* Низ hero уводится в тон блока 2 общей растушёвкой: кромки здесь те же, что
+   у «Проявленности» (b1 низ 197,165,141 · b2 верх 211,199,191 — замер). */
+
+/* ── Блок 1 — тёмный hero (Figma 826:2740, «Зрелая сексуальность») ──────
+   Тот же каркас, что у светлого hero, но кадр тёмный (золотой кристалл на
+   чёрном), текст белый, а заголовок стоит в две строки — из-за этого вся
+   колонка поднята и расставлена иначе. Замеры — из макета 1440×800. */
+.pl-hero-dark .pl-hero-overline,
+.pl-hero-dark .pl-hero-title,
+.pl-hero-dark .pl-hero-tagline,
+.pl-hero-dark .pl-hero-price,
+.pl-hero-dark .pl-hero-duration,
+.pl-hero-dark .pl-hero-access,
+.pl-hero-dark .pl-hero-payments { color: #fff; }
+
+.pl-hero-dark .pl-hero-overline {
+  left: 52.1528%;                   /* 751/1440 */
+  top: 18.625%;                     /* 149/800 */
+  width: 31.1111%;                  /* 448/1440 */
+}
+/* Заголовок в две строки: перенос жёсткий (`\n` в данных) — сам он не
+   переносится, вся строка укладывается в колонку 700. */
+.pl-hero-dark .pl-hero-title {
+  left: 51.5972%;                   /* 743/1440 */
+  top: 22.125%;                     /* 177/800 */
+  width: 48.6111%;                  /* 700/1440 */
+  white-space: pre-line;
+}
+.pl-hero-dark .pl-hero-tagline {
+  left: 52.0833%;                   /* 750/1440 */
+  top: 44.25%;                      /* 354/800 */
+  width: 34.7222%;                  /* 500/1440 */
+  white-space: pre-line;            /* три строки, переносы из макета */
+}
+/* ⚠️ `line-height` здесь из макета (58 при кегле 24), а не типовые 1.2:
+   строка в макете стоит по центру такого бокса, и при 1.2 цена вставала на
+   15px выше — замер по рендеру макета даёт центр строки на 508/800. */
+.pl-hero-dark .pl-hero-price {
+  left: 52.1528%;                   /* 751/1440 */
+  line-height: 2.4167;              /* 58/24 */
+}
+.pl-hero-dark .pl-hero-duration,
+.pl-hero-dark .pl-hero-access,
+.pl-hero-dark .pl-hero-btn { left: 52.1528%; }
+.pl-hero-dark .pl-hero-payments { left: 75.0694%; }   /* 1081/1440 */
+.pl-hero-dark .pl-hero-payments:focus-visible { outline-color: #fff; }
+
+/* Ниже цены колонка у каждого товара своя: длина подзаголовка разная, и всё,
+   что под ним, в макетах стоит на своих отметках. Верх (надстрочник,
+   заголовок, подзаголовок) у обоих совпадает и задан выше. */
+/* «Зрелая сексуальность» — 826:2740 */
+.pl-hero-sex .pl-hero-price    { top: 59.875%; }   /* 479/800 */
+.pl-hero-sex .pl-hero-duration { top: 66.875%; }   /* 535/800 */
+.pl-hero-sex .pl-hero-access   { top: 70.75%; }    /* 566/800 */
+.pl-hero-sex .pl-hero-btn      { top: 76.625%; }   /* 613/800 */
+.pl-hero-sex .pl-hero-payments { top: 77.625%; }   /* 621/800 */
+/* «Дары Смерти» — 827:3064 */
+.pl-hero-dary .pl-hero-price    { top: 58%; }      /* 464/800 */
+.pl-hero-dary .pl-hero-duration { top: 66.5%; }    /* 532/800 */
+.pl-hero-dary .pl-hero-access   { top: 70.375%; }  /* 563/800 */
+.pl-hero-dary .pl-hero-btn      { top: 77.625%; }  /* 621/800 */
+.pl-hero-dary .pl-hero-payments { top: 79.125%; }  /* 633/800 */
+/* Низ hero растушёван в тон следующего блока — светлый. У тёмного лендинга
+   блока 2 пока нет, и эта полоса высветляла бы низ кадра ни к чему. Вернуть,
+   когда придёт макет следующего блока. */
+.pl-hero.pl-hero-dark::after { content: none; }   /* специфичнее общего .pl-hero::after ниже по файлу */
+
+/* Кнопка «получить доступ» — одна и та же в hero и в CTA-полосе. */
+.pl-cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 min(1.3889vw, 20px);
+  /* Кнопка «Получить доступ» — ссылка на платёжную страницу WayForPay,
+     поэтому снимаем подчёркивание и выравниваем текст как у <button>. */
+  text-decoration: none;
+  text-align: center;
+  border: 0;
+  border-radius: 999px;
+  background: #432913;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: min(1.0417vw, 15px);
+  letter-spacing: 0.02em;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.6s var(--ease-luxe), transform 0.18s var(--ease-luxe);
+}
+.pl-cta-btn:hover { background: #5a3a1c; }
+.pl-cta-btn:active { transform: scale(0.986); }
+
+/* ── Блок 2 — о чём эта работа ───────────────────────────────────────── */
+.pl-about {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / 700;
+  overflow: hidden;
+  background: #e1cfc6;              /* подложка кадра из макета */
+}
+.pl-about-bg { position: absolute; inset: 0; z-index: 0; }
+
+.pl-about-label,
+.pl-about-title,
+.pl-about-text,
+.pl-facts {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+}
+.pl-about-label {
+  left: 10.7639%;                   /* 155/1440 — левое поле сетки сайта */
+  top: 18.4286%;                    /* 129/700 */
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: min(1.1111vw, 16px);
+  line-height: 1.17;
+  letter-spacing: 0.1875em;
+  text-transform: uppercase;
+  color: #000;
+}
+.pl-about-title {
+  left: 10.7639%;
+  top: 28.1429%;                    /* 197/700 */
+  font-family: var(--font-heading);
+  /* ⚠️ В слое Figma значится «Cormorant Garamond SemiBold Italic», но в макете
+     строка отрисована ПРЯМОЙ и светлой: этого начертания у шрифта нет, и Figma
+     подставила обычное. Повторяем то, что видно в макете — 400 без курсива.
+     Синтетический курсив здесь особенно вреден: Cormorant подключён в проекте
+     только прямыми начертаниями (layout.tsx), браузер наклонял его сам и делал
+     строку на 13% шире. */
+  font-weight: 400;
+  font-size: min(2.2222vw, 32px);
+  line-height: 0.9031;              /* 28.9/32 */
+  text-transform: uppercase;
+  color: #000;
+}
+.pl-about-text {
+  left: 10.7639%;
+  top: 37.4286%;                    /* 262/700 */
+  /* В макете строки разложены вручную и формально блок шире; ограничиваем
+     колонку так, чтобы текст не подлезал под карточки фактов (они с 754). */
+  width: 38.8889%;                  /* 560/1440 */
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: min(1.1111vw, 16px);
+  line-height: 1.8063;              /* 28.9/16 */
+  letter-spacing: 0.0125em;
+  color: #000;
+}
+/* Переносы строк в макете расставлены вручную — повторяем их через \n в
+   данных. Ниже 1100px возвращаем обычный перенос по ширине: колонка там уже. */
+.pl-about-text p { margin: 0 0 1.8063em; white-space: pre-line; }
+.pl-about-text p:last-child { margin-bottom: 0; }
+
+.pl-facts {
+  /* Правый край сетки фактов — на правом поле сайта (1285), размер карточек
+     из макета сохранён, поэтому левая граница сдвинута: 1285 − 492 = 793. */
+  left: 55.0694%;                   /* 793/1440 */
+  top: 18.2857%;                    /* 128/700 */
+  width: 34.1667%;                  /* (1246−754)/1440 */
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 8.9431%;              /* 44/492 — от ширины сетки */
+  row-gap: 2.9861vw;                /* 43/1440 — в % считался бы от auto-высоты */
+}
+/* Кнопка под карточками-фактами — только мобильная (см. блок ≤699px).
+   На десктопе блок 2 — абсолютный оверлей по координатам макета, кнопки там нет. */
+.pl-about-btn { display: none; }
+
+.pl-fact {
+  position: relative;               /* строки внутри стоят по замерам макета */
+  aspect-ratio: 224 / 202;
+  border: 1px solid #554036;
+  border-radius: min(1.0417vw, 15px);
+  background: rgba(85, 64, 54, 0.7);
+  color: #fff;
+}
+/* Номер, заголовок и значение в макете не идут подряд: между заголовком и
+   значением большой воздух (47 → 107 при карточке 202). Ритмом через margin он
+   не повторяется, поэтому строки позиционируются в % от карточки 224×202. */
+.pl-fact-num,
+.pl-fact-title,
+.pl-fact-value {
+  position: absolute;
+  left: 9.375%;                     /* 21/224 */
+  right: 4.9107%;                   /* 11/224 — по этой ширине текст и ломается */
+  margin: 0;
+}
+.pl-fact-num {
+  top: 10.396%;                     /* 21/202 */
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: min(0.9028vw, 13px);
+  line-height: 1.2;
+  font-feature-settings: 'lnum' 1, 'pnum' 1;
+}
+.pl-fact-title {
+  top: 23.2673%;                    /* 47/202 */
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: min(1.4583vw, 21px);
+  line-height: 1.3333;              /* 28/21 */
+  color: #ede3cf;
+}
+.pl-fact-value {
+  top: 52.9703%;                    /* 107/202 */
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: min(1.1111vw, 16px);
+  line-height: 1.5625;              /* 25/16 */
+}
+
+/* ── Блок 2 — вариант «Зрелой сексуальности» (Figma 825:2705) ──────────
+   Каркас общий, расходятся мелочи: заголовок не в капители, абзац на кегль
+   крупнее, колонка текста уже, сетка фактов сдвинута вправо на 9px.
+   ⚠️ `top` у заголовка и абзацев — не координата слоя из Figma: там оба живут
+   в одном текстовом узле, центрированном по вертикали (822:732, бокс 211…503),
+   и координата слоя ничего не даёт. Значения подобраны по рендеру макета —
+   строки текста совпадают с ним построчно (замер верхних кромок глифов). */
+.pl-about-sex .pl-about-title {
+  text-transform: none;             /* в макете «Сексуальность», не капитель */
+  top: 30.2857%;                    /* 212/700 */
+}
+.pl-about-sex .pl-about-text {
+  top: 39.1429%;                    /* 274/700 */
+  width: 33.6111%;                  /* 484/1440 */
+  font-size: min(1.1806vw, 17px);
+  line-height: 1.7;                 /* 28.9/17 */
+}
+.pl-about-sex .pl-about-text p { margin-bottom: 1.7em; }
+.pl-about-sex .pl-facts {
+  left: 55.0694%;                   /* 793/1440 — правый край по полю сайта */
+}
+/* Верхняя растушёвка снята: над блоком тёмный hero, а общая `.pl-about::before`
+   уводит верх кадра в тон СВЕТЛОГО hero «Проявленности» — на тёмном стыке она
+   читалась сероватой полосой поперёк. В макете переход тёмный → светлый резкий,
+   так и оставляем. */
+.pl-about.pl-about-sex::before { content: none; }
+/* Низ — в среднюю точку между кромками: b2 низ 203,190,182 · b3 верх 199,180,159. */
+.pl-about.pl-about-sex::after {
+  background: linear-gradient(to bottom,
+    rgba(201, 185, 170, 0) 0%,
+    rgba(201, 185, 170, 0.5) 55%,
+    rgb(201, 185, 170) 100%);
+}
+
+/* ── Блок 2 — вариант «Даров Смерти» (Figma 827:3043) ──────────────────
+   Поле слева 178 (вместо 164), заголовок — своя фраза без капители, кегль
+   абзаца общий (16), колонка текста шире. `top` заголовка и абзацев, как и у
+   «Зрелой сексуальности», подобраны по рендеру макета: в Figma они лежат в
+   текстовых узлах, центрированных по вертикали. */
+.pl-about-dary .pl-about-label,
+.pl-about-dary .pl-about-title,
+.pl-about-dary .pl-about-text { left: 10.7639%; }   /* 155/1440 */
+.pl-about-dary .pl-about-title {
+  text-transform: none;
+  top: 32.7143%;                    /* 229/700 */
+}
+.pl-about-dary .pl-about-text {
+  top: 41.5714%;                    /* 291/700 */
+  width: 41.25%;                    /* 594/1440 */
+}
+/* Между абзацами в макете воздуха чуть больше строки (359 → 422). */
+.pl-about-dary .pl-about-text p { margin-bottom: 2.2437em; }   /* 35.9/16 */
+.pl-about-dary .pl-facts { left: 55.0694%; }        /* 793/1440 */
+.pl-about-dary .pl-fact { border-color: #383026; }
+/* Сверху тёмный hero — переход резкий, как в макете. Низ — стык с отзывами:
+   b2 низ 203,190,182 · b3 верх 199,180,159 → средняя 201,185,170. */
+.pl-about.pl-about-dary::before { content: none; }
+.pl-about.pl-about-dary::after {
+  background: linear-gradient(to bottom,
+    rgba(201, 185, 170, 0) 0%,
+    rgba(201, 185, 170, 0.5) 55%,
+    rgb(201, 185, 170) 100%);
+}
+
+/* ── Блок 2 — вариант «Стань ТОЙ Самой» (Figma 789:376) ────────────────
+   Каркас общий, расходятся кегли и ритм: заголовок здесь набран в капители
+   Cormorant SemiBold с ручным переносом (в макете он стоит в две строки),
+   строки абзацев идут шире (30 при кегле 16), а второй абзац светлее первого
+   (#4a4946 против #2a2a2a) — в макете это разнесённые по тону блоки.
+   Поля приведены к сетке сайта: в макете колонка с 179, карточки с 786 —
+   как и на прочих лендингах, ставим их на 155 и 793. */
+.pl-about-stan .pl-about-label { top: 17.1429%; }   /* 120/700 */
+.pl-about-stan .pl-about-title {
+  top: 24.4286%;                    /* 171/700 */
+  width: 37.4306%;                  /* 539/1440 */
+  font-weight: 600;
+  line-height: 1.5625;              /* 50/32 */
+  white-space: pre-line;            /* перенос из макета (`\n` в данных) */
+}
+.pl-about-stan .pl-about-text {
+  top: 45.2857%;                    /* 317/700 */
+  width: 30.6944%;                  /* 442/1440 */
+  line-height: 1.875;               /* 30/16 */
+  color: #2a2a2a;
+}
+/* Между абзацами воздуха больше строки: 317 + 3 строки по 30 → 446. */
+.pl-about-stan .pl-about-text p { margin-bottom: 2.4375em; }   /* 39/16 */
+/* Второй абзац в макете тоном светлее — он поясняющий. */
+.pl-about-stan .pl-about-text p + p { color: #4a4946; }
+/* «ТОЙ» в первом абзаце набрано на ступень плотнее (в макете Medium). */
+.pl-about-stan .pl-about-text strong { font-weight: 500; }
+.pl-about-stan .pl-facts { top: 19.4286%; }         /* 136/700 */
+.pl-about-stan .pl-fact { border-color: #383026; }
+/* Низ — стык с блоком запросов. ⚠️ Тон пересчитан 08.10.2026 (просьба
+   заказчика «между блоками белая линия, сделай однотонным»): прежние
+   238,236,234 у низа b2 были замером по БЕЛОЙ кайме экспорта, а не по
+   кадру — кайма срезана (b2-bg-v2), и фактические кромки оказались
+   темнее: b2 низ 203,193,187 · b3 верх 219,211,205 (медиана по 19
+   колонкам) → средняя точка 211,202,196. Со старым тоном растушёвка
+   была светлее обоих кадров и читалась светлым поясом поперёк страницы.
+   Ниже 1100px у блока запросов кадра нет (ровная заливка), там тон свой —
+   см. мобильный блок. */
+.pl-about.pl-about-stan::after {
+  background: linear-gradient(to bottom,
+    rgba(211, 202, 196, 0) 0%,
+    rgba(211, 202, 196, 0.5) 55%,
+    rgb(211, 202, 196) 100%);
+}
+
+/* ── Блок «реальные запросы участниц» (Figma 854:411, 1440×941) ────────
+   Есть только у «Стань ТОЙ Самой». Секция в потоке, как блок отзывов:
+   пунктов девять, на UA/EN строки длиннее, и при фиксированной высоте
+   список бы обрезался. Замеры макета переведены в отступы (vw от 1440);
+   колонка текста, как и на прочих блоках, стоит на поле сайта 155 —
+   в макете она с 206, весь блок сдвинут влево на эту разницу целиком. */
+.pl-asks {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #ded9d3;              /* тон левой части кадра — пока он грузится */
+  /* Снизу 105: в макете подложка кончается на 849, а под ней ещё 92 до низа
+     секции (941) — последняя строка списка стоит на 836. */
+  padding: 7.5694vw 0 7.2917vw;     /* 109/1440 сверху, 105/1440 снизу */
+}
+.pl-asks-bg { position: absolute; inset: 0; z-index: 0; }
+.pl-asks-bg img { object-fit: cover !important; }
+
+.pl-asks-label,
+.pl-asks-title,
+.pl-asks-sub,
+.pl-asks-list {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 0 10.7639%;           /* 155/1440 — поле сетки сайта */
+}
+.pl-asks-label {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: min(1.1111vw, 16px);
+  line-height: 1.1688;              /* 18.7/16 */
+  letter-spacing: 0.1875em;         /* 3/16 */
+  text-transform: uppercase;
+  color: #000;
+}
+.pl-asks-title {
+  margin-top: 2.3819vw;             /* 162 − (109+18.7) */
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: min(2.2222vw, 32px);
+  line-height: 1.25;                /* 40/32 */
+  text-transform: uppercase;
+  color: #000;
+}
+.pl-asks-sub {
+  margin-top: 0.4861vw;             /* 209 − (162+40) */
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: min(1.3194vw, 19px);
+  line-height: 1.5789;              /* 30/19 */
+  color: #000;
+}
+/* Номера стоят ЛЕВЕЕ подложки (215 против 260 в макете) — поэтому список
+   сдвинут на 164, а подложка нарисована псевдоэлементом от 209. */
+.pl-asks-list {
+  margin-top: 3.1944vw;             /* 285 − (209+30): первая строка списка */
+  margin-left: 11.3889%;            /* 164/1440 */
+  display: flex;
+  flex-direction: column;
+  row-gap: 1.2361vw;                /* 17.8/1440 — шаг 51.8 при строке 34 */
+  padding: 0;
+  list-style: none;
+}
+/* Полупрозрачная подложка из макета: 620×576 от 260, то есть на 45 правее
+   номеров и на 12 выше первой строки. Высота здесь по содержимому. */
+.pl-asks-list::before {
+  content: '';
+  position: absolute;
+  left: 3.125vw;                    /* 209 − 164 */
+  width: 43.0556vw;                 /* 620/1440 */
+  top: -0.8333vw;                   /* 273 − 285 */
+  bottom: -0.9028vw;                /* 849 − 836 */
+  border-radius: 10px;
+  background: rgba(194, 194, 194, 0.19);
+  z-index: -1;
+}
+/* Колонки из макета: номер 65 (215 → 280), текст 580 — до правого края
+   подложки минус её внутреннее поле. */
+.pl-ask {
+  display: grid;
+  grid-template-columns: 4.5139vw minmax(0, 40.2778vw);
+}
+.pl-ask-num {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: min(1.0417vw, 15px);
+  /* Тот же интерлиньяж, что у текста: так номер встаёт по центру первой
+     строки пункта, как в макете (294 против бокса 285…319). */
+  line-height: 2.2667;              /* 34/15 */
+  color: #865700;
+  font-feature-settings: 'lnum' 1, 'pnum' 1;
+}
+.pl-ask-text {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: min(1.1111vw, 16px);
+  line-height: 2.125;               /* 34/16 */
+  color: #000;
+  white-space: pre-line;            /* переносы из макета (`\n` в данных) */
+}
+/* Стыки: сверху блок 2 (средняя точка 228,223,218), снизу блок отзывов
+   (b3 низ 228,214,202 · b4 верх 222,205,183 → средняя 225,210,193). */
+.pl-asks::before,
+.pl-asks::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 6.25vw;                   /* 90/1440 */
+  z-index: 1;
+  pointer-events: none;
+}
+.pl-asks::before {
+  top: 0;
+  background: linear-gradient(to bottom,
+    rgb(211, 202, 196) 0%,
+    rgba(211, 202, 196, 0.5) 40%,
+    rgba(211, 202, 196, 0) 100%);
+}
+.pl-asks::after {
+  bottom: 0;
+  background: linear-gradient(to bottom,
+    rgba(225, 210, 193, 0) 0%,
+    rgba(225, 210, 193, 0.5) 55%,
+    rgb(225, 210, 193) 100%);
+}
+
+/* ── Блок 3 — отзывы ─────────────────────────────────────────────────── */
+
+/* ── Блок 3 — отзывы ─────────────────────────────────────────────────── */
+/* Единственный блок страницы в потоке, а не с фиксированным aspect-ratio:
+   высота карточек зависит от длины отзывов, а UA/EN длиннее RU — при
+   фиксированной высоте секции они бы обрезались. */
+.pl-reviews {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  /* Светлая подложка под кадром: тёмная просвечивала чёрным, пока картинка
+     не загрузилась, и блок «моргал» при прокрутке. */
+  background: rgb(203, 186, 165);
+  padding: 7.7778vw 0 7.5694vw;     /* 112/1440 сверху, 109/1440 снизу */
+}
+/* Секция выше кадра (отзывы тянут её), поэтому кадр покрывает её целиком по
+   cover, а не обрывается на своей пропорции: у него абстрактное свечение,
+   обрезка по бокам незаметна, а полоса заливки снизу была бы видна. */
+.pl-reviews-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.pl-reviews-bg img { object-fit: cover !important; }
+.pl-reviews-label {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 6.8056vw;             /* 98/1440 — карточки начинаются на 228 */
+  padding-left: 10.7639%;           /* 155/1440 — поле сетки сайта */
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: min(1.0417vw, 15px);
+  line-height: 1.17;
+  letter-spacing: 0.2em;            /* 3/15 */
+  text-transform: uppercase;
+  color: #000;
+}
+.pl-reviews-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  /* Колонки из макета: 517 и 491 при поле 184 с каждой стороны. ⚠️ Проценты
+     здесь считаются от контентной области (1440 − 2×184 = 1072), а не от
+     секции: 517/1072 и 491/1072. */
+  grid-template-columns: 48.2276% 45.8022%;
+  justify-content: space-between;
+  padding: 0 10.7639%;              /* 155/1440 — поля сетки сайта */
+  align-items: start;
+}
+.pl-reviews-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25vw;                      /* 18/1440 */
+}
+.pl-review {
+  position: relative;
+  margin: 0;
+  /* Замеры из макета: текст начинается на 38 от верха, поля 26, снизу 47. */
+  padding: min(2.6389vw, 38px) min(1.8056vw, 26px) min(3.2639vw, 47px);
+  border: 1px solid #554036;
+  border-radius: 6px;
+  background: rgba(85, 64, 54, 0.7);
+  color: #fff;
+}
+.pl-review-quote {
+  position: absolute;
+  left: min(1.25vw, 18px);
+  top: min(0.5556vw, 8px);
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: min(3.8889vw, 56px);
+  line-height: 1;
+  opacity: 0.35;
+}
+.pl-review-text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: min(1.1111vw, 16px);
+  line-height: 1.4956;              /* 23.93/16 */
+  letter-spacing: 0.0125em;
+}
+/* Между абзацами отзыва в макете 17px, а не полная строка. */
+.pl-review-text p { margin: 0 0 min(1.1806vw, 17px); }
+.pl-review-text p:last-child { margin-bottom: 0; }
+.pl-review-name {
+  margin: min(1.1806vw, 17px) 0 0;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: min(0.7986vw, 11.5px);
+  line-height: 1.7;
+  letter-spacing: 0.2174em;         /* 2.5/11.5 */
+  text-transform: uppercase;
+}
+
+/* ── Блок 3 — вариант «Зрелой сексуальности» (Figma 826:2791, 1440×867) ──
+   Каркас общий, замеры свои: поля 184 слева и 194 справа, колонки 509 и 487,
+   между карточками правой колонки 47, текст отзыва 14.5px, а имя прижато к
+   низу карточки (padding снизу 26, а не 47, как у «Проявленности»). */
+.pl-reviews-sex {
+  padding: 7.9167vw 0 5.4861vw;     /* 114/1440 сверху, 79/1440 снизу */
+}
+.pl-reviews-sex .pl-reviews-label {
+  margin-bottom: 3.9931vw;          /* 57.5/1440 — карточки начинаются на 190 */
+}
+.pl-reviews-sex .pl-reviews-grid {
+  /* ⚠️ Проценты колонок — от контентной области (1440 − 184 − 194 = 1062). */
+  /* Доли колонок из макета (509 и 487 при области 1062) сохранены, поля —
+     по сетке сайта, поэтому карточки стали шире на те же 34px. */
+  grid-template-columns: 47.9284% 45.8569%;
+  padding-left: 10.7639%;           /* 155/1440 */
+  padding-right: 10.7639%;          /* 155/1440 */
+}
+.pl-reviews-sex .pl-reviews-col { gap: 3.2639vw; }   /* 47/1440 */
+.pl-reviews-sex .pl-review {
+  padding: min(2.6389vw, 38px) min(1.8056vw, 26px) min(1.8056vw, 26px);
+  border-color: rgba(201, 168, 107, 0.18);
+}
+.pl-reviews-sex .pl-review-text {
+  font-size: min(1.0069vw, 14.5px);
+  line-height: 1.6503;              /* 23.93/14.5 */
+}
+/* Верх — встречная половина стыка с блоком 2 (та же средняя точка), низ — стык
+   с CTA-полосой: b3 низ 206,185,161 · b4 верх 210,190,167 → 208,188,164. */
+.pl-reviews.pl-reviews-sex::before {
+  background: linear-gradient(to bottom,
+    rgb(201, 185, 170) 0%,
+    rgba(201, 185, 170, 0.5) 40%,
+    rgba(201, 185, 170, 0) 100%);
+}
+.pl-reviews.pl-reviews-sex::after {
+  background: linear-gradient(to bottom,
+    rgba(208, 188, 164, 0) 0%,
+    rgba(208, 188, 164, 0.5) 55%,
+    rgb(208, 188, 164) 100%);
+}
+
+/* ── Блок 3 — вариант «Даров Смерти» (Figma 827:2956, 1440×665) ────────
+   Раскладка другая: два коротких отзыва в ряд, третий во всю ширину под ними.
+   Поэтому здесь не две независимые колонки, а общая сетка (`reviewsLayout:
+   'grid'` в данных), и широкой карточке дан `.pl-review-wide`.
+   Поля 184 слева и 209 справа, колонки 491 и 469, поле карточки 44. */
+.pl-reviews-dary {
+  padding: 7.9167vw 0 4.8611vw;     /* 114/1440 сверху, 70/1440 снизу */
+}
+.pl-reviews-dary .pl-reviews-label {
+  margin-bottom: 5.3125vw;          /* 76.5/1440 — карточки начинаются на 209 */
+}
+.pl-reviews-dary .pl-reviews-grid {
+  /* ⚠️ Проценты — от контентной области (1440 − 184 − 209 = 1047). */
+  /* Доли колонок и зазор из макета (491 · 87 · 469 при области 1047), поля —
+     по сетке сайта. */
+  grid-template-columns: 46.8959% 44.7947%;
+  column-gap: 8.3095%;
+  row-gap: 1.9444vw;                /* 28/1440 */
+  padding-left: 10.7639%;           /* 155/1440 */
+  padding-right: 10.7639%;          /* 155/1440 */
+}
+.pl-reviews-dary .pl-review {
+  padding: min(2.6389vw, 38px) min(3.0556vw, 44px) min(1.8056vw, 26px);
+}
+.pl-reviews-dary .pl-review-text {
+  font-size: min(1.0069vw, 14.5px);
+  line-height: 1.6503;              /* 23.93/14.5 */
+}
+/* Отзыв во всю ширину сетки. */
+.pl-review-wide { grid-column: 1 / -1; }
+/* Верх — встречная половина стыка с блоком 2. Низ — стык с CTA-полосой:
+   b3 низ 194,175,152 · b4 верх 210,190,167 → средняя 202,183,160. */
+.pl-reviews.pl-reviews-dary::before {
+  background: linear-gradient(to bottom,
+    rgb(201, 185, 170) 0%,
+    rgba(201, 185, 170, 0.5) 40%,
+    rgba(201, 185, 170, 0) 100%);
+}
+.pl-reviews.pl-reviews-dary::after {
+  background: linear-gradient(to bottom,
+    rgba(202, 183, 160, 0) 0%,
+    rgba(202, 183, 160, 0.5) 55%,
+    rgb(202, 183, 160) 100%);
+}
+
+/* ── Блок 4 — отзывы «Стань ТОЙ Самой» (Figma 856:436, 1440×1327) ──────
+   Раскладка как у «Даров Смерти» (два отзыва в ряд, третий во всю ширину),
+   но карточки крупнее, и над ними — заголовок в две строки, которого у
+   прочих товаров нет. Поля приведены к сетке сайта: в макете 194…1297,
+   ставим 155…1285, доли колонок из макета сохранены. */
+.pl-reviews-stan {
+  padding: 8.6806vw 0 7.2917vw;     /* 125/1440 сверху, 105/1440 снизу */
+}
+.pl-reviews-stan .pl-reviews-label {
+  margin-bottom: 3.0069vw;          /* 187 − (125+18.7) */
+  font-size: min(1.1111vw, 16px);
+  letter-spacing: 0.1875em;         /* 3/16 */
+}
+.pl-reviews-title {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 4.1667vw;             /* 379 − (187+132) — до первой карточки */
+  padding-left: 10.7639%;           /* 155/1440 — поле сетки сайта */
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: min(4.0278vw, 58px);
+  line-height: 1.1379;              /* 66/58 */
+  color: #000;
+  white-space: pre-line;            /* две строки, перенос из макета */
+}
+.pl-reviews-stan .pl-reviews-grid {
+  /* ⚠️ Проценты — от контентной области макета (1297 − 194 = 1103). */
+  grid-template-columns: 51.4959% 45.6029%;   /* 568 и 503 */
+  row-gap: 2.3611vw;                /* 34/1440 */
+  padding-left: 10.7639%;
+  padding-right: 10.7639%;
+}
+/* Поля карточки из макета: 53 сверху, 65 слева, 62 справа. Снизу у трёх
+   карточек 64/48/47 — берём среднее, высота здесь по содержимому. */
+.pl-reviews-stan .pl-review {
+  padding: min(3.6806vw, 53px) min(4.3056vw, 62px) min(3.3333vw, 48px)
+           min(4.5139vw, 65px);
+  border-radius: 10px;
+  border-color: #7a675d;
+}
+.pl-reviews-stan .pl-review-quote {
+  left: min(2.7083vw, 39px);        /* 39/1440 */
+  top: min(2.0139vw, 29px);         /* 29/1440 */
+  font-size: min(4.1667vw, 60px);
+}
+.pl-reviews-stan .pl-review-text {
+  font-size: min(1.1111vw, 16px);
+  line-height: 2;                   /* 32/16 */
+}
+/* Имя в этом макете — обычный регистр и плотнее, а не разрядка капителью. */
+.pl-reviews-stan .pl-review-name {
+  margin-top: min(2.3611vw, 34px);
+  font-weight: 600;
+  font-size: min(1.0417vw, 15px);
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+/* Верх — встречная половина стыка с блоком запросов: b3 низ 228,214,202 ·
+   b4 верх 222,205,183 → средняя 225,210,193. Низ — стык с CTA-полосой:
+   b4 низ 214,198,177 · b5 верх 210,190,166 → средняя 212,194,171. */
+.pl-reviews.pl-reviews-stan::before {
+  background: linear-gradient(to bottom,
+    rgb(225, 210, 193) 0%,
+    rgba(225, 210, 193, 0.5) 40%,
+    rgba(225, 210, 193, 0) 100%);
+}
+.pl-reviews.pl-reviews-stan::after {
+  background: linear-gradient(to bottom,
+    rgba(212, 194, 171, 0) 0%,
+    rgba(212, 194, 171, 0.5) 55%,
+    rgb(212, 194, 171) 100%);
+}
+
+/* ── Блок 4 — CTA-полоса ─────────────────────────────────────────────── */
+.pl-cta {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / 433;
+  overflow: hidden;
+  background: #e7ddcd;
+}
+.pl-cta-bg { position: absolute; inset: 0; z-index: 0; }
+.pl-cta-card {
+  position: absolute;
+  z-index: 2;
+  left: 10.7639%;                   /* 155/1440 — поле сетки сайта */
+  top: 23.5566%;                    /* 102/433 */
+  width: 37.5%;                     /* 540/1440 */
+  height: 54.7344%;                 /* 237/433 */
+  padding: min(2.2917vw, 33px) min(2.5vw, 36px);
+  border: 1px solid #554036;
+  border-radius: 6px;
+  background: rgba(85, 64, 54, 0.7);
+  color: #fff;
+}
+.pl-cta-overline {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: min(1.1111vw, 16px);
+  line-height: 1.8063;
+  letter-spacing: 0.1875em;
+  text-transform: uppercase;
+}
+.pl-cta-note {
+  margin: min(0.9722vw, 14px) 0 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: min(1.1111vw, 16px);
+  line-height: 1.4;
+}
+.pl-cta-row {
+  display: flex;
+  align-items: center;
+  gap: min(3.5417vw, 51px);         /* кнопка начинается на 373 */
+  margin: min(2.3611vw, 34px) 0 0;  /* цена на 232, кнопка на 235 */
+}
+.pl-cta-price {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: min(3.3333vw, 48px);
+  line-height: 1.2;
+  font-feature-settings: 'lnum' 1, 'pnum' 1;
+  /* ⚠️ Цена и кнопка вместе занимают почти всю ширину карточки, и как
+     flex-элемент цена сжималась до переноса: «80 €» ломалось на две строки
+     и раздувало ряд (ловилось на CTA «Стань ТОЙ Самой»). */
+  flex: none;
+  white-space: nowrap;
+}
+.pl-cta-row .pl-cta-btn {
+  width: 20.6944vw;                 /* 298/1440 */
+  max-width: 298px;
+  height: 4.1667vw;                 /* 60/1440 */
+  max-height: 60px;
+  flex: none;
+}
+/* ── CTA-полоса на ПЛАНШЕТЕ: карточка и текст по центру ────────────────
+   07.10.2026, просьба заказчика. В макете карточка стоит на левом поле сетки
+   (155), и на десктопе так и остаётся — но на планшете справа от неё зияло
+   пустое поле кадра почти в половину полосы.
+   Диапазон 1000–1100 — это планшетный ландшафт (1024): там раскладка
+   десктопная, карточка абсолютный оверлей, поэтому центрируем её
+   `left: 50%` + `translateX(-50%)`. Координаты `top` у товаров свои
+   (`.pl-cta-sex`, `.pl-cta-stan`) — их не трогаем.
+   ⚠️ Верхняя граница именно 1100: с 1101 начинается настоящий десктоп, и
+   там карточка должна остаться на левом поле, как в макете. */
+@media (min-width: 1000px) and (max-width: 1100px),
+       (max-width: 999px) and (orientation: landscape) {
+  /* FAQ — на левое поле сетки сайта (10.76%), как блоки лендинга выше.
+     Своё поле у него 40px из общего планшетного блока, и список стоял
+     заметно левее остального контента (40 против 110 на 1024).
+     На витрине её собственная сетка здесь — 4%, и штатные 40px в неё уже
+     попадают, поэтому правило только для лендинга. */
+  .pl #s-faq.faq-light .faq-inner { padding-left: 10.7639%; padding-right: 10.7639%; }
+
+  .pl-cta-card {
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+  }
+  /* Цена и кнопка — тем же центром, иначе ряд остаётся прижатым влево. */
+  .pl-cta-row,
+  .pl-cta-stan .pl-cta-row { justify-content: center; }
+
+  /* ── «Нужны другие способы оплаты» — кнопка с прозрачной рамкой ──────
+     08.10.2026, просьба заказчика: на 1024 в hero она должна быть кнопкой,
+     как на телефоне и планшет-портрете, а не подписью из макета.
+     Вид вторичный: фон прозрачный, рамка `currentColor` — она сама
+     подстраивается под тёмные hero, где текст белый.
+     Габариты: верх и высота — ровно как у «ПОЛУЧИТЬ ДОСТУП» рядом (у неё
+     `top: 68.25%`, `height: 7.25%` из макета, у тёмных и «Стань ТОЙ Самой»
+     свои координаты — перечислены ниже), правая граница — по правому краю
+     заголовка hero (88.33% = 1272/1440): в макете коробка подписи уходит
+     почти до края экрана (98.6%), и рамка выглядела бы вылезшей за колонку.
+     Высота через `min-height`: на UA/EN строка длиннее, и пусть кнопка
+     вырастет, чем обрежет текст. `\n` из перевода отключён — в капсуле он
+     ломал строку посередине. */
+  .pl-hero-payments {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    left: 75%;                        /* 1080/1440 — из макета */
+    right: 11.6667%;                  /* 168/1440 — правый край заголовка */
+    width: auto;
+    top: 68.25%;                      /* 546/800 — верх основной кнопки */
+    min-height: 7.25%;                /* 58/800 — её же высота */
+    padding: 4px 10px;
+    box-sizing: border-box;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    text-align: center;
+    white-space: normal;
+  }
+  .pl-hero-dark .pl-hero-payments { left: 75.0694%; }   /* 1081/1440 */
+  .pl-hero-sex .pl-hero-payments  { top: 76.625%; }     /* 613/800 */
+  .pl-hero-dary .pl-hero-payments { top: 77.625%; }     /* 621/800 */
+  .pl-hero-stan .pl-hero-payments {
+    left: 76.3889%;                   /* 1100/1440 */
+    top: 71.125%;                     /* 569/800 */
+  }
+}
+
+/* ── Блок 4 — вариант «Зрелой сексуальности» (Figma 871:1022) ──────────
+   Отличие от «Проявленности» одно: карточка стоит выше (94 вместо 102),
+   остальные замеры совпадают. */
+.pl-cta-sex .pl-cta-card { top: 21.709%; }   /* 94/433 */
+/* Верх — встречная половина стыка с отзывами. Низ остаётся общим: он уводит
+   полосу в тон верха кадра FAQ (218,199,175), а кадр у лендинга тот же. */
+.pl-cta.pl-cta-sex::before {
+  background: linear-gradient(to bottom,
+    rgb(208, 188, 164) 0%,
+    rgba(208, 188, 164, 0.5) 40%,
+    rgba(208, 188, 164, 0) 100%);
+}
+
+/* ── Блок 4 — вариант «Даров Смерти» (Figma 870:897) ───────────────────
+   Карточка стоит там же, где у «Проявленности» (173/102), поэтому своих
+   координат нет — только верхний стык с отзывами. Низ остаётся общим: он
+   уводит полосу в тон верха кадра FAQ, а кадр у лендинга тот же. */
+.pl-cta.pl-cta-dary::before {
+  background: linear-gradient(to bottom,
+    rgb(202, 183, 160) 0%,
+    rgba(202, 183, 160, 0.5) 40%,
+    rgba(202, 183, 160, 0) 100%);
+}
+
+/* ── Блок 5 — CTA-полоса «Стань ТОЙ Самой» (Figma 871:1125) ────────────
+   Карточка выше остальных (268 против 237) — под ценой и кнопкой в ней стоит
+   ещё ряд ключевых слов, тот же, что в hero. Замеры внутри — от карточки:
+   надстрочник 33, строка 77, цена 130, кнопка 133 (200 слева), слова 225,
+   низ 21. Левое поле, как и у прочих блоков, приведено к сетке сайта. */
+.pl-cta-stan .pl-cta-card {
+  top: 20.5543%;                    /* 89/433 */
+  height: 61.8938%;                 /* 268/433 */
+  padding-bottom: min(1.4583vw, 21px);
+}
+/* Ряд цены и кнопки: в макете бокс цены 130…200, кнопка внутри него 133…193.
+   Зазор общий (51) — с ним кнопка встаёт ровно на 200 от края карточки. */
+.pl-cta-stan .pl-cta-row {
+  margin-top: min(2.1528vw, 31px);  /* 130 − (77+22) */
+  min-height: min(4.8611vw, 70px);
+}
+.pl-cta-stan .pl-cta-tags { margin-top: min(1.7361vw, 25px); }   /* 225 − 200 */
+/* Верх — встречная половина стыка с отзывами (средняя 212,194,171). Низ
+   остаётся общим: он уводит полосу в тон верха кадра FAQ (218,199,175), а
+   кадр FAQ у этого лендинга тот же, что у прочих. */
+.pl-cta.pl-cta-stan::before {
+  background: linear-gradient(to bottom,
+    rgb(212, 194, 171) 0%,
+    rgba(212, 194, 171, 0.5) 40%,
+    rgba(212, 194, 171, 0) 100%);
+}
+
+.pl-cta-tags {
+  margin: min(2.2917vw, 33px) 0 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: min(1.1111vw, 16px);
+  line-height: 1.375;               /* 22/16 */
+}
+
+.pl-hero-btn { max-width: 300px; }
+
+/* ── Блок 5 — FAQ со своим кадром (Figma 868:625, слой 868:626) ────────
+   Общий `.faq-bg` тянется на 100vh и кадрируется по правому краю — кадр
+   витрины при этом ложился так, что трещина уходила к середине. Здесь кадр
+   ровно по секции, без обрезки по бокам: он нарисован под 1440 и трещина в
+   нём уже стоит у правого края, как в макете. */
+/* ⚠️ Высота кадра — по его собственной пропорции (1440×800), а НЕ 100% от
+   секции (07.10.2026, просьба заказчика: «при открытии вопроса фон блока FAQ
+   начинает прыгать»). Секция растёт на высоту раскрытого ответа (502 → 554
+   на 1440), и кадр, привязанный к ней, каждый раз пересчитывался по `cover`:
+   картинка дёргалась и смещалась. Теперь его высота зависит только от ширины
+   экрана — при раскрытии он стоит неподвижно, а лишнее скрывает `overflow`
+   секции. Если на узком планшете секция окажется выше кадра, ниже него идёт
+   заливка тоном его нижней кромки (замер по шести колонкам — rgb(222,208,189)),
+   и штатная растушёвка низа FAQ её подхватывает. */
+#s-faq.pl-faq { background-color: rgb(222, 208, 189); }
+/* ⚠️ На телефоне в портрете кадра у FAQ нет (он скрыт глобально на ≤768), и
+   заливка «тоном нижней кромки кадра» оказывалась не к месту: низ CTA-полосы
+   уводится растушёвкой в подложку страницы #ece3d6 (236,227,214), а секция
+   начиналась с 222,208,189 — скачок в 14 единиц за 4px читался линией
+   (08.10.2026, просьба заказчика «над блоком FAQ сделай мягкий переход»).
+   Красим секцию в тот же #ece3d6, в который ведёт растушёвка. В ландшафте
+   кадр возвращён, и там заливка под ним остаётся прежней. */
+/* ── Витрина магазина на телефоне: кадр FAQ и поле списка ──────────────
+   08.10.2026, просьбы заказчика «блок FAQ нет фона блока, добавь» и
+   «выровняй по внутренней сетке». На ≤768 `.faq-bg` скрыт глобально, и
+   секция была плоской заливкой; поле списка — 16px из общего мобильного
+   блока FAQ, тогда как карточки и панель витрины стоят на 8% (30px).
+   Кадр у витрины свой (`shop-faq-bg-v1.png`), высота по секции с запасом —
+   фиксированная, иначе при раскрытии вопроса картинка пересчитывается и
+   дёргается. */
+@media (max-width: 699px) and (orientation: portrait) {
+  .shop #s-faq.faq-light .faq-bg { display: block; height: 120vw; }
+  .shop #s-faq.faq-light .faq-bg img { object-position: right top; }
+  .shop #s-faq.faq-light .faq-inner { padding-left: 8%; padding-right: 8%; }
+
+  /* ── Стыки витрины и подвала ──────────────────────────────────────
+     08.10.2026, просьба заказчика «сгладь переход между FAQ и подвалом».
+     С возвратом кадра тона разошлись в обе стороны:
+     • сверху низ витрины уводился в `#ece3d6` (236,227,214) — тон плоской
+       заливки, которая была вместо кадра, — а верх FAQ заливает своя
+       растушёвка в rgb(245,230,209): на шве скачок 9 единиц. Переводим низ
+       витрины в тот же тон, что и на десктопе;
+     • снизу низ кадра FAQ (≈244,232,215) встречался с верхом кадра подвала
+       (229,212,191) — перепад до 20 единиц. Встречная пара в среднюю точку
+       rgb(236,222,203): со стороны FAQ 60px и полупрозрачная (под списком
+       всего 40px запаса), со стороны подвала 80px — там под градиентом
+       только кадр. */
+  .shop-hero::after {
+    background: linear-gradient(
+      to bottom,
+      rgba(245, 230, 209, 0) 0%,
+      rgba(245, 230, 209, 0.3) 45%,
+      rgba(245, 230, 209, 0.7) 75%,
+      rgb(245, 230, 209) 100%
+    );
+  }
+  .shop #s-faq.faq-light::after {
+    content: '';
+    height: 60px;
+    background: linear-gradient(
+      to bottom,
+      rgba(236, 222, 203, 0) 0%,
+      rgba(236, 222, 203, 0.45) 60%,
+      rgba(236, 222, 203, 0.85) 100%
+    );
+  }
+  .shop #s12.s12-figma.s12-light::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgb(236, 222, 203) 0%,
+      rgba(236, 222, 203, 0.75) 25%,
+      rgba(236, 222, 203, 0.35) 60%,
+      rgba(236, 222, 203, 0) 100%
+    );
+  }
+}
+
+@media (max-width: 699px) and (orientation: portrait) {
+  /* Кадр возвращён и на телефоне (08.10.2026, просьба заказчика «потерялся
+     задний фон блока»): на ≤768 `.faq-bg` скрыт глобально, и секция была
+     плоской заливкой. Высота фиксированная — 120vw (на 375 это 450 при
+     секции 433): от привязки к секции кадр прыгает при раскрытии вопроса.
+     Кадрирование по ПРАВОМУ краю: кадр нарисован под 1440×800, в колонку
+     375 влезает лишь треть, и при `center` золотая трещина, которая в
+     макете стоит у правого края, уходила за кадр. Заливка под кадром
+     остаётся #ece3d6 — в неё же уводится низ CTA-полосы. */
+  #s-faq.pl-faq { background-color: #ece3d6; }
+  .pl #s-faq.faq-light .faq-bg { display: block; }
+  .pl #s-faq.pl-faq .faq-bg { height: 120vw; }
+  /* ⚠️ `!important` обязателен: базовое правило `.pl-faq .faq-bg img` задаёт
+     `object-position: center top !important` (оно нужно, чтобы перебить
+     инлайновый стиль `next/image`), и без этого кадрирование по правому краю
+     не срабатывало — кадр вставал по центру, золотая трещина уходила за край,
+     и фон блока читался пустым, не как на витрине (09.10.2026, просьба
+     заказчика «FAQ на страницах продуктов сделай такой же, как в магазине»). */
+  .pl #s-faq.pl-faq .faq-bg img { object-position: right top !important; }
+
+  /* Поле списка — по мобильной сетке проекта 8% (30px на 375), как у блока 2
+     и карточки CTA (08.10.2026, просьба заказчика «блок FAQ выровняй по
+     внутренней сетке»). У секции своё мобильное поле 16px из общего блока
+     FAQ, и вопросы стояли левее остального контента. */
+  .pl #s-faq.faq-light .faq-inner { padding-left: 8%; padding-right: 8%; }
+
+  /* ── Стык FAQ → подвал ───────────────────────────────────────────
+     08.10.2026, просьба заказчика «над подвалом убери жёсткий стык».
+     Низ кадра FAQ (215,202,185) встречался с верхом кадра подвала
+     (229,212,191) — перепад 13 единиц читался линией. Встречная пара
+     растушёвок в их среднюю точку rgb(222,207,188).
+     ⚠️ Со стороны FAQ градиент короткий (60px) и полупрозрачный до
+     самого низа: запас под списком всего 40px, и длинная растушёвка
+     ложилась бы на последний вопрос — ровно то, из-за чего нижнюю
+     растушёвку здесь отключили 06.10.2026 (тогда она была тёмной).
+     Основную работу делает сторона подвала — там под градиентом только
+     кадр. */
+  .pl #s-faq.faq-light::after {
+    content: '';
+    height: 60px;
+    background: linear-gradient(
+      to bottom,
+      rgba(222, 207, 188, 0) 0%,
+      rgba(222, 207, 188, 0.45) 60%,
+      rgba(222, 207, 188, 0.85) 100%
+    );
+  }
+  .pl #s12.s12-figma.s12-light::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgb(222, 207, 188) 0%,
+      rgba(222, 207, 188, 0.75) 25%,
+      rgba(222, 207, 188, 0.35) 60%,
+      rgba(222, 207, 188, 0) 100%
+    );
+  }
+}
+/* Высота и кадрирование — ровно как у витрины (09.10.2026, просьба заказчика
+   «FAQ на страницах продуктов сделай такой же, как в магазине»).
+   ⚠️ Было `height: 55.5556vw` (пропорция кадра 800/1440) и `center top`, и на
+   широком мониторе блок оставался без золотой трещины: выше 1441px страница
+   живёт в `zoom: calc(100vw / 1440px)`, а `vw` считается от РЕАЛЬНОГО вьюпорта,
+   не от сетки 1440 — на 2000px кадр выходил 1111 CSS-px (1543 физических) при
+   секции 500, то есть вдвое выше, и видна была только его верхняя середина.
+   `100vh` от зума не зависит так же, как у витрины, и от секции не зависит
+   тоже — кадр не прыгает при раскрытии вопроса (ради этого 07.10 и уходили
+   от `height: 100%`). Кадрирование `right center` — витринное: трещина в
+   кадре идёт у правого края, при `center` её срезает. */
+#s-faq.pl-faq .faq-bg { height: 100vh; }
+#s-faq.pl-faq .faq-bg img {
+  object-fit: cover !important;
+  object-position: right center !important;
+}
+/* Верхняя растушёвка у светлого FAQ рассчитана на кадр витрины и уводит верх
+   в rgb(245,230,209) — на этом кадре она забеливала начало золотой трещины,
+   которая в макете яркая до верхнего края. Берём тон самого кадра. */
+#s-faq.pl-faq .faq-bg::after {
+  background: linear-gradient(
+    to bottom,
+    rgb(218, 199, 175) 0,
+    rgba(218, 199, 175, 0.45) 90px,
+    rgba(218, 199, 175, 0) 190px
+  );
+}
+
+/* ── Стыки блоков ────────────────────────────────────────────────────
+   Кромки кадров расходятся по тону, и на границе видна линия. Обе стороны
+   уводим в среднюю точку. ⚠️ Растушёвки здесь НАМЕРЕННО короткие (70–110px):
+   блоки невысокие (700 и 433), и длинный градиент, как на витрине, осветлял
+   бы половину кадра — фон переставал совпадать с макетом.
+   Замеры кромок: b1 низ 189,161,137 · b2 верх 211,200,192 · b2 низ 203,191,183 ·
+   b3 верх 201,183,162 · b3 низ 213,195,174 · b4 верх 211,192,169 ·
+   b4 низ 214,193,168 · FAQ верх 242,228,209. ── */
+.pl-hero::after,
+.pl-about::before,
+.pl-about::after,
+.pl-reviews::before,
+.pl-reviews::after,
+.pl-cta::before,
+.pl-cta::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;                       /* поверх фона, под текстом (z-index 2) */
+  pointer-events: none;
+}
+.pl-hero::after,
+.pl-about::after,
+.pl-reviews::after,
+.pl-cta::after { bottom: 0; }
+.pl-about::before,
+.pl-reviews::before,
+.pl-cta::before { top: 0; }
+
+/* hero → «о чём эта работа»: кромки расходятся сильнее всего (189,161,137 →
+   211,200,192), поэтому единственный переход подлиннее. */
+.pl-hero::after {
+  height: 7.6389vw;                 /* 110/1440 */
+  background: linear-gradient(to bottom,
+    rgba(200, 180, 164, 0) 0%,
+    rgba(200, 180, 164, 0.45) 55%,
+    rgb(200, 180, 164) 100%);
+}
+.pl-about::before {
+  height: 6.25vw;                   /* 90/1440 */
+  background: linear-gradient(to bottom,
+    rgb(200, 180, 164) 0%,
+    rgba(200, 180, 164, 0.5) 40%,
+    rgba(200, 180, 164, 0) 100%);
+}
+
+/* «о чём эта работа» → отзывы (203,191,183 → 201,183,162) */
+.pl-about::after {
+  height: 5.5556vw;                 /* 80/1440 */
+  background: linear-gradient(to bottom,
+    rgba(202, 187, 173, 0) 0%,
+    rgba(202, 187, 173, 0.5) 55%,
+    rgb(202, 187, 173) 100%);
+}
+.pl-reviews::before {
+  height: 5.5556vw;
+  background: linear-gradient(to bottom,
+    rgb(202, 187, 173) 0%,
+    rgba(202, 187, 173, 0.5) 40%,
+    rgba(202, 187, 173, 0) 100%);
+}
+
+/* отзывы → CTA-полоса (213,195,174 → 211,192,169: почти сошлись) */
+.pl-reviews::after {
+  height: 4.8611vw;                 /* 70/1440 */
+  background: linear-gradient(to bottom,
+    rgba(212, 194, 172, 0) 0%,
+    rgba(212, 194, 172, 0.5) 55%,
+    rgb(212, 194, 172) 100%);
+}
+.pl-cta::before {
+  height: 4.8611vw;
+  background: linear-gradient(to bottom,
+    rgb(212, 194, 172) 0%,
+    rgba(212, 194, 172, 0.5) 40%,
+    rgba(212, 194, 172, 0) 100%);
+}
+
+/* CTA-полоса → FAQ. ⚠️ Уводим НЕ в среднюю точку, а ровно в rgb(245,230,209):
+   у светлого FAQ своя верхняя растушёвка (`.faq-light .faq-bg::after`), которая
+   заливает его верх именно этим тоном. Со средней точкой стык сходился, но через
+   20px ниже цвет скачком уходил к тону FAQ — ступенька просто сдвигалась. */
+.pl-cta::after {
+  height: 11.1111vw;                /* 160/1440 */
+  background: linear-gradient(to bottom,
+    rgba(218, 199, 175, 0) 0%,
+    rgba(218, 199, 175, 0.3) 45%,
+    rgba(218, 199, 175, 0.7) 75%,
+    rgb(218, 199, 175) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-hero-payments,
+  .pl-cta-btn { transition: none; }
+  .pl-cta-btn:active { transform: none; }
+}
+
+/* ── Узкие экраны ─────────────────────────────────────────────────────
+   Мобильного макета лендинга нет — ниже 1000px блоки переходят в поток:
+   фон-кадр остаётся фоном секции, текст идёт колонкой.
+   ⚠️ При переводе в поток каждому блоку нужен `position: relative; z-index: 2`,
+   иначе абсолютный фон ложится поверх текста.
+
+   ⚠️ **Граница 1000, а не 1100** (07.10.2026, адаптация под планшет): с 1000px
+   и выше работает ДЕСКТОПНАЯ раскладка макета, пропорционально уменьшенная —
+   так просил заказчик («за основу десктопную версию»). Сюда попадает весь
+   планшетный ландшафт (1024, 1180, 1366) и портрет iPad Pro 12.9 (1024).
+   Ниже 1000 десктопную раскладку включать нельзя: кегли заданы в vw от базы
+   1440, и на 768 весь текст лендинга выходит 7–9px (замер: кнопка 8,
+   надстрочник 6.9, абзац 8.5) при заголовке 40px — тот упирается в максимум
+   своего clamp и не сжимается. Поднять «пол» шрифтов тоже нельзя: координаты
+   секций абсолютные, в % от высоты с фиксированным aspect-ratio, и выросший
+   текст вылезает за блок. Поэтому узкий планшетный портрет (768, 810, 834)
+   остаётся в потоке — там текст читаемый. */
+/* ⚠️ Горизонтальный телефон (≤999 в ландшафте) идёт по ДЕСКТОПНОЙ раскладке,
+   как планшет 1024 (08.10.2026, просьба заказчика «адаптируй 667×375, за
+   основу возьми планшетную 1024»). Поэтому потоковая и гридовая раскладки
+   ниже гейтятся портретом, а планшетные правила ландшафта (центр карточки
+   CTA, кнопка «способы оплаты» с рамкой, поля FAQ) распространены и сюда. */
+@media (max-width: 999px) and (orientation: portrait) {
+  .pl-hero,
+  .pl-about,
+  .pl-cta {
+    aspect-ratio: auto;
+    padding: 7vw 6% 8vw;
+  }
+  .pl-hero { padding-top: calc(72px + 6vw); }
+
+  .pl-hero-overline,
+  .pl-hero-title,
+  .pl-hero-tagline,
+  .pl-hero-price,
+  .pl-hero-duration,
+  .pl-hero-access,
+  .pl-hero-btn,
+  .pl-hero-payments,
+  .pl-hero-tags,
+  .pl-about-label,
+  .pl-about-title,
+  .pl-about-text,
+  .pl-facts,
+  .pl-cta-card {
+    position: relative;
+    z-index: 2;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+  }
+
+  /* Правила тёмного hero задают свои left/top — в потоке их тоже надо снять
+     (специфичность у них выше общего сброса выше). */
+  .pl-hero-dark .pl-hero-overline,
+  .pl-hero-dark .pl-hero-title,
+  .pl-hero-dark .pl-hero-tagline,
+  .pl-hero-dark .pl-hero-price,
+  .pl-hero-dark .pl-hero-duration,
+  .pl-hero-dark .pl-hero-access,
+  .pl-hero-dark .pl-hero-btn,
+  .pl-hero-dark .pl-hero-payments,
+  .pl-hero-sex .pl-hero-price,
+  .pl-hero-sex .pl-hero-duration,
+  .pl-hero-sex .pl-hero-access,
+  .pl-hero-sex .pl-hero-btn,
+  .pl-hero-sex .pl-hero-payments,
+  .pl-hero-dary .pl-hero-price,
+  .pl-hero-dary .pl-hero-duration,
+  .pl-hero-dary .pl-hero-access,
+  .pl-hero-dary .pl-hero-btn,
+  .pl-hero-dary .pl-hero-payments,
+  .pl-hero-stan .pl-hero-overline,
+  .pl-hero-stan .pl-hero-title,
+  .pl-hero-stan .pl-hero-tagline,
+  .pl-hero-stan .pl-hero-price,
+  .pl-hero-stan .pl-hero-duration,
+  .pl-hero-stan .pl-hero-access,
+  .pl-hero-stan .pl-hero-btn,
+  .pl-hero-stan .pl-hero-payments,
+  .pl-hero-stan .pl-hero-tags {
+    left: auto;
+    top: auto;
+    width: auto;
+  }
+  .pl-hero-dark .pl-hero-price,
+  .pl-hero-stan .pl-hero-price { line-height: 1.2; }
+  /* Переносы из макета в потоке не нужны — колонка уже, текст ложится сам. */
+  .pl-hero-dark .pl-hero-title,
+  .pl-hero-dark .pl-hero-tagline,
+  .pl-hero-stan .pl-hero-title { white-space: normal; }
+  .pl-hero-stan .pl-hero-overline { font-size: 13px; }
+  .pl-hero-tags { font-size: 13px; margin-top: 18px; }
+
+  /* Кадр hero прижимаем к левому краю: кристалл в макете там, текст ляжет
+     ниже него, а не поверх. */
+  .pl-hero { background: #e9e2d8; }
+  /* Тёмный hero: текст в потоке ложится на подложку секции, и она тоже
+     тёмная — иначе белые буквы легли бы на светлый фон. */
+  .pl-hero-dark { background: #0b0806; }
+  .pl-hero-dark .pl-hero-btn { width: 300px; }
+  /* У «Стань ТОЙ Самой» сброс координат выше задаёт `width: auto`, и кнопка
+     схлопывалась по тексту (175 вместо 300, как у прочих товаров). */
+  .pl-hero-stan .pl-hero-btn { width: 300px; }
+  .pl-hero-bg { position: relative; width: 100%; aspect-ratio: 16 / 10; margin-bottom: 5vw; }
+  .pl-hero-overline { font-size: 13px; }
+  .pl-hero-title { font-size: 44px; margin-top: 8px; }
+  .pl-hero-tagline { font-size: 20px; margin-top: 12px; }
+  .pl-hero-price { font-size: 22px; margin-top: 24px; }
+  .pl-hero-duration { font-size: 15px; margin-top: 14px; }
+  .pl-hero-access { font-size: 15px; margin-top: 6px; }
+  .pl-hero-btn {
+    width: 300px;
+    max-width: 100%;
+    height: 56px;
+    margin-top: 24px;
+    font-size: 15px;
+  }
+  .pl-hero-payments { font-size: 14px; margin-top: 14px; }
+
+  .pl-about-label { font-size: 13px; }
+  .pl-about-title { font-size: 28px; margin-top: 10px; }
+  .pl-about-text { font-size: 15px; margin-top: 18px; }
+  .pl-about-text p { white-space: normal; }
+  /* ⚠️ Кадр блока 2 нарисован под 1440×700, а в потоке секция становится втрое
+     выше своей ширины (на 375 — 375×1069). Инлайновый `objectFit: 'fill'` из
+     JSX растягивал рисунок по вертикали в несколько раз — колоски и линии
+     выглядели сжатыми. Кадрируем по `cover` (инлайновый стиль next/image
+     перебивает CSS, поэтому !important); центр кадра мягкий — текст на нём
+     читается, тогда как правый край с крупной сетью режет строки. */
+  .pl-about-bg img {
+    object-fit: cover !important;
+    object-position: center !important;
+    /* 07.10.2026, просьба заказчика: на телефоне мелкие детали кадра (узлы
+       сети, тонкие линии, искры) проходили прямо через строки и текст читался
+       плохо. Размываем фон — остаётся мягкое световое пятно, рисунок узнаётся,
+       но за буквы не цепляется. scale нужен потому, что blur размывает и сами
+       кромки картинки: без него по краям секции появляется светлая кайма. */
+    filter: blur(7px);
+    transform: scale(1.08);
+  }
+  /* Светлая вуаль поверх кадра — поднимает контраст тёмного текста (#2a2a2a)
+     и гасит золотые блики. Тон — подложка страницы #ece3d6, чтобы вуаль не
+     читалась отдельным слоем. Лежит под текстом: у текста z-index 2. */
+  .pl-about-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(236, 227, 214, 0.5);
+    pointer-events: none;
+  }
+  /* blur выходит за кромки — секция уже `overflow: hidden`, но у обёртки фона
+     его нет, и размытый край наезжал на соседний блок. */
+  .pl-about-bg { overflow: hidden; }
+
+  /* ⚠️ Растушёвка стыка hero → блок 2 пересчитана под мобильные тона
+     (07.10.2026, заказчик: «сильный переход по цвету»). Общий тон
+     rgb(200,180,164) — средняя точка ДЕСКТОПНЫХ кромок кадров (197,165,141 и
+     211,199,191). На телефоне кадра у hero нет вовсе — там светлая заливка
+     rgb(233,226,216), а верх блока 2 после blur и вуали стал rgb(226,217,207)
+     (замер по кромке кадра: 215,207,200 + вуаль 0.5 на #ece3d6). Между двумя
+     светлыми блоками старый тон ложился тёмным поясом на 30–45 единиц.
+     Новая средняя точка — rgb(230,222,212). */
+  .pl-hero::after {
+    background: linear-gradient(
+      to bottom,
+      rgba(230, 222, 212, 0) 0%,
+      rgba(230, 222, 212, 0.45) 55%,
+      rgb(230, 222, 212) 100%
+    );
+  }
+  .pl-about::before {
+    background: linear-gradient(
+      to bottom,
+      rgb(230, 222, 212) 0%,
+      rgba(230, 222, 212, 0.5) 40%,
+      rgba(230, 222, 212, 0) 100%
+    );
+  }
+  /* Переопределения макета «Зрелой сексуальности» специфичнее общего сброса
+     выше — в потоке их тоже надо снять. */
+  .pl-about-sex .pl-about-title { top: auto; }
+  .pl-about-sex .pl-about-text {
+    top: auto;
+    width: auto;
+    font-size: 15px;
+  }
+  .pl-about-sex .pl-facts { left: auto; }
+  .pl-about-dary .pl-about-label,
+  .pl-about-dary .pl-about-title,
+  .pl-about-dary .pl-about-text { left: auto; }
+  .pl-about-dary .pl-about-title { top: auto; }
+  .pl-about-dary .pl-about-text { top: auto; width: auto; }
+  .pl-about-dary .pl-facts { left: auto; }
+  .pl-about-stan .pl-about-label { top: auto; }
+  .pl-about-stan .pl-about-title {
+    top: auto;
+    width: auto;
+    white-space: normal;            /* перенос из макета в узкой колонке не нужен */
+    line-height: 1.15;
+  }
+  .pl-about-stan .pl-about-text { top: auto; width: auto; }
+  .pl-about-stan .pl-facts { top: auto; }
+
+  /* Блок запросов: колонка на мобильное поле, номер и текст ближе друг к
+     другу, ручные переносы сняты — строка ломается по ширине. */
+  .pl-asks { padding: 12vw 0 12vw; }
+  /* ⚠️ Кадр на узких экранах убран совсем (07.10.2026, просьба заказчика:
+     «фон однотонный, чтобы текст хорошо читался»). Причина та же, что у
+     фона блока 2: рисунок сделан под 1440×941, а в потоке секция втрое
+     выше своей ширины — `cover` укрупняет сеть узлов и боке, и нижние
+     пункты списка ложатся прямо на яркие точки. Блюр с вуалью здесь не
+     спасал: точки боке остаются светлыми пятнами. Вместо кадра — ровная
+     заливка от тона ВЕРХНЕГО стыка к тону НИЖНЕГО (те же цвета, что у
+     растушёвок `.pl-asks::before/::after`), поэтому швы с соседними
+     блоками не поехали. Десктоп не затронут: там кадр из макета. */
+  .pl-asks-bg { display: none; }
+  .pl-asks {
+    background: linear-gradient(to bottom,
+      rgb(228, 223, 218) 0%,
+      rgb(225, 210, 193) 100%);
+  }
+  /* ⚠️ Десктопный тон стыка с блоком 2 (211,202,196 — средняя точка двух
+     кадров) здесь не годится: кадра у блока запросов нет, сверху стоит
+     заливка 228,223,218, а низ блока 2 размыт и прикрыт светлой вуалью.
+     Возвращаем обеим растушёвкам прежний светлый тон — он и есть тон
+     заливки. */
+  .pl-about.pl-about-stan::after {
+    background: linear-gradient(to bottom,
+      rgba(228, 223, 218, 0) 0%,
+      rgba(228, 223, 218, 0.5) 55%,
+      rgb(228, 223, 218) 100%);
+  }
+  .pl-asks::before {
+    background: linear-gradient(to bottom,
+      rgb(228, 223, 218) 0%,
+      rgba(228, 223, 218, 0.5) 40%,
+      rgba(228, 223, 218, 0) 100%);
+  }
+  .pl-asks-label,
+  .pl-asks-title,
+  .pl-asks-sub,
+  .pl-asks-list { margin-left: 6%; margin-right: 6%; }
+  .pl-asks-label { font-size: 13px; }
+  .pl-asks-title { font-size: 28px; margin-top: 10px; line-height: 1.15; }
+  .pl-asks-sub { font-size: 16px; margin-top: 10px; }
+  .pl-asks-list { margin-top: 28px; row-gap: 14px; }
+  .pl-ask { grid-template-columns: 34px minmax(0, 1fr); }
+  .pl-ask-num { font-size: 13px; line-height: 1.75; }
+  .pl-ask-text {
+    font-size: 15px;
+    line-height: 1.75;
+    white-space: normal;
+  }
+  /* Подложка тянется по колонке: своей ширины из макета здесь нет. */
+  .pl-asks-list::before {
+    left: 20px;
+    width: auto;
+    right: -14px;
+    top: -14px;
+    bottom: -14px;
+  }
+
+  /* Заголовок блока отзывов «Стань ТОЙ Самой»: в потоке перенос из макета
+     не нужен, кегль по мобильной шкале. */
+  .pl-reviews-title {
+    padding-left: 0;
+    margin: 0 6% 24px;
+    font-size: 28px;
+    line-height: 1.15;
+    white-space: normal;
+  }
+  .pl-reviews-stan .pl-review {
+    padding: 28px 20px 24px 24px;
+  }
+  .pl-reviews-stan .pl-review-text { font-size: 15px; line-height: 1.7; }
+  .pl-reviews-stan .pl-review-name { margin-top: 18px; font-size: 14px; }
+  .pl-reviews-stan .pl-review-quote { left: 14px; top: 6px; font-size: 44px; }
+  .pl-facts {
+    margin-top: 28px;
+    column-gap: 16px;
+    row-gap: 16px;
+  }
+  /* В потоке строки идут обычным ритмом: фиксированной высоты карточки нет. */
+  .pl-fact {
+    aspect-ratio: auto;
+    padding: 18px;
+    border-radius: 12px;
+  }
+  .pl-fact-num,
+  .pl-fact-title,
+  .pl-fact-value {
+    position: static;
+    left: auto;
+    right: auto;
+    top: auto;
+  }
+  .pl-fact-title { margin-top: 6px; }
+  .pl-fact-value { margin-top: 14px; }
+  .pl-fact-num { font-size: 12px; }
+  .pl-fact-title { font-size: 18px; }
+  .pl-fact-value { font-size: 15px; }
+
+  .pl-reviews { padding: 48px 0 56px; }
+  .pl-reviews-bg { max-height: none; height: 100%; }
+  .pl-reviews-label { font-size: 13px; padding-left: 6%; margin-bottom: 24px; }
+  .pl-reviews-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 0 6%;
+  }
+  .pl-reviews-col { gap: 16px; }
+  .pl-review { padding: 40px 20px 20px; }
+  /* Те же переопределения макета «Зрелой сексуальности» — снимаем в потоке. */
+  .pl-reviews-sex { padding: 48px 0 56px; }
+  .pl-reviews-sex .pl-reviews-label { margin-bottom: 24px; }
+  .pl-reviews-sex .pl-reviews-grid {
+    grid-template-columns: 1fr;
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+  .pl-reviews-sex .pl-reviews-col { gap: 16px; }
+  .pl-reviews-sex .pl-review { padding: 40px 20px 20px; }
+  .pl-reviews-sex .pl-review-text { font-size: 15px; }
+  .pl-reviews-dary { padding: 48px 0 56px; }
+  .pl-reviews-dary .pl-reviews-label { margin-bottom: 24px; }
+  .pl-reviews-dary .pl-reviews-grid {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+    row-gap: 16px;
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+  .pl-reviews-dary .pl-review { padding: 40px 20px 20px; }
+  .pl-reviews-dary .pl-review-text { font-size: 15px; }
+  /* То же для «Стань ТОЙ Самой»: одна колонка, поля мобильной сетки. */
+  .pl-reviews-stan { padding: 48px 0 56px; }
+  .pl-reviews-stan .pl-reviews-label { font-size: 13px; margin-bottom: 14px; }
+  .pl-reviews-stan .pl-reviews-grid {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+  /* Отступ между абзацами задан в vw от базы 1440 — на узком экране он
+     схлопывается почти в ноль, и длинный отзыв читается сплошняком. */
+  .pl-reviews-sex .pl-review-text p { margin-bottom: 14px; }
+  .pl-review-quote { font-size: 44px; left: 14px; top: 6px; }
+  .pl-review-text { font-size: 15px; }
+  .pl-review-name { font-size: 11px; margin-top: 18px; }
+
+  /* Растушёвки стыков заданы в vw от базы 1440 — на узком экране они
+     схлопываются до 40px и переход снова читается линией. Возвращаем им
+     фиксированную высоту. */
+  .pl-hero::after,
+  .pl-about::before,
+  .pl-about::after,
+  .pl-reviews::before,
+  .pl-reviews::after,
+  .pl-cta::before,
+  .pl-cta::after { height: 110px; }
+
+  .pl-cta-card { padding: 24px; }
+  .pl-cta-sex .pl-cta-card { top: auto; }   /* в потоке координаты не нужны */
+  .pl-cta-stan .pl-cta-card { top: auto; height: auto; padding-bottom: 24px; }
+  .pl-cta-stan .pl-cta-row { gap: 20px; }
+  .pl-cta-tags { font-size: 13px; margin-top: 20px; }
+  .pl-cta-overline { font-size: 13px; }
+  .pl-cta-note { font-size: 15px; }
+  .pl-cta-row { flex-wrap: wrap; gap: 20px; }
+  .pl-cta-price { font-size: 36px; }
+  .pl-cta-row .pl-cta-btn {
+    width: 298px;
+    max-width: 100%;
+    height: 56px;
+  }
+}
+
+/* Телефон: поля по мобильной сетке проекта (8% = 30/375). */
+@media (max-width: 699px) and (orientation: portrait) {
+  .pl-hero,
+  .pl-about,
+  .pl-cta { padding-left: 8%; padding-right: 8%; }
+  .pl-hero { padding-top: calc(56px + 6vw); }
+  .pl-hero-bg { aspect-ratio: 4 / 3; }
+  .pl-hero-title { font-size: 9.6vw; }          /* 36/375 */
+  .pl-hero-tagline { font-size: 4.8vw; }        /* 18/375 */
+  .pl-hero-price { font-size: 5.3333vw; }       /* 20/375 */
+  .pl-hero-duration,
+  .pl-hero-access { font-size: 4.267vw; }       /* 16/375 */
+  .pl-hero-btn { width: 100%; height: 13.0667vw; font-size: 4.267vw; }
+
+  /* На телефоне порядок как в карточках витрины: сначала название товара,
+     под ним служебная строка «Квантовая расстановка · онлайн» (просьба
+     заказчика 07.10.2026). В макете hero и в DOM порядок обратный, поэтому
+     меняем местами визуально — `order` во flex-колонке, разметку и десктоп
+     не трогаем. ⚠️ Порядок надо задать ВСЕМ детям: у элемента без `order`
+     значение 0, и он уехал бы в начало. Растушёвка `.pl-hero::after`
+     абсолютная, из потока выходит и во flex не участвует. */
+  .pl-hero { display: flex; flex-direction: column; }
+  .pl-hero-bg       { order: 1; }
+  .pl-hero-title    { order: 2; margin-top: 0; }
+  /* Воздух в шапке hero (просьба заказчика 07.10.2026: «как забор»). Было
+     6 и 12px — зазоры почти равные, и заголовок, тип и подзаголовок читались
+     сплошным частоколом строк. Теперь 20 и 22: группа дышит, а подзаголовок
+     отделён от неё. */
+  .pl-hero-overline { order: 3; margin-top: 5.3333vw; }   /* 20/375 */
+  .pl-hero-tagline  { order: 4; margin-top: 5.8667vw; }   /* 22/375 */
+  .pl-hero-price    { order: 5; }
+  .pl-hero-duration { order: 6; }
+  .pl-hero-access   { order: 7; }
+  .pl-hero-btn      { order: 8; }
+  .pl-hero-payments { order: 9; }
+  .pl-hero-tags     { order: 10; }
+  /* ⚠️ В мобильном сбросе (≤1100) у «Стань ТОЙ Самой» стоит
+     `.pl-hero-stan .pl-hero-btn { width: auto }` — он снимает десктопные
+     координаты, но специфичнее общего правила выше, и кнопка схлопывалась по
+     тексту (174 вместо 315). Возвращаем ей ширину колонки, как у остальных
+     товаров (07.10.2026, просьба заказчика; эталон — «Проявленность»). */
+  .pl-hero-stan .pl-hero-btn { width: 100%; }
+  /* У тёмных hero в блоке ≤1100 ширина кнопки задана 300px (планшет), и на
+     телефоне она оставалась уже колонки: 300 против 315 у кнопки «Нужны другие
+     способы оплаты» прямо под ней. Выравниваем по колонке. */
+  .pl-hero-dark .pl-hero-btn { width: 100%; }
+  /* На телефоне «Нужны другие способы оплаты» — не подпись, а вторая кнопка
+     (просьба заказчика 07.10.2026): рядом с основной «ПОЛУЧИТЬ ДОСТУП» мелкая
+     ссылка в две строки читалась как случайный текст. Вторичный вид: рамка
+     currentColor (сам подстраивается и под тёмный hero, где текст белый),
+     фон прозрачный. Высота не жёсткая, а min-height: на UA/EN строка длиннее
+     и пусть кнопка вырастет, чем обрежет текст. */
+  .pl-hero-payments {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 13.0667vw;            /* как у основной кнопки */
+    padding: 2.1333vw 4.2667vw;       /* 8/375 и 16/375 */
+    box-sizing: border-box;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 3.7333vw;              /* 14/375 */
+    text-align: center;
+    /* \n из перевода нужен только десктопной подписи в две строки */
+    white-space: normal;
+    margin-top: 3.2vw;                /* 12/375 */
+  }
+
+  .pl-about-title { font-size: 7.467vw; }       /* 28/375 */
+  .pl-about-text,
+  .pl-about-sex .pl-about-text { font-size: 4.267vw; }
+  /* Карточки-факты на телефоне — квадраты 2×2 (просьба заказчика 07.10.2026;
+     до этого шли одной колонкой во всю ширину). На 375 колонка 149.5px, под
+     текст остаётся 125 — поэтому кегли ужаты и поля уменьшены с 18 до 12.
+     ⚠️ Квадрат предпочтительный, а не жёсткий: `aspect-ratio` без `height`,
+     чтобы на UA/EN длинное значение растянуло карточку, а не обрезалось. */
+  .pl-facts {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4.2667vw;                       /* 16/375 */
+    row-gap: 4.2667vw;
+  }
+  /* Модификаторы товаров («Дары Смерти», «Стань ТОЙ Самой») переопределяют
+     рамку и специфичнее одиночного `.pl-fact` — перечисляем их здесь, иначе
+     на этих страницах цвет остался бы прежним. */
+  .pl-fact,
+  .pl-about-dary .pl-fact,
+  .pl-about-stan .pl-fact {
+    aspect-ratio: 1 / 1;
+    padding: 3.2vw;                             /* 12/375 */
+    /* Текст по центру квадрата — и по горизонтали, и по вертикали
+       (просьба заказчика 07.10.2026). */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* Заливка в цвет кнопки «ПОЛУЧИТЬ ДОСТУП» (#432913 у `.pl-cta-btn`) —
+       просьба заказчика. Рамка в тот же тон, чтобы не выделялась: на десктопе
+       карточка полупрозрачная поверх кадра, здесь она сплошная. */
+    background: #432913;
+    border-color: #432913;
+  }
+  .pl-fact-num { font-size: 2.6667vw; }         /* 10/375 */
+  .pl-fact-title { font-size: 3.7333vw; }       /* 14/375 */
+  .pl-fact-value { font-size: 3.2vw; }          /* 12/375 */
+  .pl-fact-title { margin-top: 1.0667vw; }      /* 4/375 */
+  .pl-fact-value { margin-top: 2.6667vw; }      /* 10/375 */
+
+  /* Кнопка под сеткой карточек — габариты как у кнопки в hero, но вид
+     вторичный, как у «Нужны другие способы оплаты» (просьба заказчика
+     07.10.2026): прозрачный фон и рамка вместо заливки. Блок светлый, поэтому
+     текст и рамка тёмные — тон абзаца блока 2. */
+  .pl-about-btn {
+    display: flex;
+    width: 100%;
+    height: 13.0667vw;                          /* 49/375 — как .pl-hero-btn */
+    margin-top: 6.4vw;                          /* 24/375 */
+    font-size: 4.267vw;                         /* 16/375 */
+    position: relative;
+    z-index: 2;
+    background: transparent;
+    border: 1px solid currentColor;
+    color: #2a2a2a;
+  }
+  .pl-about-btn:hover { background: rgba(42, 42, 42, 0.06); }
+
+  /* ⚠️ `.pl-reviews-stan` надо перечислять наравне с остальными (08.10.2026,
+     просьба заказчика «сделай по ширине такую же, как карточка выше»): его
+     переопределение специфичнее одиночного класса, и у «Стань ТОЙ Самой»
+     отзывы оставались на поле 6% — карточка отзыва выходила 330 против 315
+     у карточки CTA прямо под ней. Теперь все блоки на мобильной сетке 8%. */
+  .pl-reviews-label,
+  .pl-reviews-grid,
+  .pl-reviews-sex .pl-reviews-grid,
+  .pl-reviews-dary .pl-reviews-grid,
+  .pl-reviews-stan .pl-reviews-grid { padding-left: 8%; padding-right: 8%; }
+  .pl-review-text,
+  .pl-reviews-sex .pl-review-text,
+  .pl-reviews-dary .pl-review-text { font-size: 4.267vw; }
+
+  /* Низ CTA уводится в тон ВЕРХНЕЙ кромки кадра FAQ — rgb(218,199,175), как
+     на десктопе. ⚠️ 08.10.2026 здесь был #ece3d6: пока кадр FAQ на телефоне
+     был скрыт, секция начиналась ровной заливкой этого тона. Вместе с
+     возвратом кадра (просьба «потерялся задний фон блока») тон пришлось
+     вернуть к кадру: иначе на шве 236,227,214 встречалось с 218,199,175 —
+     скачок до 39 единиц, видимая линия. */
+  .pl-cta::after {
+    height: 170px;
+    background: linear-gradient(to bottom,
+      rgba(218, 199, 175, 0) 0%,
+      rgba(218, 199, 175, 0.3) 45%,
+      rgba(218, 199, 175, 0.7) 75%,
+      rgb(218, 199, 175) 100%);
+  }
+
+  .pl-cta-price { font-size: 9.6vw; }
+  .pl-cta-row .pl-cta-btn { width: 100%; height: 13.0667vw; font-size: 4.267vw; }
+
+  /* CTA-полоса над FAQ (просьба заказчика 07.10.2026): карточка поднята —
+     верхнее поле секции с 7vw (26px) до 10px, — и весь текст в ней по центру.
+     Нижнее поле не трогаем: на нём держится растушёвка стыка с FAQ. */
+  /* Зазор «последний отзыв → карточка» был 66px (56 снизу у блока отзывов +
+     10 сверху у CTA). Заказчик просил поднять ещё — сводим к 30. */
+  .pl-reviews { padding-bottom: 6.4vw; }        /* 24/375, было 56 */
+  .pl-cta { padding-top: 1.6vw; }               /* 6/375 */
+  .pl-cta-card { text-align: center; }
+  .pl-cta-row { justify-content: center; }
+}
+
+/* ── Планшет-портрет (700–999px) — лендинги товаров ─────────────────────
+   07.10.2026, просьба заказчика: «адаптив планшетной версии, за основу
+   десктопную». С 1000px и выше десктопная раскладка включается как есть
+   (см. комментарий к блоку ≤999). Ниже 1000 она даёт текст 7–9px, поэтому
+   здесь берётся её СТРУКТУРА — две колонки, как в макете, — а кегли
+   остаются планшетными из потокового блока.
+
+   Разметка лендинга плоская (у секции нет колонок-обёрток), поэтому колонки
+   собираются гридом: кадр и сетка фактов занимают второй столбец на всю
+   высоту, текстовые строки идут в первом. Телефона (≤699) правила не
+   касаются — там одна колонка. */
+@media (min-width: 700px) and (max-width: 999px) and (orientation: portrait) {
+  /* ── Блок 1 — hero: кадр слева, колонка текста справа (как в макете) ── */
+  .pl-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 5%;
+    align-content: center;
+    padding: calc(52px + 5vw) 6% 6vw;
+  }
+  /* Кадр — на всю высоту левого столбца. `span 20` с запасом: детей у hero
+     от семи до десяти в зависимости от товара.
+     ⚠️ Высоту задаёт не пропорция, а сама колонка текста: `align-self:
+     stretch` + `height: 100%` (07.10.2026, просьба заказчика «кнопку „нужны
+     другие способы оплаты“ выровнять по нижней границе изображения слева»).
+     Раньше кадр стоял по пропорции 3/4 и был на 20–30px выше колонки, из-за
+     чего последняя строка висела над его нижней кромкой. Выровнять колонку
+     по низу кадра через `align-content: space-between` не вышло: кадр
+     растянут на 20 строк, одиннадцать из них пустые, и свободное место
+     уходило в них, а не в промежутки текста. Теперь низ кадра и низ
+     последней строки совпадают по построению. */
+  .pl-hero-bg {
+    grid-column: 1;
+    grid-row: 1 / span 20;
+    align-self: stretch;
+    aspect-ratio: auto;
+    height: 100%;
+    margin-bottom: 0;
+  }
+  .pl-hero-bg img { object-fit: cover !important; }
+  /* ⚠️ У «Стань ТОЙ Самой» кадр кадрируется по правой части (08.10.2026,
+     просьба заказчика «сделай так, чтобы лицо девушки было видно, сдвинь
+     кадр в левую сторону на 75%»). Кадр нарисован под 1440×800, а колонка
+     здесь почти квадратная: по центру (`50%`) в неё попадала только сеть
+     нейронов слева, а лицо срезалось. Правило только для этого товара —
+     у прочих лендингов кадры свои, их центровка не меняется. */
+  .pl-hero-stan .pl-hero-bg img { object-position: 22% center !important; }
+  .pl-hero-overline,
+  .pl-hero-title,
+  .pl-hero-tagline,
+  .pl-hero-price,
+  .pl-hero-duration,
+  .pl-hero-access,
+  .pl-hero-btn,
+  .pl-hero-payments,
+  .pl-hero-tags { grid-column: 2; }
+  /* В колонке вдвое уже кнопка во всю ширину колонки смотрится ровнее
+     фиксированных 300px (на 768 колонка 320). */
+  .pl-hero-btn,
+  .pl-hero-dark .pl-hero-btn,
+  .pl-hero-stan .pl-hero-btn { width: 100%; }
+  .pl-hero-title { font-size: 34px; }
+  .pl-hero-tagline { font-size: 17px; }
+
+  /* ── Блок 2 — текст слева, карточки-факты справа ────────────────────── */
+  .pl-about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 5%;
+    align-content: start;
+  }
+  .pl-about-label,
+  .pl-about-title,
+  .pl-about-text { grid-column: 1; }
+  .pl-facts {
+    grid-column: 2;
+    grid-row: 1 / span 20;
+    align-self: start;
+    margin-top: 0;
+  }
+  /* Карточки в правом столбце узкие — в один ряд по две они уже не держат
+     строку значения, поэтому идут колонкой. */
+  .pl-facts { grid-template-columns: 1fr; }
+
+  /* ── Блок 3 — «реальные запросы»: колонка текста, как в макете ──────── */
+  .pl-asks-label,
+  .pl-asks-title,
+  .pl-asks-sub,
+  .pl-asks-list { max-width: 760px; }
+
+  /* ── Блок отзывов — две колонки, как на десктопе ────────────────────── */
+  /* ⚠️ Переопределения по товарам (`.pl-reviews-stan .pl-reviews-grid` и
+     соседние) специфичнее одиночного класса, поэтому их надо перечислить —
+     иначе одна колонка из потокового блока остаётся. */
+  .pl-reviews-grid,
+  .pl-reviews-sex .pl-reviews-grid,
+  .pl-reviews-dary .pl-reviews-grid,
+  .pl-reviews-stan .pl-reviews-grid {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4%;
+  }
+  /* В раскладке `grid` (Дары Смерти, Стань ТОЙ Самой) отзыв с `wide` занимает
+     обе колонки — как в макете. */
+  .pl-review-wide { grid-column: 1 / -1; }
+
+  /* ── Кнопки из мобильной вёрстки (07.10.2026, просьба заказчика) ─────
+     На планшет-портрете страница такая же длинная, как на телефоне, и обе
+     кнопки нужны по тем же причинам:
+     • «Нужны другие способы оплаты» рядом с «ПОЛУЧИТЬ ДОСТУП» мелкой ссылкой
+       читалась случайным текстом — делаем второй кнопкой со вторичным видом;
+     • от hero до CTA-полосы далеко, поэтому под карточками-фактами стоит
+       прямой переход к оплате.
+     Размеры здесь в px, а не в vw: vw считается от базы 375 и на 768–999
+     раздул бы кнопки втрое. Ландшафта (≥1000) это не касается — там раскладка
+     макета, и кнопок в нём нет. */
+  .pl-hero-payments {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 56px;                 /* как у .pl-hero-btn на планшете */
+    padding: 8px 16px;
+    box-sizing: border-box;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 14px;
+    text-align: center;
+    /* `\n` из перевода нужен только десктопной подписи в две строки */
+    white-space: normal;
+    margin-top: 12px;
+  }
+
+  /* Вид вторичный — прозрачный фон и рамка: сплошная заливка спорила бы с
+     карточками-фактами. Блок светлый, поэтому текст и рамка тёмные (тон
+     абзаца блока 2), а не currentColor, как в hero. */
+  .pl-about-btn {
+    display: flex;
+    grid-column: 1;
+    /* Низ кнопки — вровень с нижней кромкой четвёртой карточки справа
+       (07.10.2026, просьба заказчика). Колонка текста короче сетки фактов
+       (на 768 — 508 против 581), и кнопка висела выше. Сетка фактов занята
+       строками 1…20 (`grid-row: 1 / span 20`), поэтому ставим кнопку в ту же
+       двадцатую строку и прижимаем к её низу: низ строки 20 — это и есть низ
+       карточек. ⚠️ `margin-top: auto` здесь не работает: ячейка грида
+       сжимается по контенту, и прижимать нечего. */
+    grid-row: 20;
+    align-self: end;
+    width: 100%;
+    height: 56px;
+    margin-top: 24px;
+    font-size: 15px;
+    position: relative;
+    z-index: 2;
+    background: transparent;
+    border: 1px solid currentColor;
+    color: #2a2a2a;
+  }
+  .pl-about-btn:hover { background: rgba(42, 42, 42, 0.06); }
+
+  /* ── FAQ — по левому полю страницы ──────────────────────────────────
+     07.10.2026, просьба заказчика: «текст в блоке FAQ выровнять по левому
+     краю внутренней сетки сайта». У FAQ своё поле (16px из мобильного блока
+     компонента), и список стоял левее всего остального: на лендинге колонка
+     начинается с 46px (6%), на витрине карточки — с 31px (4%). Поле задаём
+     по той странице, внутри которой стоит секция: FAQ — общий компонент,
+     и одного значения на обе страницы не хватает. */
+  .pl #s-faq.faq-light .faq-inner { padding-left: 6%; padding-right: 6%; }
+  .shop #s-faq.faq-light .faq-inner { padding-left: 4%; padding-right: 4%; }
+
+  /* ── CTA-полоса — карточка не во всю ширину и по центру ─────────────
+     В потоке она прижималась к левому полю, и справа оставалось пустое поле
+     кадра. `margin: 0 auto` ставит её по центру полосы, выключка внутри —
+     тоже по центру (просьба заказчика 07.10.2026, то же самое сделано для
+     планшетного ландшафта в медиа 1000–1100). */
+  /* ⚠️ Карточка во всю внутреннюю колонку страницы (08.10.2026, просьба
+     заказчика «размер карточки выровняй по внутренней сетке»). Раньше стояла
+     `max-width: 620px` по центру, и её поля не совпадали с сеткой: на 768 — 74
+     против 46 у FAQ и отзывов, на 834 — 107 против 50. Теперь ширину задаёт
+     сам контейнер секции (её поле 6%), поэтому карточка начинается и кончается
+     там же, где остальной контент. Центровка `margin: auto` оставлена — она
+     ничего не меняет при полной ширине, но страхует, если кто-то вернёт
+     ограничение. */
+  .pl-cta-card {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+  .pl-cta-row,
+  .pl-cta-stan .pl-cta-row { justify-content: center; }
+  /* Кегль кнопки в карточке — как у «ПОЛУЧИТЬ ДОСТУП» в блоке 2 (15px,
+     08.10.2026, просьба заказчика). Он задан в vw от базы 1440 и на 768
+     съезжал до 8px: на кнопке 298×56 надпись читалась крошкой, тогда как у
+     той же кнопки в блоке 2 и в hero стоит планшетные 15px. */
+  .pl-cta-row .pl-cta-btn { font-size: 15px; }
+}
+
+/* ── Подвал магазина на УЗКОМ планшете (700–900px) ─────────────────────
+   Сетка макета 893:1645 действует с 700px, но кегли подвала там в px
+   (абзац 12, юр-ссылки 10), а колонки — в % от 1440. На 768 правая колонка
+   выходит 168px вместо 315: абзац «Состояние» рассыпался на три строки
+   вместо двух, юр-ссылки ломались на две. Ужимаем кегли по этой колонке —
+   на 1024 (колонка 224px) всё укладывалось и правило не нужно. */
+@media (min-width: 700px) and (max-width: 1100px) {
+  #s12.s12-figma.s12-light .s12-currency-body { font-size: 10px; }
+  #s12.s12-figma.s12-light .s12-legal__link,
+  #s12.s12-figma.s12-light .s12-legal__sep { font-size: 8px; }
+  /* Разделитель в макете 1×20 — на ужатой строке линия высотой 20 выпирает. */
+  #s12.s12-figma.s12-light .s12-legal__sep { height: 14px; }
+  /* Юр-ссылки в макете стоят одной строкой. На 768 паре «оферта + политика»
+     нужно 206px (72 + 1 + 121 и два зазора), а от 911/1440 до правого поля
+     остаётся 200 — строка переносилась. Запрещаем перенос, ужимаем зазор и
+     сдвигаем блок на 10px левее: с «Состоянием» он тогда расходится на эти
+     10px, зато строка одна, как в макете. */
+  #s12.s12-figma.s12-light .s12-legal {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    column-gap: 6px;
+    left: 62%;
+  }
+}
+
+/* ── Подвал магазина на планшете — по внутренней сетке сайта ────────────
+   07.10.2026, просьба заказчика: «в планшетной версии в подвале текст
+   выровнять по внутренней сетке сайта». Сетка макета 893:1645 ставит левую
+   колонку на 202/1440 (14.03%), и на планшете подвал оказывался заметно
+   правее остального контента: на 768 отзывы и FAQ стоят на 46, а подвал —
+   на 108. Здесь поле берётся по той странице, внутри которой стоит подвал
+   (он общий компонент, как и FAQ): лендинг — 6%, витрина — 4%.
+   Правая колонка привязывается к ПРАВОМУ полю (`left: auto; right: …`),
+   чтобы поля были симметричны. Логотип по центру не трогаем.
+   Десктоп (≥1101) остаётся на координатах макета. */
+@media (min-width: 700px) and (max-width: 1100px) {
+  .pl #s12.s12-figma.s12-light .s12-headline-block,
+  .pl #s12.s12-figma.s12-light .s12-book,
+  .pl #s12.s12-figma.s12-light .s12-social { left: 6%; }
+  /* ⚠️ Левый край «Состояния» и строки юр-ссылок — общий (08.10.2026, просьба
+     заказчика: «текст справа выровнять по левому краю надписи „Публичная
+     оферта“»). Раньше оба блока были прижаты только к правому полю, ширины у
+     них разные, и левые края расходились на 32px. Теперь задаём обе границы —
+     `left` и `right`: ширина у блоков одинаковая, значит и левый край один.
+     Абзац ограничен `max-width`, чтобы он, как в макете, ломался на две
+     строки, а не растягивался во всю колонку. */
+  .pl #s12.s12-figma.s12-light .s12-currency-block,
+  .pl #s12.s12-figma.s12-light .s12-legal { left: 62%; right: 6%; width: auto; }
+
+  .shop #s12.s12-figma.s12-light .s12-headline-block,
+  .shop #s12.s12-figma.s12-light .s12-book,
+  .shop #s12.s12-figma.s12-light .s12-social { left: 4%; }
+  .shop #s12.s12-figma.s12-light .s12-currency-block,
+  .shop #s12.s12-figma.s12-light .s12-legal { left: 62%; right: 4%; width: auto; }
+
+  /* Абзац — в две строки, как в макете: без ограничения он растягивался на всю
+     ширину колонки и ложился в одну. */
+  #s12.s12-figma.s12-light .s12-currency-body { max-width: 230px; }
+}
+
+/* ⚠️ В ЛАНДШАФТЕ планшета у лендинга своё левое поле (08.10.2026, просьба
+   заказчика «в версии 1024 левую сторону выровнять по внутренней сетке
+   страницы, только с левой стороны»). С 1000px у лендинга включается
+   десктопная раскладка, и его блоки стоят на сетке 10.76% (на 1024 — 110),
+   тогда как подвал по правилу выше вставал на 6% (61). Правая колонка не
+   трогается — она привязана к правому полю. Витрине правило не нужно: её
+   сетка здесь 4%, и подвал в неё уже попадает (41/41). */
+/* ── Подвал лендинга на горизонтальном телефоне ───────────────────────
+   08.10.2026, просьба заказчика «подвал не такой, как в планшетной версии».
+   Ниже 769px Footer показывает мобильную разметку (`.s12-m-*`), и в
+   landscape она оставалась от прежней одноколоночной страницы: текст
+   «Состояние — новая валюта» налезал на абзац. Раз вся страница здесь идёт
+   по макету, подвалу возвращаем ДЕСКТОПНУЮ разметку — тот же приём, что
+   давно сделан для `.home` и `.about-pg` в landscape.
+   ⚠️ `display: block !important` из `.desktop-only` ломает flex-контейнеры
+   подвала (книга, соцсети, юр-ссылки слипаются) — им возвращаем flex
+   поимённо, как в тех блоках.
+   Только `.pl`: на витрине магазина в landscape своя раскладка, её не
+   трогаем. */
+@media (max-width: 999px) and (orientation: landscape) {
+  .pl .desktop-only { display: block !important; }
+  .pl .mobile-only { display: none !important; }
+  .pl img.desktop-only { display: block !important; }
+  .pl img.mobile-only { display: none !important; }
+  /* ⚠️ Кегли подвала в мобильном блоке заданы в vw от базы 375 — на 667 они
+     раздуваются в 1.78 раза, и десктопная разметка расползается. Поэтому
+     подвал раскладывается на своей сетке 1440 и ужимается `zoom` под ширину
+     экрана — тот же приём, что у `.home` в landscape и у всего сайта выше
+     1441px. Высоту задаёт пропорция кадра 1440/495. */
+  .pl .s12-footer.s12-figma {
+    aspect-ratio: 1440 / 495 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    width: 1440px;
+    zoom: calc(100vw / 1440px);
+  }
+  .pl #s12.s12-figma .s12-headline-block,
+  .pl #s12.s12-figma .s12-currency-block,
+  .pl #s12.s12-figma .s12-book { display: flex !important; flex-direction: column; }
+  .pl #s12.s12-figma .s12-social,
+  .pl #s12.s12-figma .s12-legal { display: flex !important; }
+
+  /* ── Подвал — по внутренней сетке страницы ───────────────────────
+     08.10.2026, просьба заказчика «текст подвала выровнять по внутренней
+     сетке». Координаты узла 893:1645 ставят колонки на 202/206 от 1440,
+     и подвал стоял правее остального контента: на 667 блоки лендинга
+     начинаются с 71.8 (10.76%), а подвал — с 93.6. Поля те же, что у
+     страницы: 10.7639% слева и справа (проценты здесь считаются от 1440 —
+     подвал в zoom-контексте). Левая граница правой колонки (911) и все
+     вертикали из макета не тронуты, логотип по центру тоже. */
+  .pl #s12.s12-figma.s12-light .s12-headline-block,
+  .pl #s12.s12-figma.s12-light .s12-book,
+  .pl #s12.s12-figma.s12-light .s12-social { left: 10.7639%; }   /* 155/1440 */
+  .pl #s12.s12-figma.s12-light .s12-currency-block,
+  .pl #s12.s12-figma.s12-light .s12-legal { right: 10.7639%; }
+  /* Колонка от сдвига правого поля стала шире макетной (374 против 327 на
+     десктопе), и абзац «Состояние» ложился в одну строку вместо двух.
+     Ограничиваем его десктопной шириной — вид совпадает с 1440 и 1024. */
+  .pl #s12.s12-figma.s12-light .s12-currency-body { max-width: 327px; }
+
+  /* ── FAQ: возвращаем кадр ─────────────────────────────────────────
+     08.10.2026, просьба заказчика «добавь фон блока». На ≤768 `.faq-bg`
+     глобально скрыт (мобильная версия FAQ — плоская заливка), и в
+     landscape светлый FAQ лендинга оставался без своей золотой трещины,
+     тогда как на 1024 кадр есть. Высоту и кадрирование задаёт модификатор
+     `.pl-faq` (55.5556vw — пропорция кадра, `center top`), растушёвки
+     стыков у него свои — они вне медиа и работают как на десктопе. */
+  .pl #s-faq.faq-light .faq-bg { display: block; }
+  /* ⚠️ Кадр здесь чуть выше своей пропорции: секция на 667 выходит 411px,
+     а пропорция 55.5556vw даёт 371 — снизу оставалась полоса плоской
+     заливки. 65vw (на 667 — 434) закрывает её целиком. Фиксированная
+     высота, а не 100%: от привязки к секции кадр прыгал при раскрытии
+     вопроса — ровно то, от чего ушли на десктопе. */
+  .pl #s-faq.pl-faq .faq-bg { height: 65vw; }
+  /* Кадрирование по правому краю — как на витрине и в портрете; базовое
+     правило стоит с `!important`, поэтому перебиваем тем же. */
+  .pl #s-faq.pl-faq .faq-bg img { object-position: right top !important; }
+
+  /* ── Кегли FAQ — по масштабу страницы ────────────────────────────
+     08.10.2026, просьба заказчика «текст в FAQ сильно большой». Кегли
+     приходят из мобильного блока FAQ (заголовок 36, вопрос и ответ 16) и
+     на фоне остального текста лендинга, который здесь идёт в 46% от базы
+     1440, читались вдвое крупнее нужного. Берём долю от планшета 1024
+     (×0.65): заголовок 44 → 28, вопрос и ответ 16 → 11, иконка 16 → 14;
+     поля списка и зазор под заголовком ужаты в ту же меру. */
+  .pl #s-faq .faq-title { font-size: 28px; margin-bottom: 20px; }
+  .pl #s-faq .faq-item__q { font-size: 11px; }
+  .pl #s-faq .faq-item__a { font-size: 11px; line-height: 19px; }
+  .pl #s-faq .faq-item__icon { width: 12px; height: 12px; }
+  /* Палочки «плюса» — отдельные псевдоэлементы с фиксированной длиной,
+     вместе с иконкой они не ужимаются. */
+  .pl #s-faq .faq-item__icon::before { width: 12px; }
+  .pl #s-faq .faq-item__icon::after { height: 12px; }
+  .pl #s-faq .faq-inner { padding-top: 28px; padding-bottom: 32px; }
+
+  /* ── Стык FAQ → подвал смягчён, как на планшете ──────────────────
+     08.10.2026, просьба заказчика. Обе растушёвки стыка живут в
+     `@media (min-width: 700px)` (светлый FAQ → светлый подвал), а в
+     landscape телефона подвал до сегодня был мобильным, и их здесь не
+     было — низ FAQ обрывался в кадр подвала линией. Тона те же, что на
+     планшете: кромка кадра подвала rgb(236,215,186). Высота со стороны
+     FAQ — 26vw (на 667 это 173px, доля та же, что у 260px на 1024);
+     со стороны подвала — 30.3% (150/495 из макета), он внутри
+     zoom-контекста и ужимается вместе с ним. Геометрию ::after FAQ даёт
+     базовое правило `#s-faq::after`, в светлой теме у него снят только
+     `content`. */
+  .pl #s-faq.faq-light::after {
+    content: '';
+    height: 26vw;
+    background: linear-gradient(
+      to bottom,
+      rgba(236, 215, 186, 0) 0%,
+      rgba(236, 215, 186, 0.3) 45%,
+      rgba(236, 215, 186, 0.7) 75%,
+      rgb(236, 215, 186) 100%
+    );
+  }
+  .pl #s12.s12-figma.s12-light::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 30.3%;                  /* 150/495 */
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgb(236, 215, 186) 0%,
+      rgba(236, 215, 186, 0.92) 12%,
+      rgba(236, 215, 186, 0.62) 40%,
+      rgba(236, 215, 186, 0.28) 70%,
+      rgba(236, 215, 186, 0) 100%
+    );
+  }
+}
+
+/* ── Витрина магазина в ландшафте: подвал и FAQ по планшетной раскладке ──
+   08.10.2026, просьба заказчика «адаптировать 667×375 магазина». Тот же приём,
+   что уже сделан для лендингов товаров блоком выше: ниже 769px `Footer`
+   показывает мобильную разметку `.s12-m-*`, и на витрине строка «Состояние —
+   новая валюта» налезала на абзац. Подвалу возвращается десктопная разметка,
+   он раскладывается на сетке 1440 и ужимается `zoom` — кегли мобильного блока
+   заданы в vw от базы 375 и на 667 раздувались бы в 1.78 раза. Светлая тема и
+   координаты узла 893:1645 здесь уже работают: их медиа —
+   `(min-width: 700px), (max-width: 699px) and (orientation: landscape)`. */
+@media (max-width: 699px) and (orientation: landscape) {
+  .shop .desktop-only { display: block !important; }
+  .shop .mobile-only { display: none !important; }
+  .shop img.desktop-only { display: block !important; }
+  .shop img.mobile-only { display: none !important; }
+  .shop .s12-footer.s12-figma {
+    aspect-ratio: 1440 / 495 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    width: 1440px;
+    zoom: calc(100vw / 1440px);
+  }
+  /* `display: block !important` из `.desktop-only` ломает flex — возвращаем
+     его поимённо книге, соцсетям, юр-ссылкам и колонкам. */
+  .shop #s12.s12-figma .s12-headline-block,
+  .shop #s12.s12-figma .s12-currency-block,
+  .shop #s12.s12-figma .s12-book { display: flex !important; flex-direction: column; }
+  .shop #s12.s12-figma .s12-social,
+  .shop #s12.s12-figma .s12-legal { display: flex !important; }
+
+  /* Поля — по внутренней сетке витрины (4%, контент 92%), а не по координатам
+     макета (202/1440): иначе подвал стоит правее карточек. Проценты считаются
+     от 1440 — подвал в zoom-контексте. Логотип по центру не тронут. */
+  .shop #s12.s12-figma.s12-light .s12-headline-block,
+  .shop #s12.s12-figma.s12-light .s12-book,
+  .shop #s12.s12-figma.s12-light .s12-social { left: 4%; }
+  .shop #s12.s12-figma.s12-light .s12-currency-block,
+  .shop #s12.s12-figma.s12-light .s12-legal { right: 4%; }
+  /* Колонка от сдвига правого поля шире макетной, и абзац «Состояние» ложился
+     в одну строку вместо двух — держим его десктопной шириной. */
+  .shop #s12.s12-figma.s12-light .s12-currency-body { max-width: 327px; }
+
+  /* ── Стык витрины и FAQ ──────────────────────────────────────────
+     Низ витрины в блоке ≤699 уводится в `#ece3d6` (236,227,214) — тон плоской
+     заливки, которой FAQ был вместо кадра. С возвращённым кадром верх FAQ
+     заливает его собственная растушёвка rgb(245,230,209), и на шве выходил
+     скачок до 9 единиц. Переводим низ витрины в тот же тон, что на десктопе
+     и в мобильном портрете. */
+  .shop-hero::after {
+    background: linear-gradient(
+      to bottom,
+      rgba(245, 230, 209, 0) 0%,
+      rgba(245, 230, 209, 0.3) 45%,
+      rgba(245, 230, 209, 0.7) 75%,
+      rgb(245, 230, 209) 100%
+    );
+  }
+
+  /* ── FAQ: кадр и кегли, как у лендингов ──────────────────────────
+     На ≤768 `.faq-bg` скрыт глобально, и секция была плоской заливкой.
+     Кадр витрины свой, золотая трещина у правого края — поэтому
+     `object-position: right top`, как в портрете. Высота фиксированная:
+     от привязки к секции кадр прыгает при раскрытии вопроса. */
+  .shop #s-faq.faq-light .faq-bg { display: block; height: 65vw; }
+  .shop #s-faq.faq-light .faq-bg img { object-position: right top; }
+  /* Кегли приходят из мобильного блока FAQ (заголовок 36, вопрос и ответ 16)
+     и вдвое перекрывали бы текст витрины, который здесь идёт в долю 0.65 от
+     планшета 1024. Берём ту же долю, что у лендингов. */
+  .shop #s-faq .faq-title { font-size: 28px; margin-bottom: 20px; }
+  .shop #s-faq .faq-item__q { font-size: 11px; }
+  .shop #s-faq .faq-item__a { font-size: 11px; line-height: 19px; }
+  .shop #s-faq .faq-item__icon { width: 12px; height: 12px; }
+  .shop #s-faq .faq-item__icon::before { width: 12px; }
+  .shop #s-faq .faq-item__icon::after { height: 12px; }
+  .shop #s-faq.faq-light .faq-inner {
+    padding-left: 4%;
+    padding-right: 4%;
+    padding-top: 28px;
+    padding-bottom: 32px;
+  }
+
+  /* Стык FAQ → подвал: тона те же, что на планшете (кромка кадра подвала
+     rgb(236,215,186)); со стороны FAQ 26vw, со стороны подвала 30.3%
+     (150/495 из макета — он внутри zoom-контекста). */
+  .shop #s-faq.faq-light::after {
+    content: '';
+    height: 26vw;
+    background: linear-gradient(
+      to bottom,
+      rgba(236, 215, 186, 0) 0%,
+      rgba(236, 215, 186, 0.3) 45%,
+      rgba(236, 215, 186, 0.7) 75%,
+      rgb(236, 215, 186) 100%
+    );
+  }
+  .shop #s12.s12-figma.s12-light::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 30.3%;                  /* 150/495 */
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgb(236, 215, 186) 0%,
+      rgba(236, 215, 186, 0.92) 12%,
+      rgba(236, 215, 186, 0.62) 40%,
+      rgba(236, 215, 186, 0.28) 70%,
+      rgba(236, 215, 186, 0) 100%
+    );
+  }
+}
+
+/* ⚠️ Горизонтальному телефону этот блок НЕ нужен: там подвал раскладывается
+   на сетке 1440 и ужимается `zoom` (см. блок выше), то есть живёт по
+   десктопным правилам. Планшетные поля в долях вьюпорта внутри zoom-контекста
+   дали бы колонку 230px при кегле 16 — абзац «Состояние» в три строки. */
+@media (min-width: 1000px) and (max-width: 1100px) {
+  .pl #s12.s12-figma.s12-light .s12-headline-block,
+  .pl #s12.s12-figma.s12-light .s12-book,
+  .pl #s12.s12-figma.s12-light .s12-social { left: 10.7639%; }   /* 155/1440 */
+
+  /* Правое поле — то же 10.76%, симметрично левому (08.10.2026, следом за
+     левой стороной).
+     ⚠️ Колонка прижата к правому полю ШИРИНОЙ, а не левой границей
+     (08.10.2026, просьба заказчика «текст справа сдвинуть вправо до правой
+     границы внутренней сетки»). До этого блоки стояли от `left: 58%` до
+     правого поля, были шире содержимого (320 против 230 у абзаца), и текст
+     внутри кончался на 90–115px раньше поля: сами контейнеры до границы
+     доходили, а видимая строка — нет. Теперь ширина равна ширине абзаца
+     (`max-width: 230px` из блока 700–1100), поэтому правый край абзаца
+     ложится ровно на поле, а общий левый край «Состояния» и юр-ссылок
+     сохраняется — у обоих блоков ширина одна. */
+  .pl #s12.s12-figma.s12-light .s12-currency-block,
+  .pl #s12.s12-figma.s12-light .s12-legal {
+    left: auto;
+    right: 10.7639%;
+    width: 230px;
+  }
+  /* У витрины поле своё (4%), но текст не доходил до него так же. */
+  .shop #s12.s12-figma.s12-light .s12-currency-block,
+  .shop #s12.s12-figma.s12-light .s12-legal {
+    left: auto;
+    right: 4%;
+    width: 230px;
+  }
 }

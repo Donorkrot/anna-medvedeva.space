@@ -22,12 +22,25 @@ export default function Footer({ onApply }: { onApply?: () => void } = {}) {
   const { path: pathname } = stripLocale(usePathname() || '');
   const isFirstStage = pathname.startsWith('/first-stage');
   const isAcademy = pathname.startsWith('/academy') || isFirstStage;
-  const bgDesktop = isAcademy
-    ? '/images/backgrounds/bg-s12-academy-desktop.jpg'
-    : '/images/backgrounds/bg-s12-desktop.jpg';
-  const bgMobile = isAcademy
-    ? '/images/backgrounds/bg-s12-academy-mobile.jpg'
-    : '/images/backgrounds/bg-s12-mobile.jpg';
+  /** /shop — свой подвал и на десктопе, и на телефоне (витрина и страницы
+   *  товаров). Десктоп — светлый камень с золотой трещиной (Figma 893:1645).
+   *  Мобильный — свой макет (Figma 965:2049, 375×612): светлый мрамор с золотым
+   *  швом по диагонали и чёрный текст; раскладка своя — книга слева вверху,
+   *  блок «Состояние» справа внизу, логотипа нет (см. блок `.s12-light` в
+   *  мобильной части globals.css). До 07.10.2026 здесь был тёмный подвал по
+   *  узлу 949:1923 («мраморная река из золота») — заменён по новому макету.
+   *  Общие градиенты (.s12-m-grad-top/-bot) выключены: фон светлый. */
+  const isShop = pathname.startsWith('/shop');
+  const bgDesktop = isShop
+    ? '/images/shop/shop-footer-bg-v3.png'
+    : isAcademy
+      ? '/images/backgrounds/bg-s12-academy-desktop.jpg'
+      : '/images/backgrounds/bg-s12-desktop.jpg';
+  const bgMobile = isShop
+    ? '/images/shop/shop-footer-mobile-seam-v1.jpg'
+    : isAcademy
+      ? '/images/backgrounds/bg-s12-academy-mobile.jpg'
+      : '/images/backgrounds/bg-s12-mobile.jpg';
 
   const social = (
     <>
@@ -44,7 +57,7 @@ export default function Footer({ onApply }: { onApply?: () => void } = {}) {
   );
 
   return (
-    <footer id="s12" className="s12-footer s12-figma">
+    <footer id="s12" className={`s12-footer s12-figma${isShop ? ' s12-light' : ''}`}>
 
       {/* ── Desktop ── */}
       {/* Единый подвал для всех страниц. На /academy и /first-stage используется

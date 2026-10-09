@@ -34,9 +34,12 @@ interface FAQSectionProps {
   items?: FAQItem[];
   noImage?: boolean;
   className?: string;
+  /** Свой фон секции. По умолчанию — тёмный фон сайта; /shop передаёт светлый
+   *  (Figma 871:1056), к нему в паре идёт className="faq-light". */
+  bgSrc?: string;
 }
 
-export default function FAQSection({ items: customItems, noImage, className }: FAQSectionProps = {}) {
+export default function FAQSection({ items: customItems, noImage, className, bgSrc }: FAQSectionProps = {}) {
   const { tr, lang } = useTranslation();
   const [openIdx, setOpenIdx] = useState<number | null>(null);
 
@@ -56,7 +59,7 @@ export default function FAQSection({ items: customItems, noImage, className }: F
       {!noImage && (
         <div className="faq-bg" aria-hidden="true">
           <Image
-            src="/images/backgrounds/bg-faq-desktop.png"
+            src={bgSrc ?? '/images/backgrounds/bg-faq-desktop.png'}
             alt=""
             fill
             sizes="100vw"

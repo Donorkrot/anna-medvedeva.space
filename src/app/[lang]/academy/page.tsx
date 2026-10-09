@@ -299,6 +299,10 @@ export default function AcademyPage() {
             </div>
           </li>
         </ul>
+
+        <a href={localizePath('/first-stage', lang)} className="acad-study-btn">
+          <span>{tr('academy_study_btn')}</span>
+        </a>
       </section>
 
       {/* ── Section 5 — "Что с вами произойдёт" — Figma desk 673:797 (1440×700) / mob 686:1049 (375×1075) ── */}
@@ -359,6 +363,10 @@ export default function AcademyPage() {
 
         {/* Footer text — italic-ish quote at bottom */}
         <p className="acad-whatif-footer">{tr('academy_whatif_footer')}</p>
+
+        <button type="button" className="acad-whatif-btn" onClick={() => openLead('academy-whatif')}>
+          <span>{tr('academy_whatif_btn')}</span>
+        </button>
       </section>
 
       {/* ── Section 6 — "Результат" — Figma desk 673:831 (1440×810) / mob 686:1096 (375×1162) ── */}
@@ -577,9 +585,15 @@ export default function AcademyPage() {
             <h3 className="acad-step1-subtitle">{tr('academy_step1_right_title')}</h3>
             <div className="acad-step1-text">
               <p>{tr('academy_step1_right_line_1')}</p>
+              {/* 08.10.2026: вместо «Ближайший старт: Сентябрь 2026» — «Поток
+                  закрыт» и пояснение под ним. Статус остался в том же стиле,
+                  что и прежняя первая строка (.acad-step1-line-prefix, Raleway),
+                  пояснение — мельче и приглушённее (.acad-step1-note).
+                  ⚠️ `.acad-step1-date` (Cormorant 24 light) здесь больше не
+                  используется: в нём статус читался слабее пояснения. */}
               <p>
-                <span className="acad-step1-line-prefix">{tr('academy_step1_right_line_2')}</span>{' '}
-                <span className="acad-step1-date">{tr('academy_step1_right_date')}</span>
+                <span className="acad-step1-line-prefix">{tr('academy_step1_right_line_2')}</span>
+                <span className="acad-step1-note">{tr('academy_step1_right_date')}</span>
               </p>
             </div>
             <button type="button" className="acad-step1-btn" onClick={() => openLead('academy-step1')}>

@@ -12,6 +12,7 @@ const t = {
     menu_first_stage: 'Первая ступень',
     menu_consultations: 'Консультации',
     menu_method: 'Метод',
+    menu_shop: 'Магазин',
     // ——— /links — навигационная страница (таплинк) ———
     links_title_1: 'Мастер кодирования реальности',
     links_title_2: 'Анна Медведева',
@@ -157,8 +158,11 @@ const t = {
     s12_fs_academy: 'Записаться в Академию',
     s12_fs_academy_m: 'Записаться\nв Академию',   // моб. вариант, 2 строки
     s12_fs_cohorts: 'Набор проходит потоками',
-    s12_fs_start: 'Ближайший старт — ',
-    s12_fs_date: 'Сентябрь 2026',
+    /* 08.10.2026: набор на 2026 закрыт — вместо «Ближайший старт — Сентябрь
+       2026» статус и пояснение под ним (как в блоке «Первая ступень» на
+       /academy). Имена ключей остались прежние. */
+    s12_fs_start: 'Поток закрыт',
+    s12_fs_date: 'Вы можете оставить заявку на поток в 2027г.',
     s12_fs_note: 'Академия оставляет за собой право отказать в поступлении без дополнительных объяснений причин. Это связано с тем, что для качественной работы группы важно не только желание учиться, но и готовность человека к определённому формату и глубине процесса',
     // Side menu nav
     menu_ri: 'Что такое RI',
@@ -286,7 +290,7 @@ const t = {
     video_title_method: 'Метод Reality DNA — Анна Медведева',
     // ── /academy hero (Figma 668:466 / 2138:744) ──
     academy_hero_title: 'Академия мастеров',
-    academy_hero_subtitle: 'Станьте мастером, который не следует правилам, а создает реальность. Обучение через личное видение и глубинные смыслы, а не по шаблону',
+    academy_hero_subtitle: 'Станьте мастером, который не следует правилам, а создает реальность.\n\nОбучение через личное видение и глубинные смыслы, а не по шаблону',
     academy_hero_cta: 'Подать заявку',
     // ── /academy about block (Figma 2140:499 / 2143:559) ──
     academy_about_title_1: 'О чём',
@@ -301,6 +305,7 @@ const t = {
     academy_about_card_5: 'И постепенно формируете своё мастерство',
     academy_study_title_1: 'Как проходит',
     academy_study_title_2: 'обучение',
+    academy_study_btn: 'Узнать подробнее',
     academy_study_card_1_title: 'Формат',
     academy_study_card_1_sub: 'онлайн',
     academy_study_card_1_extra: '(возможен гибридный формат)',
@@ -340,6 +345,7 @@ const t = {
     academy_whatif_card_3_title: 'Драйв в неизвестность',
     academy_whatif_card_3_desc: 'Вы перестаёте контролировать шторм и учитесь виртуозно им управлять',
     academy_whatif_footer: 'Вы больше не сможете жить так, будто от вас ничего не зависит',
+    academy_whatif_btn: 'Оставить заявку',
     academy_result_title: 'Результат',
     academy_result_list_1_title: 'После академии вы:',
     academy_result_list_1_item_1: 'Умеете работать с людьми\nна уровне структуры\nи первопричины',
@@ -375,8 +381,11 @@ const t = {
     academy_step1_left_btn: 'Подробнее о первой ступени',
     academy_step1_right_title: 'Записаться в Академию',
     academy_step1_right_line_1: 'Набор проходит потоками',
-    academy_step1_right_line_2: 'Ближайший старт:',
-    academy_step1_right_date: 'Сентябрь 2026',
+    /* 08.10.2026: набор на 2026 закрыт. `line_2` — крупная строка (Cormorant),
+       `date` — пояснение под ней мелким; имена ключей остались от прежнего
+       «Ближайший старт: Сентябрь 2026». */
+    academy_step1_right_line_2: 'Поток закрыт',
+    academy_step1_right_date: 'Вы можете оставить заявку на поток в 2027г.',
     academy_step1_right_btn: 'Оставить заявку',
     // First-stage page hero
     first_stage_brand: 'REALITY DNA',
@@ -779,6 +788,55 @@ const t = {
     method_b11_card1: 'Индивидуальная\nработа',
     method_b11_card2: 'Академия\nмастеров',
     method_b11_card3: 'Бесплатные\nматериалы',
+
+    // ── Магазин (/shop) — витрина записей расстановок и курсов ──
+    shop_overline: 'пространство\nработы с полем',
+    shop_title: 'Расстановки и курсы\nАнны Медведевой',
+    shop_note: 'доступ сразу после оплаты',
+    shop_type_constellation: 'Квантовая расстановка',
+    shop_type_course: 'Курс',
+    shop_type_webinar: 'Вебинар',
+    shop_type_book: 'Книга',
+    shop_more: 'ПОДРОБНЕЕ',
+    shop_buy: 'Оплатить',
+    shop_read: 'Читать',
+    shop_get_access: 'ПОЛУЧИТЬ ДОСТУП',
+    shop_other_payment: 'Нужны другие\nспособы оплаты →',
+    shop_access_after_payment: 'Доступ сразу после оплаты',
+    shop_about_label: 'О чём эта работа',
+    shop_asks_label: 'С чем мы работали на встречах',
+    shop_reviews_label: 'Отзывы участниц',
+    /* FAQ магазина — свой набор вопросов (витрина и страницы товаров).
+       Общий FAQ сайта (faq_q1…faq_q8) здесь не подходит: он про знакомство
+       с проектом, а в магазине спрашивают про оплату, доступ и записи.
+       Ссылки в ответах — markdown `[текст](url)`, их разворачивает
+       `renderAnswer` в FAQSection: внутренние (с «/») получают префикс
+       локали, внешние открываются в новой вкладке. */
+    shop_faq_q1: 'С чего начать?',
+    shop_faq_a1: 'Начните с бесплатных материалов на этой странице либо ознакомьтесь с [работами Анны на YouTube](https://www.youtube.com/playlist?list=PLUN2ypslFjMYiVH537Q-jvibMh7f2mckE).',
+    shop_faq_q2: 'Есть ли рассрочка?',
+    shop_faq_a2: 'Рассрочка есть только на обучение в [Академии Мастеров](/academy) — на небольшие продукты она не предусмотрена.',
+    shop_faq_q3: 'Я оплатила и потеряла ссылку на обучение / ссылка не пришла?',
+    shop_faq_a3: 'Напишите нам [в телеграм](https://t.me/medvedieva_anna), и мы оперативно вам поможем.',
+    shop_faq_q4: 'Бывают ли скидки на обучение?',
+    shop_faq_a4: 'Да, скидки бывают один раз в году — на день рождения Анны, 20 января',
+    shop_faq_q5: 'Как попасть на обучение онлайн в поток?',
+    shop_faq_a5: 'Все продукты, которые находятся на [этой странице](/shop), предоставлены в записи. Если хотите попасть на онлайн-продукт, следите за анонсами в [Инстаграме Анны](https://instagram.com/medvedieva.anna).',
+    shop_price_label: 'Стоимость:',
+    shop_search_placeholder: 'Название, тип',
+    shop_search_label: 'Поиск по названию и типу товара',
+    shop_filter_label: 'Тип продукта',
+    shop_filter_all: 'Все',
+    shop_filter_constellations: 'Расстановки',
+    shop_filter_courses: 'Курсы',
+    shop_filter_webinars: 'Вебинары',
+    shop_price_filter_label: 'Стоимость',
+    shop_filter_price_all: 'Все цены',
+    shop_filter_paid: 'Платные',
+    shop_filter_free: 'Бесплатные',
+    shop_free: 'Бесплатно',
+    shop_empty: 'Ничего не нашлось. Попробуйте изменить запрос или выбрать другой тип.',
+
   },
 
   ua: {
@@ -791,6 +849,7 @@ const t = {
     menu_first_stage: 'Перший ступінь',
     menu_consultations: 'Консультації',
     menu_method: 'Метод',
+    menu_shop: 'Магазин',
     // ——— /links — навігаційна сторінка (таплінк) ———
     links_title_1: 'Майстер кодування реальності',
     links_title_2: 'Анна Медведєва',
@@ -924,8 +983,8 @@ const t = {
     s12_fs_academy: 'Записатися до Академії',
     s12_fs_academy_m: 'Записатися\nдо Академії',
     s12_fs_cohorts: 'Набір проходить потоками',
-    s12_fs_start: 'Найближчий старт — ',
-    s12_fs_date: 'Вересень 2026',
+    s12_fs_start: 'Потік закрито',
+    s12_fs_date: 'Ви можете залишити заявку на потік у 2027 р.',
     s12_fs_note: 'Академія залишає за собою право відмовити у вступі без додаткових пояснень причин. Це пов’язано з тим, що для якісної роботи групи важливе не лише бажання вчитися, але й готовність людини до певного формату та глибини процесу',
     // Side menu nav
     menu_ri: 'Що таке RI',
@@ -1052,7 +1111,7 @@ const t = {
     video_title_method: 'Метод Reality DNA — Анна Медведєва',
     // ── /academy hero ──
     academy_hero_title: 'Академія майстрів',
-    academy_hero_subtitle: 'Станьте майстром, який не йде за правилами, а створює реальність. Навчання через особисте бачення і глибинні сенси, а не за шаблоном',
+    academy_hero_subtitle: 'Станьте майстром, який не йде за правилами, а створює реальність.\n\nНавчання через особисте бачення і глибинні сенси, а не за шаблоном',
     academy_hero_cta: 'Подати заявку',
     // ── /academy about block ──
     academy_about_title_1: 'Про що',
@@ -1067,6 +1126,7 @@ const t = {
     academy_about_card_5: 'І поступово формуєте свою майстерність',
     academy_study_title_1: 'Як проходить',
     academy_study_title_2: 'навчання',
+    academy_study_btn: 'Дізнатися докладніше',
     academy_study_card_1_title: 'Формат',
     academy_study_card_1_sub: 'онлайн',
     academy_study_card_1_extra: '(можливий гібридний формат)',
@@ -1106,6 +1166,7 @@ const t = {
     academy_whatif_card_3_title: 'Драйв у невідомість',
     academy_whatif_card_3_desc: 'Ви перестаєте контролювати шторм і вчитеся віртуозно ним керувати',
     academy_whatif_footer: 'Ви більше не зможете жити так, ніби від вас нічого не залежить',
+    academy_whatif_btn: 'Залишити заявку',
     academy_result_title: 'Результат',
     academy_result_list_1_title: 'Після академії ви:',
     academy_result_list_1_item_1: 'Вмієте працювати з людьми\nна рівні структури\nта першопричини',
@@ -1141,8 +1202,8 @@ const t = {
     academy_step1_left_btn: 'Докладніше про перший ступінь',
     academy_step1_right_title: 'Записатися в Академію',
     academy_step1_right_line_1: 'Набір проходить потоками',
-    academy_step1_right_line_2: 'Найближчий старт:',
-    academy_step1_right_date: 'Вересень 2026',
+    academy_step1_right_line_2: 'Потік закрито',
+    academy_step1_right_date: 'Ви можете залишити заявку на потік у 2027 р.',
     academy_step1_right_btn: 'Залишити заявку',
     // First-stage page hero
     first_stage_brand: 'REALITY DNA',
@@ -1545,6 +1606,50 @@ const t = {
     method_b11_card1: 'Індивідуальна\nробота',
     method_b11_card2: 'Академія\nмайстрів',
     method_b11_card3: 'Безкоштовні\nматеріали',
+
+    // ── Магазин (/shop) — вітрина записів розстановок і курсів ──
+    shop_overline: 'простір\nроботи з полем',
+    shop_title: 'Розстановки та курси\nАнни Медведєвої',
+    shop_note: 'доступ одразу після оплати',
+    shop_type_constellation: 'Квантова розстановка',
+    shop_type_course: 'Курс',
+    shop_type_webinar: 'Вебінар',
+    shop_type_book: 'Книга',
+    shop_more: 'ДЕТАЛЬНІШЕ',
+    shop_buy: 'Сплатити',
+    shop_read: 'Читати',
+    shop_get_access: 'ОТРИМАТИ ДОСТУП',
+    shop_other_payment: 'Потрібні інші\nспособи оплати →',
+    shop_access_after_payment: 'Доступ одразу після оплати',
+    shop_about_label: 'Про що ця робота',
+    shop_asks_label: 'З чим ми працювали на зустрічах',
+    shop_reviews_label: 'Відгуки учасниць',
+    /* FAQ магазину — свій набір питань (вітрина і сторінки товарів). */
+    shop_faq_q1: 'З чого почати?',
+    shop_faq_a1: 'Почніть із безкоштовних матеріалів на цій сторінці або ознайомтеся з [роботами Анни на YouTube](https://www.youtube.com/playlist?list=PLUN2ypslFjMYiVH537Q-jvibMh7f2mckE).',
+    shop_faq_q2: 'Чи є розстрочка?',
+    shop_faq_a2: 'Розстрочка є лише на навчання в [Академії Майстрів](/academy) — на невеликі продукти вона не передбачена.',
+    shop_faq_q3: 'Я оплатила і загубила посилання на навчання / посилання не надійшло?',
+    shop_faq_a3: 'Напишіть нам [у телеграм](https://t.me/medvedieva_anna), і ми оперативно вам допоможемо.',
+    shop_faq_q4: 'Чи бувають знижки на навчання?',
+    shop_faq_a4: 'Так, знижки бувають раз на рік — на день народження Анни, 20 січня',
+    shop_faq_q5: 'Як потрапити на навчання онлайн у потік?',
+    shop_faq_a5: 'Усі продукти, що є на [цій сторінці](/shop), надаються в записі. Якщо хочете потрапити на онлайн-продукт, стежте за анонсами в [Інстаграмі Анни](https://instagram.com/medvedieva.anna).',
+    shop_price_label: 'Вартість:',
+    shop_search_placeholder: 'Назва, тип',
+    shop_search_label: 'Пошук за назвою та типом товару',
+    shop_filter_label: 'Тип продукту',
+    shop_filter_all: 'Усі',
+    shop_filter_constellations: 'Розстановки',
+    shop_filter_courses: 'Курси',
+    shop_filter_webinars: 'Вебінари',
+    shop_price_filter_label: 'Вартість',
+    shop_filter_price_all: 'Усі ціни',
+    shop_filter_paid: 'Платні',
+    shop_filter_free: 'Безкоштовні',
+    shop_free: 'Безкоштовно',
+    shop_empty: 'Нічого не знайшлося. Спробуйте змінити запит або обрати інший тип.',
+
   },
 
   en: {
@@ -1557,6 +1662,7 @@ const t = {
     menu_first_stage: 'First Stage',
     menu_consultations: 'Consultations',
     menu_method: 'Method',
+    menu_shop: 'Shop',
     // ——— /links — link-in-bio navigation page ———
     links_title_1: 'Reality Coding Master',
     links_title_2: 'Anna Medvedieva',
@@ -1690,8 +1796,8 @@ const t = {
     s12_fs_academy: 'Enroll in the Academy',
     s12_fs_academy_m: 'Enroll in\nthe Academy',
     s12_fs_cohorts: 'Admission runs in cohorts',
-    s12_fs_start: 'Next start — ',
-    s12_fs_date: 'September 2026',
+    s12_fs_start: 'Cohort closed',
+    s12_fs_date: 'You can apply for the 2027 cohort.',
     s12_fs_note: 'The Academy reserves the right to decline admission without further explanation. This is because the quality of the group’s work depends not only on the desire to learn, but also on a person’s readiness for a certain format and depth of the process',
     // Side menu nav
     menu_ri: 'What is RI',
@@ -1818,7 +1924,7 @@ const t = {
     video_title_method: 'Reality DNA method — Anna Medvedeva',
     // ── /academy hero ──
     academy_hero_title: 'Academy of Masters',
-    academy_hero_subtitle: 'Become a master who doesn’t follow the rules but creates reality. Learning through personal vision and deep meaning, not a template.',
+    academy_hero_subtitle: 'Become a master who doesn’t follow the rules but creates reality.\n\nLearning through personal vision and deep meaning, not a template.',
     academy_hero_cta: 'Apply now',
     // ── /academy about block ──
     academy_about_title_1: 'What it’s',
@@ -1833,6 +1939,7 @@ const t = {
     academy_about_card_5: 'And gradually shape your own mastery',
     academy_study_title_1: 'How the training',
     academy_study_title_2: 'unfolds',
+    academy_study_btn: 'Learn more',
     academy_study_card_1_title: 'Format',
     academy_study_card_1_sub: 'online',
     academy_study_card_1_extra: '(hybrid format possible)',
@@ -1872,6 +1979,7 @@ const t = {
     academy_whatif_card_3_title: 'Drive into the unknown',
     academy_whatif_card_3_desc: 'You stop trying to control the storm and learn to ride it masterfully',
     academy_whatif_footer: 'You will no longer be able to live as if nothing depends on you',
+    academy_whatif_btn: 'Submit application',
     academy_result_title: 'Outcome',
     academy_result_list_1_title: 'After the academy you will:',
     academy_result_list_1_item_1: 'Work with people at the level\nof structure and\nroot cause',
@@ -1907,8 +2015,8 @@ const t = {
     academy_step1_left_btn: 'More about the first stage',
     academy_step1_right_title: 'Join the Academy',
     academy_step1_right_line_1: 'Admission runs in cohorts',
-    academy_step1_right_line_2: 'Next start:',
-    academy_step1_right_date: 'September 2026',
+    academy_step1_right_line_2: 'Cohort closed',
+    academy_step1_right_date: 'You can apply for the 2027 cohort.',
     academy_step1_right_btn: 'Submit application',
     // First-stage page hero
     first_stage_brand: 'REALITY DNA',
@@ -2311,6 +2419,50 @@ const t = {
     method_b11_card1: 'Individual\nwork',
     method_b11_card2: 'Academy\nof masters',
     method_b11_card3: 'Free\nmaterials',
+
+    // ── Shop (/shop) — constellation recordings and courses ──
+    shop_overline: 'a space for\nworking with the field',
+    shop_title: 'Constellations and courses\nby Anna Medvedeva',
+    shop_note: 'access right after payment',
+    shop_type_constellation: 'Quantum constellation',
+    shop_type_course: 'Course',
+    shop_type_webinar: 'Webinar',
+    shop_type_book: 'Book',
+    shop_more: 'LEARN MORE',
+    shop_buy: 'Pay',
+    shop_read: 'Read',
+    shop_get_access: 'GET ACCESS',
+    shop_other_payment: 'Need other\npayment methods →',
+    shop_access_after_payment: 'Access right after payment',
+    shop_about_label: 'What this work is about',
+    shop_asks_label: 'What we worked with in the sessions',
+    shop_reviews_label: 'What participants say',
+    /* Shop FAQ — its own set of questions (catalogue and product pages). */
+    shop_faq_q1: 'Where do I start?',
+    shop_faq_a1: 'Start with the free materials on this page, or explore [Anna’s work on YouTube](https://www.youtube.com/playlist?list=PLUN2ypslFjMYiVH537Q-jvibMh7f2mckE).',
+    shop_faq_q2: 'Is there an instalment plan?',
+    shop_faq_a2: 'Instalments are available only for the [Masters Academy](/academy) programme — smaller products are not covered.',
+    shop_faq_q3: 'I paid and lost the access link / the link never arrived?',
+    shop_faq_a3: 'Message us [on Telegram](https://t.me/medvedieva_anna) and we will help you right away.',
+    shop_faq_q4: 'Are there any discounts?',
+    shop_faq_a4: 'Yes, once a year — on Anna’s birthday, 20 January',
+    shop_faq_q5: 'How do I join a live online programme?',
+    shop_faq_a5: 'Everything on [this page](/shop) is a recording. If you want to join a live online product, follow the announcements on [Anna’s Instagram](https://instagram.com/medvedieva.anna).',
+    shop_price_label: 'Price:',
+    shop_search_placeholder: 'Title, type',
+    shop_search_label: 'Search products by title and type',
+    shop_filter_label: 'Product type',
+    shop_filter_all: 'All',
+    shop_filter_constellations: 'Constellations',
+    shop_filter_courses: 'Courses',
+    shop_filter_webinars: 'Webinars',
+    shop_price_filter_label: 'Price',
+    shop_filter_price_all: 'All prices',
+    shop_filter_paid: 'Paid',
+    shop_filter_free: 'Free',
+    shop_free: 'Free',
+    shop_empty: 'Nothing found. Try a different search or another type.',
+
   },
 } as const;
 

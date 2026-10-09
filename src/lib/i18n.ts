@@ -53,13 +53,21 @@ export function localizePath(path: string, lang: Lang): string {
 }
 
 /**
- * Разбирает реальный pathname (из браузера) на локаль и «голый» путь.
+ * Разбирает реальный pathname на локаль и «голый» путь.
  * @example stripLocale('/ua/about') → { lang: 'ua', path: '/about' }
  * @example stripLocale('/about')    → { lang: 'ru', path: '/about' }
+ * @example stripLocale('/ru/about') → { lang: 'ru', path: '/about' }
+ *
+ * ⚠️ Префикс `/ru` снимается тоже, хотя в браузере RU-адреса идут без него.
+ * При сборке страниц (SSG) `usePathname()` отдаёт ВНУТРЕННИЙ путь — `/ru/shop`,
+ * `/ru/academy` — и без этой ветки детект страницы в запечённом HTML ломался:
+ * у витрины магазина вместо светлого подвала оставался общий тёмный, у
+ * `/academy` — не тот фон, на `/links` показывался AI-виджет. На UA/EN всё
+ * работало (их префикс снимался), поэтому расхождение было видно только на RU.
  */
 export function stripLocale(pathname: string): { lang: Lang; path: string } {
   const seg = pathname.split('/')[1] ?? '';
-  if (isLocale(seg) && seg !== DEFAULT_LOCALE) {
+  if (isLocale(seg)) {
     const rest = pathname.slice(seg.length + 1) || '/';
     return { lang: seg as Lang, path: rest };
   }
