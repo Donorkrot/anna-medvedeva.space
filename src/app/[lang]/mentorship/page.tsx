@@ -95,7 +95,7 @@ export default function MentorshipPage() {
             fill
             sizes="100vw"
             priority
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover' }}
           />
           <Image
@@ -104,7 +104,7 @@ export default function MentorshipPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover' }}
           />
         </div>
@@ -165,7 +165,7 @@ export default function MentorshipPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover' }}
           />
           <Image
@@ -201,7 +201,7 @@ export default function MentorshipPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover' }}
           />
           <Image
@@ -238,7 +238,7 @@ export default function MentorshipPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover' }}
           />
           <Image
@@ -287,7 +287,7 @@ export default function MentorshipPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover' }}
           />
           <Image
@@ -321,7 +321,7 @@ export default function MentorshipPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover' }}
           />
           <Image
@@ -330,7 +330,7 @@ export default function MentorshipPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover' }}
           />
         </div>
@@ -364,7 +364,7 @@ export default function MentorshipPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover' }}
           />
           <Image
@@ -373,7 +373,7 @@ export default function MentorshipPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover' }}
           />
         </div>
@@ -399,7 +399,7 @@ export default function MentorshipPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover' }}
           />
           <Image

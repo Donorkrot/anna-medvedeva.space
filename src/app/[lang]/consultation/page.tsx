@@ -65,7 +65,7 @@ export default function ConsultationPage() {
                   fill
                   sizes="100vw"
                   style={{ objectFit: 'cover', objectPosition: 'center center' }}
-                  quality={90}
+                  quality={75}
                   priority
                 />
               </div>
@@ -76,7 +76,7 @@ export default function ConsultationPage() {
                   fill
                   sizes="(max-width: 768px) 100vw, 37vw"
                   style={{ objectFit: 'cover', objectPosition: 'center bottom' }}
-                  quality={90}
+                  quality={75}
                 />
               </div>
             </>
@@ -88,7 +88,7 @@ export default function ConsultationPage() {
                 fill
                 sizes="100vw"
                 style={{ objectFit: 'cover', objectPosition: 'center center' }}
-                quality={90}
+                quality={75}
               />
             </div>
           ) : n === 3 ? (
@@ -100,7 +100,7 @@ export default function ConsultationPage() {
                   fill
                   sizes="100vw"
                   style={{ objectFit: 'cover', objectPosition: 'center bottom' }}
-                  quality={90}
+                  quality={75}
                 />
               </div>
               <div className="c3-d-photo desktop-only">
@@ -110,7 +110,7 @@ export default function ConsultationPage() {
                   fill
                   sizes="(max-width: 768px) 100vw, 42vw"
                   style={{ objectFit: 'cover', objectPosition: 'center bottom' }}
-                  quality={90}
+                  quality={75}
                 />
               </div>
             </>

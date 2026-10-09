@@ -52,7 +52,7 @@ export default function AcademyPage() {
             fill
             sizes="100vw"
             priority
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
         </div>
@@ -65,7 +65,7 @@ export default function AcademyPage() {
             fill
             sizes="100vw"
             priority
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
         </div>
@@ -98,7 +98,7 @@ export default function AcademyPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
         </div>
@@ -109,7 +109,7 @@ export default function AcademyPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
         </div>
@@ -187,7 +187,7 @@ export default function AcademyPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
         </div>
@@ -198,7 +198,7 @@ export default function AcademyPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
         </div>
@@ -237,7 +237,7 @@ export default function AcademyPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
         </div>
@@ -248,7 +248,7 @@ export default function AcademyPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
         </div>
@@ -314,7 +314,7 @@ export default function AcademyPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
         </div>
@@ -325,7 +325,7 @@ export default function AcademyPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
         </div>
@@ -378,7 +378,7 @@ export default function AcademyPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
         </div>
@@ -389,7 +389,7 @@ export default function AcademyPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
         </div>
@@ -463,7 +463,7 @@ export default function AcademyPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
         </div>
@@ -474,7 +474,7 @@ export default function AcademyPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
         </div>
@@ -517,7 +517,7 @@ export default function AcademyPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
         </div>
@@ -528,7 +528,7 @@ export default function AcademyPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
         </div>
@@ -551,7 +551,7 @@ export default function AcademyPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
         </div>
@@ -562,7 +562,7 @@ export default function AcademyPage() {
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover', objectPosition: 'bottom' }}
           />
         </div>

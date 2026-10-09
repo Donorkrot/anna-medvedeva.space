@@ -63,7 +63,7 @@ export default function FAQSection({ items: customItems, noImage, className, bgS
             alt=""
             fill
             sizes="100vw"
-            quality={90}
+            quality={75}
             style={{ objectFit: 'cover', objectPosition: 'right top' }}
           />
         </div>

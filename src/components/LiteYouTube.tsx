@@ -43,11 +43,25 @@ export default function LiteYouTube({ id, title, className = '' }: Props) {
     }
   }, [active]);
 
-  // Multi-resolution thumbnail set. maxres isn't always available; YT's
-  // default fallback resolves to a 120×90 grey placeholder, which is ugly,
-  // so we ladder down through hq → sd → mq.
-  const poster = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+  /* Постер — ОДИН <img>, а не два слоя background-image.
+     10.10.2026, проход по скорости загрузки. Было:
+     `background-image: url(maxres), url(hq)` — браузер качает ОБА слоя, и
+     первый из них 1280×720: на /about два таких фасада весили 417 КБ из
+     1.86 МБ страницы, на главной — 65 КБ. Плюс фон нельзя отдать лениво:
+     он грузился сразу, даже когда врезка далеко внизу.
+     Теперь кадр один и лениво, а какой именно — решает <picture> по ширине
+     экрана: на телефоне врезка ~340px и ей хватает `sddefault` (640×480,
+     130 КБ), на десктопе она до 1125px — там `maxresdefault` (1280×720),
+     иначе кадр заметно мягкий. Через `srcset` без `media` не выходит:
+     выбор зависит ещё и от DPR, и телефон с DPR 2 снова тянул бы maxres.
+     `hqdefault` подставляется в onError — он есть у ЛЮБОГО ролика, тогда
+     как sd и maxres бывают не у всех. */
+  const [posterSrc, setPosterSrc] = useState(
+    `https://i.ytimg.com/vi/${id}/sddefault.jpg`,
+  );
+  const posterMax = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
   const posterFallback = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  const posterFailed = posterSrc === posterFallback;
 
   // youtube-nocookie + the params below produce the cleanest player:
   //   rel=0          — no related videos at the end
@@ -79,10 +93,28 @@ export default function LiteYouTube({ id, title, className = '' }: Props) {
           aria-label={`${tr('a11y_play')}: ${title}`}
           className="lyt__btn"
           onClick={() => setActive(true)}
-          style={{
-            backgroundImage: `url("${poster}"), url("${posterFallback}")`,
-          }}
         >
+          <picture>
+            {!posterFailed && (
+              <source media="(min-width: 769px)" srcSet={posterMax} />
+            )}
+            {/* eslint-disable-next-line @next/next/no-img-element -- кадр с
+                i.ytimg.com, через next/image он шёл бы прокси-оптимизатором
+                и стоил бы лишнего запроса к нашему серверу. */}
+            <img
+              className="lyt__poster"
+              src={posterSrc}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              width={640}
+              height={480}
+              onError={() => {
+                if (!posterFailed) setPosterSrc(posterFallback);
+              }}
+            />
+          </picture>
           <span className="lyt__play" aria-hidden="true">
             <svg viewBox="0 0 68 48" width="68" height="48">
               <path

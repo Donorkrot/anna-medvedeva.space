@@ -60,10 +60,10 @@ export default function AboutPage() {
               {/* Desktop a1 — Figma node 1-2008 (1440×700): clean bg + photo + HTML text */}
               <div className="a1-d desktop-only">
                 <div className="a1-d-bg" aria-hidden="true">
-                  <Image src="/images/about/a1-d-bg.png" alt="" fill sizes="83vw" priority />
+                  <Image src="/images/about/a1-d-bg.png" alt="" fill sizes="(min-width: 769px) 83vw, (orientation: landscape) 83vw, 1px" priority />
                 </div>
                 <div className="a1-d-photo" aria-hidden="true">
-                  <Image src="/images/about/a1-d-photo.png" alt={tr('a11y_anna_alt')} fill sizes="42vw" priority />
+                  <Image src="/images/about/a1-d-photo.png" alt={tr('a11y_anna_alt')} fill sizes="(min-width: 769px) 42vw, (orientation: landscape) 42vw, 1px" priority />
                 </div>
                 <div className="a1-d-text">
                   {/* Единственный h1 страницы /about — главный видимый заголовок.
@@ -82,10 +82,10 @@ export default function AboutPage() {
               {/* Mobile a1 — Figma node 1-1804 (375×854): bg(top) + photo(bottom) + HTML text */}
               <div className="a1-m mobile-only">
                 <div className="a1-m-bg" aria-hidden="true">
-                  <Image src="/images/about/a1-m-bg.jpg" alt="" fill sizes="100vw" priority />
+                  <Image src="/images/about/a1-m-bg.jpg" alt="" fill sizes="(max-width: 768px) and (orientation: portrait) 100vw, 1px" priority />
                 </div>
                 <div className="a1-m-photo" aria-hidden="true">
-                  <Image src="/images/about/a1-m-photo.png" alt={tr('a11y_anna_alt')} fill sizes="100vw" priority />
+                  <Image src="/images/about/a1-m-photo.png" alt={tr('a11y_anna_alt')} fill sizes="(max-width: 768px) and (orientation: portrait) 100vw, 1px" priority />
                 </div>
                 <div className="a1-m-text">
                   <h2 className="a1-title">
@@ -105,11 +105,23 @@ export default function AboutPage() {
               {/* ── Desktop a2 "Путь" — Figma 1:2022 (1440×807) ── */}
               <div className="a2-d desktop-only">
                 <div className="a2-d-bg" aria-hidden="true">
-                  <Image src="/images/about/a2-d-bg.jpg" alt="" fill sizes="100vw" quality={90} />
+                  <Image src="/images/about/a2-d-bg.jpg" alt="" fill sizes="100vw" quality={75} />
                 </div>
                 <div className="a2-d-photo" aria-hidden="true">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/images/about/a2-d-photo.jpg" alt={tr('a11y_anna_alt')} className="a2-d-photo__img" />
+                  {/* 10.10.2026, проход по скорости: было обычным <img> и
+                      уезжало к пользователю исходником 2731×4096 / 690 КБ —
+                      мимо оптимизатора, при том что показывается в 440 CSS-px.
+                      Кадрирование задаёт .a2-d-photo__img (top/height из
+                      Figma), поэтому `fill` не подходит: он ставит inset: 0. */}
+                  <Image
+                    src="/images/about/a2-d-photo.jpg"
+                    alt={tr('a11y_anna_alt')}
+                    className="a2-d-photo__img"
+                    width={880}
+                    height={1320}
+                    sizes="31vw"
+                    quality={85}
+                  />
                 </div>
                 <h2 className="a2-d-title">{tr('about_a2_title')}</h2>
                 <div className="a2-d-cards">
@@ -157,7 +169,7 @@ export default function AboutPage() {
               {/* ── Mobile a2 "Путь" — Figma 1:1813 (375×1460) ── */}
               <div className="a2-m mobile-only">
                 <div className="a2-m-bg" aria-hidden="true">
-                  <Image src="/images/about/a2-m-bg.jpg" alt="" fill sizes="100vw" quality={90} />
+                  <Image src="/images/about/a2-m-bg.jpg" alt="" fill sizes="100vw" quality={75} />
                 </div>
                 <h2 className="a2-m-title">
                   {/* 2 строки: «Мой путь» / «в тотальную честность» */}
@@ -201,7 +213,7 @@ export default function AboutPage() {
               {/* ── Desktop a3 «Роль: Мастер состояния» — Figma 1:2045 (1440×700) ── */}
               <div className="a3-d desktop-only">
                 <div className="a3-d-bg" aria-hidden="true">
-                  <Image src="/images/about/a3-d-bg.jpg" alt="" fill sizes="100vw" quality={90} />
+                  <Image src="/images/about/a3-d-bg.jpg" alt="" fill sizes="100vw" quality={75} />
                 </div>
                 <h2 className="a3-d-title">{tr('about_a3_title')}</h2>
                 <div className="a3-d-text">
@@ -215,7 +227,7 @@ export default function AboutPage() {
               {/* Mobile a3 — Figma 1:2289 (RU/UA) / 1:2399 (EN), 375×732 */}
               <div className="a3-m mobile-only">
                 <div className="a3-m-bg" aria-hidden="true">
-                  <Image src="/images/about/a3-m-bg.jpg" alt="" fill sizes="100vw" quality={90} />
+                  <Image src="/images/about/a3-m-bg.jpg" alt="" fill sizes="100vw" quality={75} />
                 </div>
                 <h2 className="a3-m-title">
                   <span>{tr('about_a3_title').split(/:\s+/)[0]}:</span>
@@ -236,7 +248,7 @@ export default function AboutPage() {
               {/* ── Desktop a4 «RI / Reality Intelligence» — Figma 1:2049 (1440×700) ── */}
               <div className="a4-d desktop-only">
                 <div className="a4-d-bg" aria-hidden="true">
-                  <Image src="/images/about/a4-d-bg.jpg" alt="" fill sizes="100vw" quality={90} />
+                  <Image src="/images/about/a4-d-bg.jpg" alt="" fill sizes="100vw" quality={75} />
                 </div>
                 <h2 className="a4-d-h1">{tr('about_a4_h1')}</h2>
                 <p className="a4-d-subtitle">{tr('about_a4_subtitle')}</p>
@@ -246,7 +258,7 @@ export default function AboutPage() {
               {/* Mobile a4 «RI» — Figma 1:2403, 375×818 (bg 732 at top + video 234) */}
               <div className="a4-m mobile-only">
                 <div className="a4-m-bg" aria-hidden="true">
-                  <Image src="/images/about/a4-m-bg.jpg" alt="" fill sizes="100vw" quality={90} />
+                  <Image src="/images/about/a4-m-bg.jpg" alt="" fill sizes="100vw" quality={75} />
                 </div>
                 <h2 className="a4-m-h1">{tr('about_a4_h1')}</h2>
                 <p className="a4-m-subtitle">{tr('about_a4_subtitle')}</p>
@@ -259,7 +271,7 @@ export default function AboutPage() {
               {/* ── Desktop a5 «Метод: ДНК Реальности» — Figma 1:2056 (1440×700) ── */}
               <div className="a5-d desktop-only">
                 <div className="a5-d-bg" aria-hidden="true">
-                  <Image src="/images/about/a5-d-bg.jpg" alt="" fill sizes="100vw" quality={90} />
+                  <Image src="/images/about/a5-d-bg.jpg" alt="" fill sizes="100vw" quality={75} />
                 </div>
                 <h2 className="a5-d-title">{tr('about_a5_title')}</h2>
                 <div className="a5-d-intro">
@@ -281,7 +293,7 @@ export default function AboutPage() {
               {/* ── Mobile a5 «Метод: ДНК Реальности» — Figma 1:1846 (375×766) ── */}
               <div className="a5-m mobile-only">
                 <div className="a5-m-bg" aria-hidden="true">
-                  <Image src="/images/about/a5-m-bg.jpg" alt="" fill sizes="100vw" quality={90} />
+                  <Image src="/images/about/a5-m-bg.jpg" alt="" fill sizes="100vw" quality={75} />
                 </div>
                 <h2 className="a5-m-title">{tr('about_a5_title')}</h2>
                 <div className="a5-m-intro">
@@ -306,7 +318,7 @@ export default function AboutPage() {
               {/* ── Desktop a10 «Примеры работы» — Figma 1:2117 (1440×700) ── */}
               <div className="a10-d desktop-only">
                 <div className="a10-d-bg" aria-hidden="true">
-                  <Image src="/images/about/a10-d-bg.jpg" alt="" fill sizes="100vw" quality={90} />
+                  <Image src="/images/about/a10-d-bg.jpg" alt="" fill sizes="100vw" quality={75} />
                 </div>
                 <h2 className="a10-d-title">{tr('about_a10_title')}</h2>
                 <div className="a10-d-text">
@@ -322,7 +334,7 @@ export default function AboutPage() {
               {/* Mobile a10 «Примеры работы» — Figma 1:2473, 375×696 */}
               <div className="a10-m mobile-only">
                 <div className="a10-m-bg" aria-hidden="true">
-                  <Image src="/images/about/a10-m-bg.jpg" alt="" fill sizes="100vw" quality={90} />
+                  <Image src="/images/about/a10-m-bg.jpg" alt="" fill sizes="100vw" quality={75} />
                 </div>
                 <h2 className="a10-m-title">{tr('about_a10_title')}</h2>
                 <div className="a10-m-text">
@@ -341,7 +353,7 @@ export default function AboutPage() {
               {/* ── Desktop a9 «Почему именно я» — Figma 1:2091 (1440×700) ── */}
               <div className="a9-d desktop-only">
                 <div className="a9-d-bg" aria-hidden="true">
-                  <Image src="/images/about/a9-d-bg.jpg" alt="" fill sizes="67vw" quality={90} />
+                  <Image src="/images/about/a9-d-bg.jpg" alt="" fill sizes="67vw" quality={75} />
                 </div>
                 <div className="a9-d-photo" aria-hidden="true">
                   <Image src="/images/about/a9-d-photo.jpg" alt={tr('a11y_anna_alt')} fill sizes="34vw" quality={90} />
@@ -382,7 +394,7 @@ export default function AboutPage() {
               {/* Mobile a9 «Почему я» — Figma 1:2447, 375×1430 */}
               <div className="a9-m mobile-only">
                 <div className="a9-m-bg" aria-hidden="true">
-                  <Image src="/images/about/a9-m-bg.jpg" alt="" fill sizes="100vw" quality={90} />
+                  <Image src="/images/about/a9-m-bg.jpg" alt="" fill sizes="100vw" quality={75} />
                 </div>
                 <h2 className="a9-m-title">{tr('about_a9_title')}</h2>
                 <div className="a9-m-statements">
@@ -424,7 +436,7 @@ export default function AboutPage() {
               {/* ── Desktop a8 «Как проходит работа» — Figma 1:2081 (1440×700) ── */}
               <div className="a8-d desktop-only">
                 <div className="a8-d-bg" aria-hidden="true">
-                  <Image src="/images/about/a8-d-bg.jpg" alt="" fill sizes="100vw" quality={90} />
+                  <Image src="/images/about/a8-d-bg.jpg" alt="" fill sizes="100vw" quality={75} />
                 </div>
                 <h2 className="a8-d-title">{tr('about_a8_title')}</h2>
                 <div className="a8-d-text a8-d-text--1">
@@ -446,7 +458,7 @@ export default function AboutPage() {
               {/* Mobile a8 «Как проходит работа» — Figma 1:2437, 375×903 */}
               <div className="a8-m mobile-only">
                 <div className="a8-m-bg" aria-hidden="true">
-                  <Image src="/images/about/a8-m-bg.jpg" alt="" fill sizes="100vw" quality={90} />
+                  <Image src="/images/about/a8-m-bg.jpg" alt="" fill sizes="100vw" quality={75} />
                 </div>
                 <h2 className="a8-m-title">{tr('about_a8_title')}</h2>
                 <div className="a8-m-text a8-m-text--1">
@@ -471,7 +483,7 @@ export default function AboutPage() {
               {/* ── Desktop a7 «С какими запросами приходят» — Figma 1:2071 (1440×700) ── */}
               <div className="a7-d desktop-only">
                 <div className="a7-d-bg" aria-hidden="true">
-                  <Image src="/images/about/a7-d-bg.jpg" alt="" fill sizes="100vw" quality={90} />
+                  <Image src="/images/about/a7-d-bg.jpg" alt="" fill sizes="100vw" quality={75} />
                 </div>
                 <h2 className="a7-d-title">{tr('about_a7_title')}</h2>
                 <ul className="a7-d-list">
@@ -486,7 +498,7 @@ export default function AboutPage() {
               {/* Mobile a7 «С какими запросами» — Figma 1:2427, 375×903 */}
               <div className="a7-m mobile-only">
                 <div className="a7-m-bg" aria-hidden="true">
-                  <Image src="/images/about/a7-m-bg.jpg" alt="" fill sizes="100vw" quality={90} />
+                  <Image src="/images/about/a7-m-bg.jpg" alt="" fill sizes="100vw" quality={75} />
                 </div>
                 <h2 className="a7-m-title">{tr('about_a7_title')}</h2>
                 <ul className="a7-m-list">
@@ -504,7 +516,7 @@ export default function AboutPage() {
               {/* ── Desktop a6 «Книга: ДНК Реальности» — Figma 1:2064 (1440×685) ── */}
               <div className="a6-d desktop-only">
                 <div className="a6-d-bg" aria-hidden="true">
-                  <Image src="/images/about/a6-d-bg.jpg" alt="" fill sizes="100vw" quality={90} />
+                  <Image src="/images/about/a6-d-bg.jpg" alt="" fill sizes="100vw" quality={75} />
                 </div>
                 <h2 className="a6-d-title">{tr('about_a6_title')}</h2>
                 <div className="a6-d-text">
@@ -516,7 +528,7 @@ export default function AboutPage() {
               {/* Mobile a6 «Книга» — Figma 1:2420, 375×1560 */}
               <div className="a6-m mobile-only">
                 <div className="a6-m-bg" aria-hidden="true">
-                  <Image src="/images/about/a6-m-bg.jpg" alt="" fill sizes="100vw" quality={90} />
+                  <Image src="/images/about/a6-m-bg.jpg" alt="" fill sizes="100vw" quality={75} />
                 </div>
                 <h2 className="a6-m-title">{tr('about_a6_title')}</h2>
                 <div className="a6-m-text">
