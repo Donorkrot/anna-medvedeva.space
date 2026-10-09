@@ -42,7 +42,7 @@ const WRITE_URL = 'https://t.me/medvedieva_anna';
 
 /** Платное — магазин записей курсов и расстановок плюс личная работа. */
 const PAID: Item[] = [
-  { key: 'links_store', url: 'https://anna-medvedeva.store', icon: 'store' },
+  { key: 'links_store', href: '/shop', icon: 'store' },
   { key: 'links_consultation', href: '/consultation', icon: 'site' },
   { key: 'links_mentorship', href: '/mentorship', icon: 'site' },
 ];

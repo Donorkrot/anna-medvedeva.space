@@ -34,12 +34,19 @@ export function track(name: string, params: EventParams = {}): void {
   });
 }
 
-/** Ссылки, клики по которым считаем конверсионными. Порядок важен: первое совпадение. */
+/** Ссылки, клики по которым считаем конверсионными. Порядок важен: первое совпадение.
+ *
+ *  ⚠️ Здесь только ВНЕШНИЕ адреса: `trackLinkClick` ниже отсеивает всё, что не
+ *  начинается с `http`, — внутренние переходы считает штатный `page_view`.
+ *
+ *  10.10.2026 отсюда убрано правило `store_open` на `anna-medvedeva.store`:
+ *  магазин переехал внутрь сайта (`/shop`), последние ссылки на старый адрес
+ *  сняты в FAQ главной и на `/links`, и правилу больше не на чем срабатывать.
+ *  Переходы в магазин теперь видны в GA как `page_view` по `/shop`. */
 const LINK_EVENTS: { test: (href: string) => boolean; event: string; label: string }[] = [
   { test: (h) => h.includes('drive.google.com'), event: 'book_open', label: 'книга (Google Drive)' },
   { test: (h) => h.includes('t.me/+VvkBk9x7J6cxNWQ6'), event: 'audiobook_open', label: 'аудиокнига (Telegram)' },
   { test: (h) => h.includes('t.me/medvedieva_anna'), event: 'contact_telegram', label: 'личка Анны' },
-  { test: (h) => h.includes('anna-medvedeva.store'), event: 'store_open', label: 'магазин записей' },
   { test: (h) => h.includes('youtube.com'), event: 'youtube_open', label: 'YouTube' },
   { test: (h) => h.includes('instagram.com'), event: 'instagram_open', label: 'Instagram' },
   { test: (h) => h.startsWith('https://t.me/'), event: 'telegram_open', label: 'Telegram (прочее)' },

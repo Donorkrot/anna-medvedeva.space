@@ -162,9 +162,9 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
       en: 'Book · read for free',
     },
     excerpt: {
-      ru: 'Описание того, как функционирует наша реальность на уровне глубинных процессов.',
-      ua: 'Опис того, як функціонує наша реальність на рівні глибинних процесів.',
-      en: 'A description of how our reality works at the level of its deepest processes.',
+      ru: 'Описание того, как функционирует наша реальность.',
+      ua: 'Опис того, як функціонує наша реальність.',
+      en: 'A description of how our reality works.',
     },
     priceEur: 0,
     image: '/images/shop/shop-card-dna-book-v1.png',
