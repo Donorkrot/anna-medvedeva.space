@@ -43,6 +43,15 @@ export function LanguageProvider({
 
 export function useTranslation() {
   const { lang, setLang } = useContext(LanguageContext);
-  const tr = (key: TranslationKey): string => (t[lang][key] ?? t['ru'][key]) as string;
+  /* ⚠️ `t[lang]` может не существовать, и это НЕ гипотетический случай.
+     Сегмент `[lang]` динамический, поэтому любой путь с точкой (`/foo.txt`)
+     проходит мимо middleware — его matcher исключает такие пути, чтобы не
+     ломать статику из `public/` — и совпадает с `app/[lang]/page.tsx` со
+     значением lang="foo.txt". Без этой проверки рендер падал на первом же
+     `tr()` в шапке: «Cannot read properties of undefined (reading
+     'a11y_menu')» → HTTP 500 вместо 404 (чинилось 10.10.2026 вместе с
+     guard'ом в `[lang]/layout.tsx`, который теперь отдаёт настоящий 404). */
+  const dict = t[lang] ?? t['ru'];
+  const tr = (key: TranslationKey): string => (dict[key] ?? t['ru'][key]) as string;
   return { lang, setLang, tr };
 }

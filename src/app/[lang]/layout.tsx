@@ -32,6 +32,14 @@ const raleway = Raleway({
 });
 
 // Все три локали пре-рендерятся статически.
+/* Допустимы ТОЛЬКО перечисленные ниже локали. 10.10.2026: сегмент `[lang]`
+   динамический, и путь с точкой (`/foo.txt`, `/bar.json`) проходит мимо
+   middleware — его matcher исключает такие пути, иначе rewrite на `/ru/*`
+   ломал бы статику из `public/`. Такой адрес совпадал с `app/[lang]/page.tsx`
+   со значением lang="foo.txt": рендерилась главная, падала на первом `tr()`
+   в шапке и отдавала **500** вместо 404. */
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
 }
