@@ -28,7 +28,7 @@ const TG_HREF = 'https://t.me/medvedieva_anna';
  *    pathname (/shop*).
  *
  * Мобильного макета нет: ниже 1100px блоки переходят в поток — та же схема, что
- * на витрине. Страница пока черновая: noindex и не в sitemap.
+ * на витрине. Страница открыта для индексации — см. layout.tsx рядом.
  */
 export default function ShopLandingPage() {
   const { tr, lang } = useTranslation();
