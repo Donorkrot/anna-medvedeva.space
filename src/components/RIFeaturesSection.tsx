@@ -40,7 +40,7 @@ export default function RIFeaturesSection() {
         <div className="s5-m-bg">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img loading="lazy" decoding="async"
-            src="/images/backgrounds/bg-s5-mobile.jpg"
+            src="/images/backgrounds/bg-s5-mobile.webp"
             alt=""
             className="s5-m-bg-img"
             draggable={false}

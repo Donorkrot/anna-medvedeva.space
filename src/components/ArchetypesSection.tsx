@@ -42,7 +42,7 @@ export default function ArchetypesSection() {
         <div className="s9-m-bg">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img loading="lazy" decoding="async"
-            src="/images/backgrounds/bg-s9-mobile.jpg"
+            src="/images/backgrounds/bg-s9-mobile.webp"
             alt=""
             className="s9-m-bg-img"
             draggable={false}

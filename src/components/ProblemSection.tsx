@@ -42,7 +42,7 @@ export default function ProblemSection() {
         <div className="s2-m-bg">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img loading="lazy" decoding="async"
-            src="/images/backgrounds/s2-bg-mobile-clean.jpg"
+            src="/images/backgrounds/s2-bg-mobile-clean.webp"
             alt=""
             className="s2-m-bg-img"
             draggable={false}
@@ -56,7 +56,7 @@ export default function ProblemSection() {
         <div className="s2-m-card s2-m-card--1">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img loading="lazy" decoding="async"
-            src="/images/backgrounds/s2-card1-bg.png"
+            src="/images/backgrounds/s2-card1-bg.webp"
             alt=""
             className="s2-m-card__bg"
             draggable={false}
@@ -71,7 +71,7 @@ export default function ProblemSection() {
         <div className="s2-m-card s2-m-card--2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img loading="lazy" decoding="async"
-            src="/images/backgrounds/s2-card2-bg.png"
+            src="/images/backgrounds/s2-card2-bg.webp"
             alt=""
             className="s2-m-card__bg"
             draggable={false}

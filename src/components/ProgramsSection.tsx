@@ -55,7 +55,7 @@ export default function ProgramsSection() {
         <div className="s11-m-bg">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img loading="lazy" decoding="async"
-            src="/images/backgrounds/bg-s11-mobile.jpg"
+            src="/images/backgrounds/bg-s11-mobile.webp"
             alt=""
             className="s11-m-bg-img"
             draggable={false}

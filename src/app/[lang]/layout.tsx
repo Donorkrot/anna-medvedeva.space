@@ -178,6 +178,20 @@ export default function RootLayout({
             lock is no longer needed — content scales by CSS units alone, so
             iPhone 16 / Pro Max / small Android all see identical proportions
             without depending on viewport-meta tricks. */}
+
+        {/* Ранний коннект к доменам аналитики и к превью YouTube
+            (10.10.2026, проход по Lighthouse). GA подключается через
+            next/script со strategy="afterInteractive", то есть браузер
+            узнаёт о googletagmanager только после гидрации и там же
+            с нуля открывает TLS-соединение — Lighthouse считал на этом
+            422 мс на мобильной. Постер видео лежит на i.ytimg.com и
+            грузится лениво при прокрутке до врезки.
+            ⚠️ Только preconnect: сами скрипты и кадры НЕ предзагружаем —
+            это вернуло бы их в критический путь, ради ухода из которого
+            постер и переводили на loading="lazy". */}
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://www.google-analytics.com" />
+        <link rel="preconnect" href="https://i.ytimg.com" />
       </head>
       <body>
         <LanguageProvider lang={lang}><Header />{children}<OutboundTracker /></LanguageProvider>

@@ -52,7 +52,7 @@ export default function UnitySection() {
         <div className="s10-m-img">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img loading="lazy" decoding="async"
-            src="/images/backgrounds/bg-s10-mobile.jpg"
+            src="/images/backgrounds/bg-s10-mobile.webp"
             alt=""
             className="s10-m-img-bg"
             draggable={false}

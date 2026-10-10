@@ -45,7 +45,7 @@ export default function AnnaSection() {
         <div className="s7-m-bg">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img loading="lazy" decoding="async"
-            src="/images/backgrounds/bg-s7-mobile.jpg"
+            src="/images/backgrounds/bg-s7-mobile.webp"
             alt=""
             className="s7-m-bg-img"
             draggable={false}
@@ -75,7 +75,7 @@ export default function AnnaSection() {
         <div className="s7-m-photo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img loading="lazy" decoding="async"
-            src="/images/content/s7-photo-mobile.jpg"
+            src="/images/content/s7-photo-mobile.webp"
             alt={tr('a11y_anna_alt')}
             className="s7-m-photo-img"
             draggable={false}

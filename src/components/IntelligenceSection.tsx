@@ -59,7 +59,7 @@ export default function IntelligenceSection() {
         <div className="s4-m-bg">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img loading="lazy" decoding="async"
-            src="/images/backgrounds/s4-bg-mobile-clean.jpg"
+            src="/images/backgrounds/s4-bg-mobile-clean.webp"
             alt=""
             className="s4-m-bg-img"
             draggable={false}

@@ -33,7 +33,7 @@ export default function VideoSection() {
         <div className="s6-m-bg">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img loading="lazy" decoding="async"
-            src="/images/mobile/s6.jpg"
+            src="/images/mobile/s6.webp"
             alt=""
             className="s6-m-bg-img"
             draggable={false}

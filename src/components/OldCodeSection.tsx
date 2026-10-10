@@ -24,7 +24,7 @@ export default function OldCodeSection() {
         <div className="s3-m-bg">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img loading="lazy" decoding="async"
-            src="/images/backgrounds/s3-bg-mobile-clean.jpg"
+            src="/images/backgrounds/s3-bg-mobile-clean.webp"
             alt=""
             className="s3-m-bg-img"
             draggable={false}
