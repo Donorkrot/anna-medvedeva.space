@@ -549,6 +549,11 @@ img.desktop-only { display: block !important; }
   .home #s8 .s8-traits-stack { display: contents !important; }
   .home #s8 .s8-trait { position: absolute !important; width: 22.43% !important; gap: 20px !important; }
   .home #s8 .s8-trait h3 { line-height: 1 !important; width: auto !important; }
+  /* Мобильные кегли s8 заданы в vw от базы 375 — здесь сетка 1440 под zoom,
+     и 7.4667vw дали бы 50px вместо десктопных 28. Возвращаем макетные. */
+  .home #s8 .s8-title      { font-size: 36px !important; line-height: 33.6px !important; }
+  .home #s8 .s8-trait h3   { font-size: 28px !important; }
+  .home #s8 .s8-trait p    { font-size: 16px !important; }
   .home #s8 .s8-trait h3::after { display: none !important; }
   .home #s8 .s8-trait-1 { left: 10.76% !important; top: 22.71% !important; }
   .home #s8 .s8-trait-2 { left: 66.74% !important; top: 22.71% !important; }
@@ -577,8 +582,33 @@ img.desktop-only { display: block !important; }
     background: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0) 100%);
   }
 
+  /* ── FAQ ──
+     Секция общая для сайта и остаётся в мобильной вёрстке: у `.faq-inner`
+     поле 16px, но считается оно от сетки 1440 — на экране это 7px, текст
+     почти вплотную к краю, тогда как остальные блоки главной стоят на
+     155/1440. Ставим список и заголовок на то же поле страницы.
+     Вертикальные отступы мобильные (32/40) — их не трогаем. */
+  .home #s-faq .faq-inner {
+    max-width: 100%;
+    padding-left:  10.7639%;   /* 155/1440 — внутренняя сетка главной */
+    padding-right: 10.7639%;
+  }
+
   /* Раскладываем по desktop-сетке 1440 и масштабируем под ширину экрана */
   .home { width: 1440px; zoom: calc(100vw / 1440px); }
+}
+
+/* Горизонтальные телефоны ШИРЕ 768 (844×390, 932×430, 896×414) под медиа выше
+   не подпадают — там работают планшетные правила с полем FAQ 40px, и на 844
+   список стоял на 40 против 90 у контента. Гейт по высоте отсекает настоящие
+   планшеты в ландшафте (1024×768 и выше): у них FAQ и так почти на сетке
+   (119 против 109), и трогать их не нужно. */
+@media (min-width: 769px) and (max-width: 1100px) and (orientation: landscape) and (max-height: 500px) {
+  .home #s-faq .faq-inner {
+    max-width: 100%;
+    padding-left:  10.7639%;   /* 155/1440 — внутренняя сетка главной */
+    padding-right: 10.7639%;
+  }
 }
 
 /* ── /about («О мастере») — узкий landscape: та же логика, что у .home.
@@ -1268,7 +1298,7 @@ img.desktop-only { display: block !important; }
   #s5  { aspect-ratio: 1125 / 2148 !important; }
   #s6  { aspect-ratio: 1125 / 918  !important; }
   #s7  { aspect-ratio: 1125 / 3300 !important; background: #1a0d05 !important; }
-  #s8  { aspect-ratio: 1125 / 2070 !important; }
+  #s8  { aspect-ratio: 375 / 750 !important; }
   #s9  { aspect-ratio: 1125 / 2982 !important; }
   #s10 { aspect-ratio: 1125 / 2364 !important; }
   #s11 { aspect-ratio: 1125 / 3717 !important; }
@@ -4608,7 +4638,7 @@ body.sidemenu-open .chat-widget { display: none; }
   #s5  { aspect-ratio: 375 / 716 !important; }
   #s6  { aspect-ratio: 375 / 306 !important; }
   #s7  { aspect-ratio: 375 / 1044 !important; }
-  #s8  { aspect-ratio: 375 / 690 !important; }
+  #s8  { aspect-ratio: 375 / 750 !important; }
   #s9  { aspect-ratio: 375 / 994 !important; }
   #s10 { aspect-ratio: 375 / 788 !important; }
   #s11 { aspect-ratio: 375 / 1239 !important; }
@@ -4703,8 +4733,11 @@ body.sidemenu-open .chat-widget { display: none; }
     z-index: 0;
   }
 
-  /* Background — Figma inner img: w=297.35%, h=212.16%, left=−98.67%, top=−32.22%
-     Container clips the overflow to exactly the 375×791 viewport */
+  /* Background — Figma inner img: w=297.35%, h=212.16%, left=−98.67%, top=−32.22%.
+     С кадра -v2 эти проценты не нужны: у файла вырезана ровно та область, что была
+     видна в окне 375×791 (X 33.18…66.82 %, Y 15.19…62.32 % прежнего кадра, плюс 1 %
+     запаса с каждой стороны под cover). 2736×4096 → 975×1931, 275 → 104 КБ, видимых
+     пикселей столько же. Прежний s2-bg-mobile-clean.webp больше нигде не используется. */
   .s2-m-bg {
     position: absolute;
     inset: 0;
@@ -4714,11 +4747,11 @@ body.sidemenu-open .chat-widget { display: none; }
   }
   .s2-m-bg-img {
     position: absolute;
-    width:  297.35% !important;  /* override Tailwind max-width:100% reset */
+    inset: 0;
+    width:  100% !important;  /* override Tailwind max-width:100% reset */
     max-width: none !important;
-    height: 212.16%;
-    left:   -98.67%;
-    top:    -32.22%;
+    height: 100%;
+    object-fit: cover;
     display: block;
   }
 
@@ -5257,14 +5290,22 @@ body.sidemenu-open .chat-widget { display: none; }
   .s7-m-btn:hover { background: rgba(255,245,239,0.08); }
 
   /* === S8 DNA — Figma 375×~690 (node 1:235) === */
-  #s8 { aspect-ratio: 375 / 690 !important; }
+  /* Высота 690 из макета рассчитана на двухстрочные подписи, но на RU и UA
+     второй и четвёртый пункты ложатся в три строки: стек кончался на 704 и
+     «Структурно» срезалось снизу на 14px (у секции overflow: hidden).
+     Секция поднята до 750 — под последним пунктом остаётся 46px, как запас
+     под четвёртым пунктом в макете (48). Координаты заголовка, ДНК и стека
+     переведены из % в vw, иначе от выросшей высоты они уехали бы вниз. */
+  #s8 { aspect-ratio: 375 / 750 !important; }
   #s8 .s8-title {
-    top: 2.75%;            /* 19/690 */
+    top: 5.0667vw;         /* 19/375 — было 2.75% от 690 */
     left: calc(50% - 10.5333vw);
     transform: none;
+    font-size:   9.6vw;    /* 36/375 — базовые 36px на 768 выглядели мелко */
+    line-height: 8.96vw;   /* 33.6/375 */
   }
   #s8 .s8-dna {
-    top: calc(50% - 48vw - 25.6vw);  /* center-180 then -h/2(96) */
+    top: 18.4vw;           /* 69/375 — было calc(50% - 48vw - 25.6vw) от высоты 690 */
     left: 0;
     width: 100%;
     height: 51.2vw;
@@ -5277,7 +5318,7 @@ body.sidemenu-open .chat-widget { display: none; }
      совпадают с heading-ом в любой ширине / языке. */
   #s8 .s8-traits-stack {
     position: absolute;
-    top: 38.12%;
+    top: 70.1333vw;        /* 263/375 — было 38.12% от 690 */
     left: 7.73%;
     width: 84%;
     z-index: 2;
@@ -5311,12 +5352,22 @@ body.sidemenu-open .chat-widget { display: none; }
      pushed body text further from the bg's gold divider line.
      width:fit-content — h3 ужимается до ширины текста, чтобы линия ::after
      (width:100%) тоже была по ширине заголовка, а не на весь блок. */
+  /* Кегли базового правила заданы в px (28/16) и не масштабировались вместе
+     с блоком: на 320 подписи уходили в четыре строки вместо трёх и стек
+     вылезал за секцию, а на 768 текст оставался 28/16, когда весь соседний
+     мобильный текст там уже 24–33px, — s8 был единственным блоком со
+     статичным кеглем. Переводим на общую мобильную шкалу (vw от базы 375):
+     на 375 размеры прежние, на 320 и 768 блок масштабируется целиком.
+     В ландшафте у главной десктопная сетка 1440 — там кегли возвращаются
+     к 28/16 отдельным правилом (см. блок «.home — узкий landscape»). */
   #s8 .s8-trait h3 {
+    font-size: 7.4667vw;   /* 28/375 */
     line-height: 1.2;
     width: fit-content;
     max-width: 100%;
   }
   #s8 .s8-trait p {
+    font-size: 4.2667vw;   /* 16/375 */
     line-height: 1.2;
   }
   /* Mobile positions per Figma 1:235 — title @ y, body slightly below */

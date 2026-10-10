@@ -11,11 +11,11 @@ export default function AnnaSection() {
 
       {/* ── Desktop ── */}
       <div className="s7-bg desktop-only">
-        <Image src="/images/backgrounds/bg-s7-desktop.jpg" alt="" fill sizes="100vw" />
+        <Image src="/images/backgrounds/bg-s7-desktop.jpg" alt="" fill sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px" />
       </div>
 
       <div className="s7-photo desktop-only">
-        <Image src="/images/content/s7-photo-desktop.jpg" alt={tr('a11y_anna_alt')} fill sizes="(max-width:768px) 100vw, 33vw" style={{ objectFit: 'cover' }} />
+        <Image src="/images/content/s7-photo-desktop.jpg" alt={tr('a11y_anna_alt')} fill sizes="(min-width: 769px) 33vw, (orientation: landscape) 33vw, 1px" style={{ objectFit: 'cover' }} />
       </div>
 
       <div className="s7-block s7-block-1 desktop-only">

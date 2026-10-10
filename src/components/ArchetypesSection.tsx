@@ -10,14 +10,14 @@ export default function ArchetypesSection() {
 
       {/* ── Desktop ── */}
       <div className="s9-bg desktop-only">
-        <Image src="/images/backgrounds/bg-s9-desktop.jpg" alt="" fill sizes="100vw" quality={65} />
+        <Image src="/images/backgrounds/bg-s9-desktop.jpg" alt="" fill sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px" quality={65} />
       </div>
 
       <h2 className="s9-title desktop-only">{tr('s9_title_1')} {tr('s9_title_2')}</h2>
 
       <div className="s9-venn desktop-only">
         <div className="s9-venn__art">
-          <Image src="/images/content/s9-venn-desktop.png" alt="" fill sizes="28vw" />
+          <Image src="/images/content/s9-venn-desktop.png" alt="" fill sizes="(min-width: 769px) 28vw, (orientation: landscape) 28vw, 1px" />
         </div>
         <p className="s9-vlabel s9-vlabel--top">
           {tr('s9_v_top1')} {tr('s9_v_top2')} {tr('s9_v_top3')}

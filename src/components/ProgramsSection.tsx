@@ -20,7 +20,7 @@ export default function ProgramsSection() {
 
       {/* ── Desktop ── */}
       <div className="s11-bg desktop-only">
-        <Image src="/images/backgrounds/bg-s11-desktop.jpg" alt="" fill sizes="100vw" />
+        <Image src="/images/backgrounds/bg-s11-desktop.jpg" alt="" fill sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px" />
       </div>
 
       <h2 className="s11-title desktop-only">{tr('s11_title')}</h2>

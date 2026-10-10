@@ -10,7 +10,7 @@ export default function IntelligenceSection() {
 
       {/* ── Desktop ── */}
       <div className="s4-bg desktop-only">
-        <Image src="/images/backgrounds/bg-s4-desktop.jpg" alt="" fill sizes="100vw" />
+        <Image src="/images/backgrounds/bg-s4-desktop.jpg" alt="" fill sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px" />
       </div>
 
       <h2 className="s4-title desktop-only">{tr('s4_title')}</h2>
@@ -22,28 +22,28 @@ export default function IntelligenceSection() {
 
       <article className="s4-col s4-col-iq desktop-only">
         <h3 className="s4-letter">IQ</h3>
-        <div className="s4-stone"><Image src="/images/content/s4-iq.png" alt="" fill sizes="(max-width:768px) 100px, 130px" /></div>
+        <div className="s4-stone"><Image src="/images/content/s4-iq.png" alt="" fill sizes="(min-width: 769px) 130px, (orientation: landscape) 130px, 1px" /></div>
         <p className="s4-name">{tr('s4_iq_name')}</p>
         <p className="s4-desc">{tr('s4_iq_desc')}</p>
       </article>
 
       <article className="s4-col s4-col-eq desktop-only">
         <h3 className="s4-letter">EQ</h3>
-        <div className="s4-stone"><Image src="/images/content/s4-eq.png" alt="" fill sizes="(max-width:768px) 130px, 160px" /></div>
+        <div className="s4-stone"><Image src="/images/content/s4-eq.png" alt="" fill sizes="(min-width: 769px) 160px, (orientation: landscape) 160px, 1px" /></div>
         <p className="s4-name">{tr('s4_eq_name')}</p>
         <p className="s4-desc">{tr('s4_eq_desc')}</p>
       </article>
 
       <article className="s4-col s4-col-sq desktop-only">
         <h3 className="s4-letter">SQ</h3>
-        <div className="s4-stone"><Image src="/images/content/s4-sq.png" alt="" fill sizes="(max-width:768px) 130px, 160px" /></div>
+        <div className="s4-stone"><Image src="/images/content/s4-sq.png" alt="" fill sizes="(min-width: 769px) 160px, (orientation: landscape) 160px, 1px" /></div>
         <p className="s4-name">{tr('s4_sq_name')}</p>
         <p className="s4-desc">{tr('s4_sq_desc')}</p>
       </article>
 
       <article className="s4-col s4-col-ri desktop-only">
         <h3 className="s4-letter s4-letter--ri">RI</h3>
-        <div className="s4-stone s4-stone--ri"><Image src="/images/content/s4-ri.png" alt="" fill sizes="(max-width:768px) 220px, 320px" /></div>
+        <div className="s4-stone s4-stone--ri"><Image src="/images/content/s4-ri.png" alt="" fill sizes="(min-width: 769px) 320px, (orientation: landscape) 320px, 1px" /></div>
         <p className="s4-name">{tr('s4_ri_name')}</p>
         <p className="s4-desc">
           {tr('s4_ri_desc_1')}<br />
@@ -57,10 +57,13 @@ export default function IntelligenceSection() {
 
         {/* Background */}
         <div className="s4-m-bg">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img loading="lazy" decoding="async"
+          <Image
             src="/images/backgrounds/s4-bg-mobile-clean.webp"
             alt=""
+            width={600}
+            height={2000}
+            quality={75}
+            sizes="(max-width: 768px) and (orientation: portrait) 100vw, 1px"
             className="s4-m-bg-img"
             draggable={false}
           />
@@ -73,8 +76,15 @@ export default function IntelligenceSection() {
         <div className="s4-m-col s4-m-col-iq">
           {/* Stone — x:71.66 y:40.91 w:78.34 h:87.18 */}
           <div className="s4-m-stone s4-m-iq-stone">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img loading="lazy" decoding="async" src="/images/content/s4-iq-clean.png" alt="" draggable={false} />
+            <Image
+              src="/images/content/s4-iq-clean.png"
+              alt=""
+              width={270}
+              height={300}
+              quality={75}
+              sizes="(max-width: 768px) and (orientation: portrait) 21vw, 1px"
+              draggable={false}
+            />
           </div>
           {/* Letter IQ — x:95 y:0, Cormorant Medium 28px */}
           <p className="s4-m-letter">IQ</p>
@@ -89,8 +99,15 @@ export default function IntelligenceSection() {
         <div className="s4-m-col s4-m-col-eq">
           {/* Stone — x:49.57 y:41.11 w:111.37 h:135.78 */}
           <div className="s4-m-stone s4-m-eq-stone">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img loading="lazy" decoding="async" src="/images/content/s4-eq-clean.png" alt="" draggable={false} />
+            <Image
+              src="/images/content/s4-eq-clean.png"
+              alt=""
+              width={296}
+              height={440}
+              quality={75}
+              sizes="(max-width: 768px) and (orientation: portrait) 30vw, 1px"
+              draggable={false}
+            />
           </div>
           {/* Letter EQ — x:87 y:0 */}
           <p className="s4-m-letter">EQ</p>
@@ -106,8 +123,15 @@ export default function IntelligenceSection() {
           {/* Stone rotated 90° — Figma visual bbox: left:12.15 top:156.81 w:186.7 h:115.63 */}
           <div className="s4-m-sq-stone-outer">
             <div className="s4-m-sq-stone-inner">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img loading="lazy" decoding="async" src="/images/content/s4-sq-clean.png" alt="" draggable={false} />
+              <Image
+                src="/images/content/s4-sq-clean.png"
+                alt=""
+                width={428}
+                height={640}
+                quality={75}
+                sizes="(max-width: 768px) and (orientation: portrait) 31vw, 1px"
+                draggable={false}
+              />
             </div>
           </div>
           {/* Letter SQ — x:87 y:0 */}
@@ -123,8 +147,16 @@ export default function IntelligenceSection() {
         <div className="s4-m-ri">
           {/* Stone fills container — x:0 y:0 w:347 h:415 */}
           <div className="s4-m-ri-stone">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img loading="lazy" decoding="async" src="/images/content/s4-ri-clean.png" alt="" className="s4-m-ri-stone-img" draggable={false} />
+            <Image
+              src="/images/content/s4-ri-clean.png"
+              alt=""
+              width={919}
+              height={1100}
+              quality={75}
+              sizes="(max-width: 768px) and (orientation: portrait) 93vw, 1px"
+              className="s4-m-ri-stone-img"
+              draggable={false}
+            />
           </div>
           {/* Letter RI — x:146.5 y:36, Cormorant SemiBold 52px */}
           <p className="s4-m-ri-letter">RI</p>

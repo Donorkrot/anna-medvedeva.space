@@ -13,7 +13,7 @@ export default function VideoSection() {
 
       {/* ── Desktop ── */}
       <div className="s10-bg desktop-only">
-        <Image src={bgDesktop(6, lang)} alt="" fill style={{ objectFit: 'cover', objectPosition: 'center center' }} quality={95} sizes="100vw" />
+        <Image src={bgDesktop(6, lang)} alt="" fill style={{ objectFit: 'cover', objectPosition: 'center center' }} quality={95} sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px" />
       </div>
 
       <div className="s6-gradient desktop-only" aria-hidden="true" />

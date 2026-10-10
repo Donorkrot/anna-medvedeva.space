@@ -14,7 +14,7 @@ export default function UnitySection() {
           {/* next/image → автоматический avif/webp + подбор ширины под deviceSizes.
               Раньше это был сырой <img> с полным JPG (~171 КБ) в обход оптимизатора —
               теперь ~50 КБ. object-fit:cover задаётся в .s10-d-bg img. */}
-          <Image src="/images/backgrounds/bg-s10-desktop.jpg" alt="" fill sizes="100vw" quality={65} />
+          <Image src="/images/backgrounds/bg-s10-desktop.jpg" alt="" fill sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px" quality={65} />
         </div>
         <div className="s10-d-title">
           <h2 className="s10-d-h2">{tr('s10_title_1')} {tr('s10_title_2')}</h2>

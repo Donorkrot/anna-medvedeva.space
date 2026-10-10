@@ -8,19 +8,19 @@ export default function DNASection() {
   return (
     <section id="s8" className="section s8-figma">
       <div className="s8-bg desktop-only">
-        <Image src="/images/backgrounds/bg-s8-desktop.jpg" alt="" fill sizes="100vw" />
+        <Image src="/images/backgrounds/bg-s8-desktop.jpg" alt="" fill sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px" />
       </div>
       <div className="s8-bg mobile-only">
-        <Image src="/images/backgrounds/bg-s8-desktop.jpg" alt="" fill sizes="100vw" style={{ objectPosition: 'center center', objectFit: 'cover' }} />
+        <Image src="/images/backgrounds/bg-s8-desktop.jpg" alt="" fill sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px" style={{ objectPosition: 'center center', objectFit: 'cover' }} />
       </div>
 
       <h2 className="s8-title">DNA</h2>
 
       <div className="s8-dna desktop-only">
-        <Image src="/images/content/s8-dna-desktop.png" alt="" fill sizes="(max-width:768px) 0px, 53vw" />
+        <Image src="/images/content/s8-dna-desktop.png" alt="" fill sizes="(min-width: 769px) 53vw, (orientation: landscape) 53vw, 1px" />
       </div>
       <div className="s8-dna mobile-only">
-        <Image src="/images/content/s8-dna-mobile.png" alt="" fill sizes="100vw" />
+        <Image src="/images/content/s8-dna-mobile.png" alt="" fill sizes="(max-width: 768px) and (orientation: portrait) 100vw, 1px" />
       </div>
 
       <div className="s8-traits-stack">

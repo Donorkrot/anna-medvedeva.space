@@ -53,11 +53,11 @@ export default function HeroSection() {
             desktop because the element is above the fold, so desktop LCP
             is barely affected. */}
         <div className="s1-d-bg" aria-hidden="true">
-          <Image src="/images/backgrounds/bg-s1-d-ambient.webp" alt="" fill sizes="100vw" quality={65} />
+          <Image src="/images/backgrounds/bg-s1-d-ambient.webp" alt="" fill sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px" quality={65} />
         </div>
         {/* Lightning audio-wave overlay — 1440×700, centered */}
         <div className="s1-d-light" aria-hidden="true">
-          <Image src="/images/backgrounds/bg-s1-d-lightning.webp" alt="" fill sizes="100vw" />
+          <Image src="/images/backgrounds/bg-s1-d-lightning.webp" alt="" fill sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px" />
         </div>
 
         {/* Живые мелкие частицы — поднимаются/опускаются поверх статичного фона */}
@@ -136,7 +136,7 @@ export default function HeroSection() {
 
         {/* Golden glow divider line — full bleed at y=327 */}
         <div className="s1-d-line" aria-hidden="true">
-          <Image src="/images/effects/line.png" alt="" fill sizes="100vw" />
+          <Image src="/images/effects/line.png" alt="" fill sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px" />
         </div>
 
         {/* Subtitle */}
@@ -158,7 +158,7 @@ export default function HeroSection() {
             separate `s1-m-line` layer below to avoid the double-line bug
             (the previous bg-s1-m-figma.png had the divider baked in). */}
         <div className="s1-m-bg" aria-hidden="true">
-          <Image src="/images/backgrounds/bg-s1-m-clean.webp" alt="" fill sizes="100vw" priority />
+          <Image src="/images/backgrounds/bg-s1-m-clean.webp" alt="" fill sizes="(max-width: 768px) and (orientation: portrait) 100vw, 1px" priority />
         </div>
 
         <p className="s1-m-tagline">

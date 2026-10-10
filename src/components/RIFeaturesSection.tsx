@@ -10,7 +10,7 @@ export default function RIFeaturesSection() {
 
       {/* ── Desktop ── */}
       <div className="s5-bg desktop-only">
-        <Image src="/images/backgrounds/bg-s5-desktop.jpg" alt="" fill sizes="100vw" />
+        <Image src="/images/backgrounds/bg-s5-desktop.jpg" alt="" fill sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px" />
       </div>
 
       <article className="s5-card s5-card--frosted s5-card--ri desktop-only">

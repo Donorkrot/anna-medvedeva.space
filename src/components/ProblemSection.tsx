@@ -10,14 +10,14 @@ export default function ProblemSection() {
 
       {/* ── Desktop ── */}
       <div className="s2-bg desktop-only">
-        <Image src="/images/backgrounds/bg-s2-desktop.jpg" alt="" fill sizes="100vw" priority={false} quality={65} />
+        <Image src="/images/backgrounds/bg-s2-desktop.jpg" alt="" fill sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px" priority={false} quality={65} />
       </div>
 
       <h4 className="s2-title desktop-only">{tr('s2_tagline')}</h4>
 
       <article className="s2-card s2-card--left desktop-only">
         <div className="s2-card__panel">
-          <Image src="/images/backgrounds/s2-card-left.png" alt="" fill sizes="22vw" />
+          <Image src="/images/backgrounds/s2-card-left.png" alt="" fill sizes="(min-width: 769px) 22vw, (orientation: landscape) 22vw, 1px" />
         </div>
         <div className="s2-card__inner">
           <h2>{tr('s2_card1_title')}</h2>
@@ -27,7 +27,7 @@ export default function ProblemSection() {
 
       <article className="s2-card s2-card--right desktop-only">
         <div className="s2-card__panel">
-          <Image src="/images/backgrounds/s2-card-right.png" alt="" fill sizes="22vw" />
+          <Image src="/images/backgrounds/s2-card-right.png" alt="" fill sizes="(min-width: 769px) 22vw, (orientation: landscape) 22vw, 1px" />
         </div>
         <div className="s2-card__inner">
           <h2>{tr('s2_card2_title')}</h2>
@@ -42,7 +42,7 @@ export default function ProblemSection() {
         <div className="s2-m-bg">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img loading="lazy" decoding="async"
-            src="/images/backgrounds/s2-bg-mobile-clean.webp"
+            src="/images/backgrounds/s2-bg-mobile-v2.webp"
             alt=""
             className="s2-m-bg-img"
             draggable={false}
