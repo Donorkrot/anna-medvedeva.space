@@ -148,6 +148,55 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     image: '/images/shop/shop-card-stan-toy-v1.png',
     imageMobile: '/images/shop/shop-card-stan-toy-mobile-v1.png',
   },
+  /* Бесплатные видео (14.10.2026, просьба заказчика). Кнопка — «Смотреть».
+     Обложки прислал заказчик (1254×1254). Видео открываются по `href`:
+     вебинар — YouTube, курс — пост в закрытом Telegram-канале (`t.me/c/…`). */
+  {
+    id: 'kak-nayti-togo-samogo',
+    kind: 'webinar',
+    title: {
+      ru: 'Как найти ТОГО самого',
+      ua: 'Як знайти ТОГО самого',
+      en: 'How to find THE ONE',
+    },
+    meta: {
+      ru: 'Длительность · 1 ч',
+      ua: 'Тривалість · 1 год',
+      en: 'Duration · 1 h',
+    },
+    excerpt: {
+      ru: 'Чего на самом деле мы хотим, когда ищем того самого.',
+      ua: 'Чого насправді ми хочемо, коли шукаємо того самого.',
+      en: 'What we really want when we search for the one.',
+    },
+    priceEur: 0,
+    image: '/images/shop/shop-card-kak-nayti-togo-v1.png',
+    imageMobile: '/images/shop/shop-card-kak-nayti-togo-mobile-v1.png',
+    href: 'https://www.youtube.com/watch?v=Ie-Ps2AXtD8',
+  },
+  {
+    id: 'zhertva-borba-spravedlivost',
+    kind: 'course',
+    title: {
+      ru: 'Жертва, борьба, справедливость',
+      ua: 'Жертва, боротьба, справедливість',
+      en: 'Victim, struggle, justice',
+    },
+    meta: {
+      ru: '4 видеозаписи',
+      ua: '4 відеозаписи',
+      en: '4 video recordings',
+    },
+    excerpt: {
+      ru: 'Выход из программ жертвы, борьбы и справедливости.',
+      ua: 'Вихід із програм жертви, боротьби та справедливості.',
+      en: 'Breaking free from the victim, struggle and justice programs.',
+    },
+    priceEur: 0,
+    image: '/images/shop/shop-card-zhertva-borba-v1.png',
+    imageMobile: '/images/shop/shop-card-zhertva-borba-mobile-v1.png',
+    href: 'https://t.me/c/4377085267/9',
+  },
   {
     id: 'dnk-realnosti-kniga',
     kind: 'book',

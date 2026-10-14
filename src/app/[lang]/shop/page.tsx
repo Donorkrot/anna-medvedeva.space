@@ -286,8 +286,14 @@ export default function ShopPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {tr('shop_read')}
+                      {tr(p.kind === 'book' ? 'shop_read' : 'shop_watch')}
                     </a>
+                  ) : p.priceEur === 0 ? (
+                    /* Бесплатное видео без ссылки — «Смотреть» неактивна, а не
+                       «Оплатить»: платить тут не за что. */
+                    <button type="button" className="shop-card-buy" disabled>
+                      {tr(p.kind === 'book' ? 'shop_read' : 'shop_watch')}
+                    </button>
                   ) : p.payUrl ? (
                     <a
                       className="shop-card-buy"
