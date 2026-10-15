@@ -150,7 +150,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   },
   /* Бесплатные видео (14.10.2026, просьба заказчика). Кнопка — «Смотреть».
      Обложки прислал заказчик (1254×1254). Видео открываются по `href`:
-     вебинар — YouTube, курс — пост в закрытом Telegram-канале (`t.me/c/…`). */
+     вебинар — приглашение в Telegram-канал, курс — пост в закрытом канале. */
   {
     id: 'kak-nayti-togo-samogo',
     kind: 'webinar',
@@ -172,7 +172,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     priceEur: 0,
     image: '/images/shop/shop-card-kak-nayti-togo-v1.png',
     imageMobile: '/images/shop/shop-card-kak-nayti-togo-mobile-v1.png',
-    href: 'https://www.youtube.com/watch?v=Ie-Ps2AXtD8',
+    href: 'https://t.me/+317LqWEcuXw3MzIy',
   },
   {
     id: 'zhertva-borba-spravedlivost',
