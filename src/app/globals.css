@@ -339,24 +339,36 @@ main {
   .s1-d-particle { animation: none; opacity: var(--op-min, 0.3); }
 }
 
-/* Tagline "Новый / Интеллект / Реальности" — top:78px, w:110px, page-centered */
+/* Затемнение под текстом — макет 201:1678 «Text shade (контраст)»: радиальный
+   градиент из центра кадра, rgba(10,5,3,0.55) → 0, радиусы 1440×700 */
+.s1-d-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(100% 100% at 50% 50%, rgba(10, 5, 3, 0.55) 0%, rgba(10, 5, 3, 0) 100%);
+}
+
+/* Надстрочник «ИНТЕЛЛЕКТ РЕАЛЬНОСТИ» — макет 201:1683 (05.11.2026): одна строка,
+   Raleway 14, разрядка 2.24px (0.16em), по центру, top 185 */
 .s1-d-tagline {
   position: absolute;
   z-index: 3;
-  top: 11.14%;            /* 78/700 */
+  top: 26.4286%;          /* 185/700 */
   left: 50%;
   transform: translateX(-50%);
-  width: 110px;
   margin: 0;
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 400;
   color: var(--cream);
   text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
   line-height: normal;
   font-feature-settings: 'lnum' 1, 'pnum' 1;
 }
-.s1-d-tagline span { display: block; }
 
 /* Title — Cormorant Garamond SemiBold 52px, uppercase, left-aligned at x=155
    Figma row 1 top y≈271, row 2 top y≈340 (in 700-tall frame) */
@@ -366,21 +378,25 @@ main {
 .s1-d-title {
   position: absolute;
   z-index: 3;
-  left: 10.76%;           /* 155/1440 */
+  /* Макет 201:1679: заголовок по центру, ширина 1047, центр смещён на +15.5 */
+  left: calc(50% + 1.0764%);   /* +15.5/1440 */
+  transform: translateX(-50%);
   width: 72.71%;          /* 1047/1440 */
+  text-align: center;
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(28px, 3.61vw, 44px);  /* H1 = 44px на десктопе (≥1219px) */
-  font-weight: 600;
+  font-size: clamp(28px, 3.3333vw, 48px);  /* H1 hero — макет 201:1679 (05.11.2026): Cormorant Regular 48 */
+  font-weight: 400;
   text-transform: uppercase;
   color: var(--cream);
   letter-spacing: 0;
-  line-height: 1;
+  line-height: 1.2083;    /* normal у Cormorant — 58/48 */
   white-space: nowrap;
   font-feature-settings: 'lnum' 1, 'pnum' 1;
 }
-.s1-d-title--row1 { top: 38.71%; }   /* 271/700 */
-.s1-d-title--row2 { top: 48.57%; }   /* 340/700 */
+/* Обе строки в макете — один текстовый узел: top 272, шаг строки 58 */
+.s1-d-title--row1 { top: 38.8571%; }   /* 272/700 */
+.s1-d-title--row2 { top: 47.1429%; }   /* 330/700 */
 
 /* Glow line — Figma's full-bleed line.png at top:327 (aspect 2880/20 → 1440/10) */
 .s1-d-line {
@@ -388,37 +404,41 @@ main {
   z-index: 2;
   left: 0;
   right: 0;
-  top: 46.71%;            /* 327/700 */
+  top: 46.8571%;          /* 328/700 */
   height: 1.43%;          /* 10/700 */
   pointer-events: none;
 }
 .s1-d-line img { object-fit: cover; }
 
-/* Subtitle — Cormorant Garamond Medium 28px at x=155, y=478
-   (top: calc(50%+48px) = 398, but visually content sits ~478 — using Figma's calc) */
+/* Подзаголовок — макет 201:1680 (05.11.2026): Raleway Regular 20, разрядка 2px,
+   две строки по центру, top calc(50% + 87px) = 437 */
 .s1-d-subtitle {
   position: absolute;
   z-index: 3;
-  left: 10.76%;           /* 155/1440 */
-  top: 56.86%;            /* 398/700 */
+  left: calc(50% + 0.1736%);   /* +2.5/1440 */
+  transform: translateX(-50%);
+  top: 62.4286%;          /* 437/700 */
   margin: 0;
-  font-family: var(--font-heading);
-  font-size: clamp(16px, 1.94vw, 24px);  /* H2 = 24px на десктопе (≥1237px) */
-  font-weight: 500;
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.3889vw, 20px);  /* 20/1440 */
+  font-weight: 400;
   color: var(--cream);
-  letter-spacing: 0;
-  line-height: 1;
-  white-space: nowrap;
+  text-align: center;
+  letter-spacing: 0.1em;  /* 2/20 */
+  line-height: normal;
+  white-space: pre;
   font-feature-settings: 'lnum' 1, 'pnum' 1;
 }
 
-/* CTA — Figma node 1:69 — bg #332000, border #de8b23, x=154 y=475 w=325 */
+/* Кнопки — макет 201:1681 / 201:1685: 360×62, top 533, x 348 и 732,
+   Cormorant Medium 24. Основная — #332000 + рамка #de8b23 */
 .s1-d-btn {
   position: absolute;
   z-index: 10;
-  left: 10.69%;           /* 154/1440 */
-  top: 67.86%;            /* 475/700 */
-  width: 22.57%;          /* 325/1440 */
+  left: 24.17%;           /* 348/1440 */
+  top: 76.14%;            /* 533/700 */
+  width: 25%;             /* 360/1440 */
+  height: 8.86%;          /* 62/700 */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -426,8 +446,9 @@ main {
   background: #332000;
   border: 1px solid #de8b23;
   border-radius: 10px;
+  /* Raleway Regular 16 — макет 201:1681 / 201:1685 (04.11.2026: было Cormorant 24) */
   font-family: var(--font-body);
-  font-size: clamp(13px, 1.1vw, 16px);
+  font-size: clamp(13px, 1.111vw, 16px);   /* 16/1440 */
   font-weight: 400;
   color: var(--cream);
   text-decoration: none;
@@ -439,6 +460,12 @@ main {
 }
 .s1-d-btn:hover  { background: rgba(255, 245, 239, 0.08); transform: translateY(-1px); }
 .s1-d-btn:active { transform: translateY(0); }
+/* Вторичная — полупрозрачная тёмная подложка и кремовая рамка */
+.s1-d-btn--secondary {
+  left: 50.83%;           /* 732/1440 */
+  background: rgba(26, 13, 5, 0.45);
+  border-color: var(--cream);
+}
 
 /* Tablet (769–1100px) — s1 hero. Section keeps the desktop 1440/700
    aspect-ratio, so on narrow viewports the section is short (~390-487px)
@@ -446,10 +473,11 @@ main {
    tagline at top:11.14% (~44-54px) ends up inside the header zone, where
    it visually crowds the RU/UA/EN switcher and the burger button. Push
    the tagline below the header strip and slightly downsize it so it
-   reads as a quiet sub-line, not a header sibling. */
+   reads as a quiet sub-line, not a header sibling.
+   05.11.2026: по макету надстрочник опущен на 185/700 (26.43%) — шапку он
+   больше не задевает, своё `top` здесь снято, остался только кегль. */
 @media (min-width: 769px) and (max-width: 1100px) {
   .s1-d-tagline {
-    top: 18%;
     font-size: 13px;
   }
 }
@@ -513,10 +541,11 @@ img.desktop-only { display: block !important; }
 
   /* Возвращаем desktop aspect-ratio (перекрываем мобильные 1125/H !important) */
   .home #s1, .home #s2, .home #s5, .home #s7,
-  .home #s8, .home #s9, .home #s10 { aspect-ratio: 1440 / 700 !important; }
+  .home #s8, .home #s9 { aspect-ratio: 1440 / 700 !important; }
+  .home #s10 { aspect-ratio: 1440 / 800 !important; }
   .home #s3  { aspect-ratio: 1440 / 670 !important; }
   .home #s4  { aspect-ratio: 1440 / 675 !important; }
-  .home #s6  { aspect-ratio: 1440 / 804 !important; }
+  .home #s6  { aspect-ratio: 1440 / 851 !important; }
   .home #s11 { aspect-ratio: 1440 / 820 !important; }
   .home .s12-footer { aspect-ratio: 1440 / 495 !important; }
 
@@ -537,7 +566,14 @@ img.desktop-only { display: block !important; }
   .home #s5 .s5-card,
   .home #s6 .s6-btn,
   .home #s7 .s7-block,
-  .home #s7 .s7-buttons { display: flex !important; }
+  .home #s7 .s7-buttons,
+  /* новые элементы по макету главной 03.11.2026 */
+  .home #s1 .s1-d-btn,
+  .home #s3 .s3-btn,
+  .home #s7 .s7-d-btn,
+  .home #s7 .s7-d-stats,
+  .home #s10 .s10-d-btn,
+  .home #s12 .s12-h-nav { display: flex !important; }
 
   /* s8 — ЕДИНСТВЕННАЯ секция с ОБЩИМИ (не split) элементами .s8-title /
      .s8-traits-stack / .s8-dna: их перекрывал мобильный CSS (вертикальный
@@ -714,12 +750,13 @@ img.desktop-only { display: block !important; }
 }
 
 /* All sections — aspect-ratios from final block exports */
-#s1, #s2, #s5, #s7, #s8, #s9, #s10 {
+#s1, #s2, #s5, #s7, #s8, #s9 {
   aspect-ratio: 1440 / 700;
 }
+#s10 { aspect-ratio: 1440 / 800; }   /* макет главной 201:1715 — под кнопку стал выше */
 #s3  { aspect-ratio: 1440 / 670; }
 #s4  { aspect-ratio: 1440 / 675; }
-#s6  { aspect-ratio: 1440 / 804; }
+#s6  { aspect-ratio: 1440 / 851; }   /* макет главной 201:1738 — с заголовком 04.11.2026 */
 /* S6 — clean cream/sparkle bg (no baked-in white frame). Iframe is the
    only video player, sized per Figma 1:419: 1130×577 at (155, 191) within
    the 1440×804 section. The Метод button sits above the video. */
@@ -733,18 +770,56 @@ img.desktop-only { display: block !important; }
   pointer-events: none;
   z-index: 1;
 }
+/* Кадр — слой 201:1739: под заголовок блок вырос до 851, слой увеличен
+   пропорционально (1695×851, x −127.5); картинка внутри него та же —
+   выше слоя (111.2%) и поднята на 11.15% */
+#s6 .s6-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+#s6 .s6-bg img {
+  object-fit: fill;
+  width: 117.71% !important;   /* 1695/1440 */
+  max-width: none !important;
+  left: -8.85% !important;     /* −127.5/1440 */
+  height: 111.2% !important;
+  top: -11.15% !important;
+}
+/* Заголовок — макет 232:699: Cormorant Medium 44, строка 44, по центру,
+   top 64 (05.11.2026; было 58) */
+#s6 .s6-title {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 7.5206%;         /* 64/851 */
+  width: 60.49%;        /* 871/1440 */
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: min(3.0556vw, 44px);
+  line-height: 1;       /* 44/44 */
+  font-feature-settings: 'lnum' 1, 'pnum' 1;
+  color: var(--cream);
+  text-align: center;
+}
+#s6 .s6-title span { display: block; }
+/* Вторая строка — Raleway Regular 18, строка 44. Кегль — доля заголовка, и на
+   ноутбуках/планшете он мельчал до 12.8px (1024): нижний предел 16px (05.11.2026) */
+#s6 .s6-title .s6-title__sub { font-family: var(--font-body); font-weight: 400; font-size: max(16px, 0.4091em); line-height: 2.4444; }   /* 18/44, строка 44/18 */
+/* Видео — макет 201:1742: 871×444, по центру, top 210, скругление 10 */
 #s6 .s6-video-frame {
   position: absolute;
-  left: 10.76%;         /* 155/1440 */
-  top: 8.7%;            /* video moved up so the Метод button can sit below */
-  width: 78.47%;        /* 1130/1440 */
-  height: 71.77%;       /* 577/804 */
+  left: 50%;
+  transform: translateX(-50%);
+  top: 24.68%;          /* 210/851 */
+  width: 60.49%;        /* 871/1440 */
+  height: 52.17%;       /* 444/851 */
   overflow: hidden;
   z-index: 5;
   background: #0d0702;
-  border-radius: 6px;
-  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.35);
+  border-radius: 10px;
 }
+/* Постер с фото Анны: затемнение 0.45 вместо штатной виньетки фасада */
+#s6 .lyt__btn--brand::before { background: rgba(10, 6, 3, 0.45); z-index: 1; }
+#s6 .lyt__btn--brand .lyt__poster { object-position: 50% 30%; }
 /* (Black YouTube-overlay cover removed per request — was hiding the
    "Watch on YouTube" badge in the bottom-right corner of the embed.) */
 #s6 .s6-video-frame iframe {
@@ -757,40 +832,43 @@ img.desktop-only { display: block !important; }
 }
 
 /* S6 — HTML "Метод" button: positioned below the video frame per request. */
+/* «Подробнее о методе» — макет 201:1747: 325×51, top 727 */
 #s6 .s6-btn {
   position: absolute;
   z-index: 6;
-  top: 85.5%;             /* below video (video bottom ≈ 80.47%) */
+  top: 85.43%;            /* 727/851 */
   left: 50%;
   transform: translateX(-50%);
-  width: 325px;
-  max-width: 70%;
-  padding: 14px 20px;
+  width: 22.57%;          /* 325/1440 */
+  height: 5.99%;          /* 51/851 */
+  box-sizing: border-box;
+  padding: 0 20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #332000;
+  border: 1px solid #de8b23;
   border-radius: 10px;
-  background: rgba(255, 245, 239, 0);
+  background: rgba(26, 13, 5, 0.45);
   text-decoration: none;
   cursor: pointer;
   transition: background 0.3s ease, transform 0.3s ease;
 }
-#s6 .s6-btn:hover { background: rgba(255, 245, 239, 0.4); transform: translateX(-50%) translateY(-1px); }
+#s6 .s6-btn:hover { background: rgba(51, 32, 0, 0.8); transform: translateX(-50%) translateY(-1px); }
 #s6 .s6-btn:active { transform: translateX(-50%) translateY(0); }
 #s6 .s6-btn__label {
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 16px;
+  font-size: clamp(12px, 1.111vw, 16px);
   line-height: 1;
-  color: #332000;
+  color: #fff5ef;
   white-space: nowrap;
 }
 #s11 { aspect-ratio: 1440 / 820; }
 #s1  { background: #1a0d05; }
 #s2  { background: #d4c4b8; }
 #s3  { background: #1a1a1a; }
-#s4, #s5, #s6 { background: #e8ddd4; }
+#s4, #s5 { background: #e8ddd4; }
+#s6 { background: #0a0603; }
 #s8  { background: #e0d0c4; }
 #s9  { background: #e0d0c4; }
 #s10 { background: #000; overflow: hidden; }
@@ -1318,7 +1396,11 @@ img.desktop-only { display: block !important; }
     pointer-events: none;
   }
   .s1-m-bg img { object-fit: cover; }
-  /* Darkening overlay — Figma 1:82 has a noticeably dimmer bg than the
+  /* ⚠️ Слоя «Text shade» (201:749) из макета 05.11.2026 здесь нет НАМЕРЕННО:
+     этот градиент уже даёт яркость макета (замер по полосам: 28.3 против 28.2
+     в зоне молний), а радиальное затемнение поверх него увело кадр до 20.
+     На десктопе наоборот — там `.s1-d-shade` и есть то, что сводит тон.
+     Darkening overlay — Figma 1:82 has a noticeably dimmer bg than the
      raw audio-wave export. Sits above the bg image (z:1) but below all
      text/line/button layers (z:3) so the title and subtitle keep
      legible contrast over the bright lightning streaks. */
@@ -1344,10 +1426,13 @@ img.desktop-only { display: block !important; }
   .s1-m-subtitle,
   .s1-m-btn { z-index: 3; }
 
-  /* Tagline "Новый / Интеллект / Реальности" — opacity 70% */
+  /* «ИНТЕЛЛЕКТ РЕАЛЬНОСТИ» — одна строка, разрядка 1.92px (201:759) */
   .s1-m-tagline {
     position: absolute;
-    top: 13.69%;
+    top: 18.02%;             /* 129/716 */
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
     left: 50%;
     transform: translateX(-50%);
     margin: 0;
@@ -1363,19 +1448,21 @@ img.desktop-only { display: block !important; }
   }
   .s1-m-tagline span { display: block; line-height: normal; }
 
-  /* АКАДЕМИЯ — Cormorant Garamond Medium 7.4667vw, top: 26.54% */
+  /* «АКАДЕМИЯ ДНК / РЕАЛЬНОСТИ» — Cormorant Medium 28/32, две строки (201:755) */
   .s1-m-title1 {
     position: absolute;
-    top: 26.54%;
+    top: 30.45%;             /* 218/716 */
     left: 50%;
     transform: translateX(-50%);
+    width: 84vw;
     margin: 0;
     font-family: var(--font-heading);
-    font-size: 7.47vw;
+    font-size: 7.4667vw;
     font-weight: 500;
     color: var(--cream);
-    white-space: nowrap;
-    line-height: normal;
+    text-align: center;
+    white-space: pre-line;
+    line-height: 8.5333vw;   /* 32/375 */
     font-feature-settings: 'lnum' 1, 'pnum' 1;
   }
 
@@ -1397,10 +1484,10 @@ img.desktop-only { display: block !important; }
     font-feature-settings: 'lnum' 1, 'pnum' 1;
   }
 
-  /* АННЫ МЕДВЕДЕВОЙ */
+  /* АННЫ МЕДВЕДЕВОЙ — top calc(50% − 62px) = 296 (201:757) */
   .s1-m-title3 {
     position: absolute;
-    top: 41.48%;
+    top: 41.34%;
     left: 50%;
     transform: translateX(-50%);
     margin: 0;
@@ -1413,27 +1500,28 @@ img.desktop-only { display: block !important; }
     font-feature-settings: 'lnum' 1, 'pnum' 1;
   }
 
-  /* Subtitle */
+  /* Подзаголовок — макет 201:758 (05.11.2026): Raleway Light 16, строка 23.1,
+     колонка 315 (было Cormorant Light 24) */
   .s1-m-subtitle {
     position: absolute;
-    top: 57.40%;
+    top: 58.8%;              /* 421/716 */
     left: 50%;
     transform: translateX(-50%);
     margin: 0;
     width: 84vw;
-    font-family: var(--font-heading);
-    font-size: 6.4vw;
+    font-family: var(--font-body);
+    font-size: 4.2667vw;     /* 16/375 */
     font-weight: 300;
     color: var(--cream);
     text-align: center;
-    line-height: 6.16vw;
+    line-height: 6.16vw;     /* 23.1/375 */
     font-feature-settings: 'lnum' 1, 'pnum' 1;
   }
 
-  /* CTA — bg #332000, border accent, top:548/716=76.54% */
+  /* Кнопки — 201:756 (top 559) и 201:768 (top 618), 315 шириной */
   .s1-m-btn {
     position: absolute;
-    top: 76.54%;
+    top: 78.07%;             /* 559/716 */
     left: 50%;
     transform: translateX(-50%);
     width: 84vw;               /* 315/375 */
@@ -1457,6 +1545,11 @@ img.desktop-only { display: block !important; }
   }
   .s1-m-btn:hover  { opacity: 0.85; }
   .s1-m-btn:active { opacity: 0.65; }
+  .s1-m-btn--secondary {
+    top: 86.31%;             /* 618/716 */
+    background: transparent;
+    border-color: var(--cream);
+  }
 
   /* S6 mobile — centered "Method" button, bigger so it's tappable. */
   .s6-btn-overlay { left: 14%; width: 72%; bottom: 12%; }
@@ -2480,17 +2573,26 @@ body.sidemenu-open .chat-widget { display: none; }
 /* ===== S2 — Problem (pixel-perfect from Figma 1440×700, node 1:100) ===== */
 #s2.s2-figma { background: #fff5ef; }
 #s2 .s2-bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-#s2 .s2-bg img { object-fit: cover; }
+/* Кадр в макете 201:1687 шире секции: 104.48% со сдвигом −2.24% —
+   тёмная кромка у правого края уходит за пределы блока */
+#s2 .s2-bg img {
+  object-fit: fill;
+  width: 104.48% !important;
+  max-width: none !important;
+  left: -2.24% !important;
+}
 
+/* «Мы не успеваем» — макет 201:1698: Cormorant SemiBold 44, top 150 */
 #s2 .s2-title {
   position: absolute;
-  top: 21.29%;       /* 149/700 */
+  top: 21.43%;       /* 150/700 */
   left: 50%;
   transform: translateX(-50%);
   margin: 0;
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: 18px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(24px, 3.056vw, 44px);   /* 44/1440 */
+  font-feature-settings: 'lnum' 1, 'pnum' 1;
   line-height: 1;
   color: #332000;
   white-space: nowrap;
@@ -2552,7 +2654,7 @@ body.sidemenu-open .chat-widget { display: none; }
    proportions across tablet widths. */
 @media (min-width: 769px) and (max-width: 1100px) {
   #s2 .s2-title {
-    font-size: 1.8vw;        /* ≈14.76px @820, 18px @1000 */
+    font-size: 3.056vw;      /* та же доля 44/1440, что на десктопе */
   }
   #s2 .s2-card h2 {
     /* «Новая реальность» (16 chars) is the longest title; sized to fit on
@@ -2574,7 +2676,17 @@ body.sidemenu-open .chat-widget { display: none; }
 /* ===== S3 — Old Code (pixel-perfect from Figma 1440×670, node 1:259) ===== */
 #s3.s3-figma { background: #000; }
 #s3 .s3-bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-#s3 .s3-bg img { object-fit: cover; }
+/* Кадр в макете 201:1733 увеличен до 107.99% и поднят на 3.95% — трещина
+   уходит правее, чем в исходном кадре. Инлайновые размеры next/image
+   перебиваются только !important. */
+#s3 .s3-bg img {
+  object-fit: fill;
+  width: 107.99% !important;
+  max-width: none !important;   /* глобальный img { max-width: 100% } срезал ширину */
+  height: 107.99% !important;
+  left: 0 !important;
+  top: -3.95% !important;
+}
 
 #s3 .s3-kicker {
   position: absolute;
@@ -2591,21 +2703,21 @@ body.sidemenu-open .chat-widget { display: none; }
 }
 #s3 .s3-title {
   position: absolute;
-  top: 29.85%;        /* 200/670 */
+  top: 26.57%;        /* 178/670 — макет 201:1735 */
   left: 10.76%;
   width: 37.43%;      /* 539/1440 */
   margin: 0;
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: 52px;
-  line-height: 1;
+  line-height: 1.21;  /* normal у Cormorant: две строки как в макете */
   text-transform: uppercase;
   color: #fff5ef;
   z-index: 2;
 }
 #s3 .s3-body {
   position: absolute;
-  top: 70.75%;        /* 474/670 */
+  top: 50%;           /* 335/670 — макет 201:1736 */
   left: 10.76%;
   width: 30.56%;      /* 440/1440 */
   margin: 0;
@@ -2616,6 +2728,34 @@ body.sidemenu-open .chat-widget { display: none; }
   color: #fff;
   z-index: 2;
 }
+
+/* Кнопка «Обучение в Академии» — макет 201:1737: 300×51, x155 y480 */
+#s3 .s3-btn {
+  position: absolute;
+  z-index: 3;
+  left: 10.76%;       /* 155/1440 */
+  top: 71.64%;        /* 480/670 */
+  width: 20.83%;      /* 300/1440 */
+  height: 7.61%;      /* 51/670 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0 20px;
+  background: #332000;
+  border: 1px solid #de8b23;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: clamp(12px, 1.111vw, 16px);   /* 16/1440 */
+  font-weight: 400;
+  color: var(--cream);
+  text-decoration: none;
+  white-space: nowrap;
+  font-feature-settings: 'lnum' 1, 'pnum' 1;
+  transition: background 0.6s var(--ease-luxe), transform 0.18s var(--ease-luxe);
+}
+#s3 .s3-btn:hover  { background: #4a2e00; }
+#s3 .s3-btn:active { transform: scale(0.986); }
 
 /* Tablet (769–1100px) — s3 keeps the desktop 1440/670 aspect-ratio per
    Figma 1:259, so the section shrinks to ~379-484px tall on tablet while
@@ -2632,7 +2772,7 @@ body.sidemenu-open .chat-widget { display: none; }
     width: 40%;              /* mild widening so «ПРОХОДИТЬ ТРАВМУ» fits one row */
   }
   #s3 .s3-body {
-    top: 60%;                /* was 70.75% — extra body lines need vertical room */
+    top: 46%;                /* строк больше, чем на десктопе — чуть выше */
     font-size: 1.5vw;        /* ≈12.3px @820, 15px @1000 */
     width: 36%;              /* widen so wrapping isn't too aggressive */
   }
@@ -3127,6 +3267,129 @@ body.sidemenu-open .chat-widget { display: none; }
   white-space: nowrap;
 }
 
+/* ── Текстовая колонка по макету главной 03.11.2026 (узел 201:1762) ──
+   Колонка 786×625 от (155, 56). Внутри всё в долях колонки, кегли — в vw
+   от базы 1440 с потолком в px макета: на планшете (секция держит
+   пропорцию 1440/700) колонка ужимается целиком, без перекладки. */
+#s7 .s7-d {
+  position: absolute;
+  z-index: 2;
+  left: 10.76%;           /* 155/1440 */
+  top: 8%;                /* 56/700 */
+  width: 54.58%;          /* 786/1440 */
+  height: 89.29%;         /* 625/700 */
+  color: #fff5ef;
+}
+#s7 .s7-d-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: min(3.056vw, 44px);
+  line-height: 1.21;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-feature-settings: 'lnum' 1, 'pnum' 1;
+}
+#s7 .s7-d .s7-name {
+  position: absolute;
+  top: 15.2%;             /* 95/625 */
+  left: 0;
+  width: 79.9%;           /* 628/786 */
+  margin: 0;
+  font-size: min(2.5vw, 36px);
+  line-height: 0.933;     /* 33.6/36 */
+  font-feature-settings: 'lnum' 1, 'pnum' 1;
+}
+#s7 .s7-d-lead {
+  position: absolute;
+  top: 28.8%;             /* 180/625 — под двумя строками имени + 20 */
+  left: 0;
+  width: 69.47%;          /* 546/786 */
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: min(1.25vw, 18px);
+  line-height: 1.17;
+}
+#s7 .s7-d-bio {
+  position: absolute;
+  top: 40.6%;             /* 254/625 */
+  left: 0;
+  width: 70.48%;          /* 554/786 */
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: min(1.111vw, 16px);
+  line-height: 1.17;
+  white-space: pre-line;
+}
+#s7 .s7-d-stats {
+  position: absolute;
+  top: 59.52%;            /* 372/625 */
+  left: 0;
+  width: 86.51%;          /* 680/786 */
+  margin: 0;
+  display: flex;
+  gap: min(1.389vw, 20px);
+}
+#s7 .s7-d-stat {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: min(1.25vw, 18px);
+  border-top: 1px solid rgba(255, 200, 0, 0.28);
+}
+#s7 .s7-d-stat__num {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: min(2.5vw, 36px);
+  line-height: 1.11;      /* 40/36 */
+  color: var(--gold);
+  white-space: nowrap;
+  font-feature-settings: 'lnum' 1, 'pnum' 1;
+}
+#s7 .s7-d-stat__label {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: min(0.972vw, 14px);
+  line-height: 1.2;
+  color: rgba(255, 245, 239, 0.7);
+}
+#s7 .s7-d-btn {
+  position: absolute;
+  top: 79.52%;            /* 497/625 */
+  left: 0;
+  width: 40.08%;          /* 315/786 */
+  box-sizing: border-box;
+  padding: min(0.972vw, 14px) min(1.389vw, 20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #de8b23;
+  border-radius: 10px;
+  background: #332000;
+  /* Raleway Regular 16 — макет 201:1775 / 201:1777 */
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: min(1.111vw, 16px);
+  line-height: 1.17;
+  color: #fff5ef;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.3s, transform 0.3s;
+}
+#s7 .s7-d-btn:hover { background: #4a2e00; transform: translateY(-1px); }
+#s7 .s7-d-btn--secondary {
+  left: 49.62%;           /* 390/786 */
+  width: 38.17%;          /* 300/786 */
+  border-color: #fff5ef;
+  background: transparent;
+}
+#s7 .s7-d-btn--secondary:hover { background: rgba(255, 245, 239, 0.08); }
+
 /* Tablet (769–1300px) — s7 keeps the 1440/700 aspect-ratio per Figma
    1:113, so the section shrinks to ~371-632px tall on tablet/narrow
    desktop while the fixed-px typography (52/36/20/18/16) and 20px
@@ -3500,7 +3763,18 @@ body.sidemenu-open .chat-widget { display: none; }
 #s10 .s10-d { position: absolute; inset: 0; }
 
 /* — background image (Figma node 314:433, asset matches section aspect 1440/700) — */
-#s10 .s10-d-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+/* Кадр 1440×700 стоит вверху секции 800, ниже — затемнение в чёрный (201:1717) */
+#s10 .s10-d-bg { position: absolute; left: 0; right: 0; top: 0; height: 87.5%; overflow: hidden; pointer-events: none; z-index: 0; }
+#s10 .s10-d::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  top: 70%;               /* 560/800 */
+  height: 20%;            /* 160/800 */
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), #000);
+  pointer-events: none;
+  z-index: 1;
+}
 #s10 .s10-d-bg img {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
@@ -3513,7 +3787,7 @@ body.sidemenu-open .chat-widget { display: none; }
    zoom масштабирует один раз и пиксели остаются по дизайну. */
 #s10 .s10-d-title {
   position: absolute; z-index: 2;
-  top: 14.14%;                       /* 99/700 */
+  top: 12.5%;                        /* 100/800 */
   /* % КАДРА, не vw: при ширине >1440 на <html> включён zoom:100vw/1440 —
      vw там считается от реального вьюпорта и потом ещё домножается на zoom
      (двойное масштабирование). % от секции масштабируется ровно один раз. */
@@ -3523,7 +3797,7 @@ body.sidemenu-open .chat-widget { display: none; }
 }
 #s10 .s10-d-h2 {
   margin: 0; font-family: var(--font-heading); font-weight: 600;
-  font-size: 48px; line-height: 1;             /* Figma node 1:168 */
+  font-size: 48px; line-height: 1.3125;        /* 63/48 — высота строки из макета 201:1729 */
   text-transform: uppercase; color: #fff5ef;
   width: 100%;
   overflow-wrap: break-word;
@@ -3582,9 +3856,36 @@ body.sidemenu-open .chat-widget { display: none; }
 }
 
 /* staircase positions (Figma 1440×700, node 1:156) — % кадра, не vw */
-#s10 .s10-d-step--1 { left: 2.71%;  top: 46.14%; }  /* 39/1440,  323/700 */
-#s10 .s10-d-step--2 { left: 10.69%; top: 60.71%; }  /* 154/1440, 425/700 */
-#s10 .s10-d-step--3 { left: 17.99%; top: 75.29%; }  /* 259/1440, 527/700 */
+#s10 .s10-d-step--1 { left: 2.78%;  top: 40.5%; }   /* 40/1440,  324/800 */
+#s10 .s10-d-step--2 { left: 10.76%; top: 53.25%; }  /* 155/1440, 426/800 */
+#s10 .s10-d-step--3 { left: 18.06%; top: 66%; }     /* 260/1440, 528/800 */
+
+/* «Узнать больше» — макет 201:1731: 295×51 в (573, 679) */
+#s10 .s10-d-btn {
+  position: absolute;
+  z-index: 2;
+  left: 39.79%;           /* 573/1440 */
+  top: 84.88%;            /* 679/800 */
+  width: 20.49%;          /* 295/1440 */
+  height: 6.38%;          /* 51/800 */
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #de8b23;
+  border-radius: 10px;
+  background: #332000;
+  /* Raleway Regular 16 — макет 201:1731 «Академия мастеров» */
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  font-feature-settings: 'lnum' 1, 'pnum' 1;
+  color: #fff5ef;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.3s, transform 0.3s;
+}
+#s10 .s10-d-btn:hover { background: #4a2e00; transform: translateY(-1px); }
 
 /* Планшет/узкий десктоп (769-1440, без html-zoom): позиции пунктов в %, а
    шрифты — фикс. px (48/20/16), поэтому при сжатии секции текст переносится
@@ -3597,11 +3898,14 @@ body.sidemenu-open .chat-widget { display: none; }
   #s10 .s10-d-text  { font-size: 1.111vw; }   /* 16/1440 */
   #s10 .s10-d-step  { gap: 1.389vw; }         /* 20/1440 */
   #s10 .s10-d-title { gap: 0.694vw; }         /* 10/1440 */
+  #s10 .s10-d-btn   { font-size: 1.111vw; }   /* 16/1440 */
 }
 
 /* ===== S11 — Programs (Figma 1440×820, node 1:170) ===== */
 #s11.s11-figma { background: #000; }
-#s11 .s11-bg { display: none; }
+/* С макета главной 03.11.2026 у блока снова есть кадр (золотая трещина
+   справа, слой 201:1648) — до этого фон был сплошным чёрным. */
+#s11 .s11-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 #s11 .s11-bg img { object-fit: cover; }
 
 /* Top darkening gradient — matches the visual treatment in Figma 1:170
@@ -3613,6 +3917,9 @@ body.sidemenu-open .chat-widget { display: none; }
    The mobile JPG already has its own dark fade baked in. */
 @media (min-width: 769px) {
   #s11.s11-figma::before {
+    /* В новом кадре верх уже тёмный, а трещина у правого края яркая до самой
+       кромки — затемнение её гасило. Отключено вместе с возвратом кадра. */
+    display: none;
     content: '';
     position: absolute;
     top: 0; left: 0; right: 0;
@@ -3631,7 +3938,7 @@ body.sidemenu-open .chat-widget { display: none; }
 #s11 .s11-title {
   position: absolute;
   z-index: 2;
-  top: 9.88%;             /* 81/820 */
+  top: 10%;               /* 82/820 */
   left: calc(50% - 582px);
   margin: 0;
   font-family: var(--font-heading);
@@ -3664,10 +3971,25 @@ body.sidemenu-open .chat-widget { display: none; }
   padding: 80px 40px 40px;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 20px;              /* заголовок → абзац 20, абзац → подпись 59 (макет 201:1659) */
   align-items: flex-start;
   overflow: visible;
   flex: none;
+}
+#s11 .s11-card .s11-card__sub { margin-top: 39px; }
+#s11 .s11-card--tight .s11-card__sub { margin-top: 20px; }   /* у третьей карточки 40 */
+/* «Набор 2026 закрыт · заявки на 2027» — макет 201:1666, top 341 от карточки */
+#s11 .s11-card__note {
+  position: absolute;
+  left: 40px;
+  top: 68.2%;             /* 341/500 */
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: normal;
+  color: var(--gold-light);
+  white-space: nowrap;
 }
 #s11 .s11-card--orange {
   background: linear-gradient(180deg, rgba(219, 132, 59, 0) 0%, rgba(219, 132, 59, 0.3) 19.7%, rgba(219, 132, 59, 0.3) 100%);
@@ -3676,7 +3998,7 @@ body.sidemenu-open .chat-widget { display: none; }
   background: linear-gradient(180deg, rgba(243, 181, 25, 0) 0%, rgba(243, 181, 25, 0.3) 33.7%, rgba(243, 181, 25, 0.3) 100%);
 }
 #s11 .s11-card--gold {
-  background: linear-gradient(180deg, rgba(255, 216, 74, 0) 0%, rgba(255, 216, 74, 0.5) 29.2%, rgba(255, 216, 74, 0.5) 100%);
+  background: linear-gradient(180deg, rgba(158, 119, 33, 0) 0%, rgba(158, 119, 33, 0.5) 29.2%, rgba(158, 119, 33, 0.5) 100%);
 }
 #s11 .s11-card__title {
   margin: 0;
@@ -3685,6 +4007,7 @@ body.sidemenu-open .chat-widget { display: none; }
   font-size: 28px;
   line-height: 1;
   color: #fff5ef;
+  white-space: nowrap;    /* «Наставничество и ретриты» — одной строкой, как в макете */
 }
 #s11 .s11-card__body {
   margin: 0;
@@ -3706,17 +4029,20 @@ body.sidemenu-open .chat-widget { display: none; }
   margin-top: auto;
   align-self: center;
   width: 295px;
-  padding: 14px 20px;
-  border: 1px solid #fff5ef;
+  height: 51px;
+  box-sizing: border-box;
+  padding: 0 20px;
+  /* Макет 201:1657: тёмная заливка + рамка акцента, как у кнопок hero */
+  border: 1px solid #de8b23;
   border-radius: 10px;
-  background: transparent;
+  background: #332000;
   text-decoration: none;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: background 0.3s, transform 0.3s;
 }
-#s11 .s11-card .s11-btn:hover { background: rgba(255, 245, 239, 0.08); transform: translateY(-1px); }
+#s11 .s11-card .s11-btn:hover { background: #4a2e00; transform: translateY(-1px); }
 #s11 .s11-card .s11-btn span {
   font-family: var(--font-body);
   font-weight: 400;
@@ -3725,6 +4051,7 @@ body.sidemenu-open .chat-widget { display: none; }
   color: #fff5ef;
   white-space: nowrap;
 }
+/* «Смотреть» — как соседние, Raleway Regular 16 (макет 201:1674, 04.11.2026) */
 
 /* Tablet (769–1300px) — s11 desktop has fixed-pixel sizing throughout
    that breaks at narrow widths:
@@ -3760,6 +4087,7 @@ body.sidemenu-open .chat-widget { display: none; }
   #s11 .s11-card__title {
     font-size: 2.3vw;             /* ≈18.86px @820, 23px @1000 */
     line-height: 1.05;
+    white-space: normal;
   }
   #s11 .s11-card__body {
     font-size: 1.4vw;             /* ≈11.5px @820, 14px @1000 */
@@ -3775,14 +4103,17 @@ body.sidemenu-open .chat-widget { display: none; }
     width: 100%;
     padding: 1.4vw 1.5vw;
     border-radius: 0.8vw;
-    border-width: 1.5px;
-    background: rgba(255, 245, 239, 0.06);
+    border-width: 1px;
+    background: #332000;           /* как на десктопе — макет 201:1657 */
   }
   #s11 .s11-card .s11-btn span {
-    font-size: 1.6vw;          /* было 1.4vw — крупнее, чтобы точно читалось */
-    font-weight: 500;
-    letter-spacing: 0.02em;
+    font-size: 1.111vw;        /* 16/1440 — как у остальных кнопок главной */
+    font-weight: 400;
   }
+  #s11 .s11-card .s11-btn { height: auto; }
+  #s11 .s11-card .s11-card__sub,
+  #s11 .s11-card--tight .s11-card__sub { margin-top: 1vw; }
+  #s11 .s11-card__note { left: 3vw; top: auto; bottom: 8.6vw; font-size: 1.15vw; }
 }
 
 /* Legacy s11 grid kept for backward compat — won't apply since we use s11-grid above */
@@ -4633,7 +4964,7 @@ body.sidemenu-open .chat-widget { display: none; }
   }
   #s1  { aspect-ratio: 375 / 716 !important; }
   #s2  { aspect-ratio: 375 / 791 !important; }
-  #s3  { aspect-ratio: 375 / 635 !important; }
+  #s3  { aspect-ratio: 375 / 688 !important; }   /* макет главной 201:397 */
   #s4  { aspect-ratio: 375 / 1219 !important; }
   #s5  { aspect-ratio: 375 / 716 !important; }
   #s6  { aspect-ratio: 375 / 306 !important; }
@@ -4755,20 +5086,18 @@ body.sidemenu-open .chat-widget { display: none; }
     display: block;
   }
 
-  /* "МЫ НЕ УСПЕВАЕМ" — top:10.4vw (4.93%), Raleway Medium 4.8vw, dark */
+  /* «Мы не успеваем» — макет 201:396: Cormorant SemiBold 32, top 40 */
   .s2-m-title {
     position: absolute;
-    top: 4.93%;            /* 39/791 */
+    top: 5.06%;            /* 40/791 */
     left: 50%;
     transform: translateX(-50%);
     margin: 0;
-    font-family: var(--font-body);
-    font-size: 4.8vw;
-    font-weight: 500;
+    font-family: var(--font-heading);
+    font-size: 8.5333vw;   /* 32/375 */
+    font-weight: 600;
     color: #332000;
     white-space: nowrap;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
     line-height: normal;
     font-feature-settings: 'lnum' 1, 'pnum' 1;
     z-index: 1;
@@ -4788,6 +5117,8 @@ body.sidemenu-open .chat-widget { display: none; }
   .s2-m-card--1 {
     top: 45.13%;           /* 357/791 */
   }
+  /* В макете 201:391 карточка 139, текст в ней по центру (сдвиг 10.5) */
+  .s2-m-card--1 .s2-m-card__inner { padding-top: 7.6vw; padding-bottom: 7.6vw; }   /* 28.5/375 */
 
   /* Card 2 "Новая реальность" — top:142.9333vw (67.76%) */
   .s2-m-card--2 {
@@ -4824,7 +5155,7 @@ body.sidemenu-open .chat-widget { display: none; }
     font-weight: 500;
     font-style: normal;
     color: #332000;
-    line-height: 1;
+    line-height: 1.21;     /* строка 34, как в макете 201:394 — абзац на 44 ниже заголовка */
     font-feature-settings: 'lnum' 1, 'pnum' 1;
   }
 
@@ -4835,7 +5166,7 @@ body.sidemenu-open .chat-widget { display: none; }
     font-size: 4.2667vw;
     font-weight: 400;
     color: #332000;
-    line-height: 1.3;
+    line-height: 1.17;     /* normal у Raleway — как в макете 201:390 */
     font-feature-settings: 'lnum' 1, 'pnum' 1;
   }
 
@@ -4864,6 +5195,7 @@ body.sidemenu-open .chat-widget { display: none; }
     height:    105.67%;
     left:      -0.03%;
     top:       -2.83%;
+    object-fit: cover;     /* секция выросла 635 → 688, кадр не тянем */
     display: block;
   }
 
@@ -4872,7 +5204,7 @@ body.sidemenu-open .chat-widget { display: none; }
      Raleway Regular 4.2667vw, #fff5ef, opacity 0.6 */
   .s3-m-kicker {
     position: absolute;
-    top:    6.14%;     /* 39/635  */
+    top:    6.83%;     /* 47/688 — макет 201:400 */
     left:   8%;        /* 30/375  */
     width:  39.47%;    /* 148/375 */
     margin: 0;
@@ -4892,17 +5224,17 @@ body.sidemenu-open .chat-widget { display: none; }
      Cormorant Garamond Light 5.3333vw, #fff5ef */
   .s3-m-title {
     position: absolute;
-    top:    42.20%;    /* 268/635 */
+    top:    24.71%;    /* 170/688 — макет 201:399 */
     left:   8%;        /* 30/375  */
-    width:  62.93%;    /* 236/375 */
+    width:  84%;       /* 315/375 */
     margin: 0;
     font-family:      var(--font-heading);
-    font-size:        5.3333vw;
-    font-weight:      300;
+    font-size:        8vw;        /* 30/375, Cormorant Medium */
+    font-weight:      500;
     font-style:       normal;
     color:            var(--cream);
     text-transform:   uppercase;
-    line-height:      1;
+    line-height:      1.21;
     white-space:      normal;
     font-feature-settings: 'lnum' 1, 'pnum' 1;
     z-index: 1;
@@ -4913,9 +5245,9 @@ body.sidemenu-open .chat-widget { display: none; }
      Raleway Regular 4.2667vw, #ffffff, opacity 0.8 */
   .s3-m-body {
     position: absolute;
-    top:    70.39%;    /* 447/635 */
+    top:    45.93%;    /* 316/688 — макет 201:401 */
     left:   8%;        /* 30/375  */
-    width:  84%;       /* 315/375 */
+    width:  68.27%;    /* 256/375 */
     margin: 0;
     font-family:  var(--font-body);
     font-size:    4.2667vw;
@@ -4924,6 +5256,29 @@ body.sidemenu-open .chat-widget { display: none; }
     opacity:      0.8;
     line-height:  normal;
     font-feature-settings: 'lnum' 1, 'pnum' 1;
+    z-index: 1;
+  }
+
+  /* Кнопка «Обучение в Академии» — макет 201:402: 315 шириной, top 550 */
+  .s3-m-btn {
+    position: absolute;
+    top: 79.94%;       /* 550/688 */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 84%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3.7333vw 5.3333vw;
+    background: #332000;
+    border: 1px solid var(--accent);
+    border-radius: 2.6667vw;
+    font-family: var(--font-body);
+    font-size: 4.2667vw;
+    color: var(--cream);
+    text-decoration: none;
+    white-space: nowrap;
     z-index: 1;
   }
 
@@ -5228,22 +5583,32 @@ body.sidemenu-open .chat-widget { display: none; }
   .s5-m-card-body--dim { opacity: 0.7; }
 
   /* === S6 VIDEO — Figma 375×306 (node 1:213, HTML mobile) === */
-  #s6 { aspect-ratio: 375 / 306 !important; }
+  #s6 { aspect-ratio: 375 / 498 !important; }   /* макет главной 201:403 — с заголовком 04.11.2026 */
 
   .s6-mobile-html { position: absolute; inset: 0; z-index: 0; }
   .s6-m-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-  .s6-m-bg-img { position: absolute; width: 100% !important; max-width: none !important; height: 100%; left: 0; top: 0; object-fit: cover; display: block; }
+  .s6-m-bg-img { position: absolute; width: 162.74% !important; max-width: none !important; height: 100%; left: -31.38%; top: 0; object-fit: cover; display: block; }   /* кадр 201:404: слой 539.74×498 на x −82.37, картинка в нём 113.07% c −6.54% */
 
   /* Gradient top — h:189 stops: #f8e8e0(solid) → transparent */
-  .s6-m-grad-top { position: absolute; top: 0; left: 0; width: 100%; height: 50.4vw; background: linear-gradient(to bottom, #f8e8e0 0%, #f8e8e0 15.7%, transparent 100%); z-index: 1; pointer-events: none; }
+  .s6-m-grad-top { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.14); z-index: 1; pointer-events: none; }
 
   /* Video — x:30 y:0 w:315 h:199 */
-  .s6-m-video-wrap { position: absolute; left: 8vw; top: 0; width: 84vw; height: 53.0667vw; z-index: 2; overflow: hidden; }
+  /* Видео 315×199 в (30, 31), скругление 10 — 201:408 */
+  .s6-m-title { position: absolute; left: 8vw; top: 12.5333vw; width: 84vw; margin: 0; z-index: 2; font-family: var(--font-heading); font-weight: 600; font-size: 7.4667vw; line-height: 8.5333vw; font-feature-settings: 'lnum' 1, 'pnum' 1; color: var(--cream); text-align: center; }   /* 232:700: 28/32, top 47 */
+  .s6-m-title span { display: block; }
+  .s6-m-title .s6-title__sub { font-family: var(--font-body); font-weight: 400; font-size: 4.2667vw; }   /* 232:700 (04.11.2026): Raleway Regular 16, строка та же 32 */
+  .s6-m-video-wrap { position: absolute; left: 8vw; top: 45.3333vw; width: 84vw; height: 53.0667vw; z-index: 2; overflow: hidden; border-radius: 2.6667vw; }
+  .s6-m-video-wrap .lyt__btn--brand::before { background: rgba(10, 6, 3, 0.45); z-index: 1; }
+  .s6-m-video-wrap .lyt__btn--brand .lyt__poster { object-position: 50% 30%; }
+  .s6-m-video-wrap .lyt__brand-play { left: 41.75%; top: 31.91%; width: 16.51%; }   /* 52 в (131.5, 63.5) */
+  .s6-m-video-wrap .lyt__caption { left: 49.9%; top: 62.06%; font-size: 3.2vw; }   /* 12px */
+  /* ▶ без круга (04.11.2026, 248:1599): 20 в (148, 90) от кадра 315×199 */
+  .s6-m-video-wrap .lyt__brand-play--plain { left: 46.98%; top: 45.23%; width: 6.349%; }
 
   /* Button "Метод" — x:30 y:223 w:315 h:47 r:10 stroke:#332000 */
-  .s6-m-btn { position: absolute; left: 8vw; top: 59.4667vw; width: 84vw; height: 12.5333vw; z-index: 2; display: flex; align-items: center; justify-content: center; border: 1px solid #332000; border-radius: 2.6667vw; background: rgba(255,245,239,0.3); text-decoration: none; cursor: pointer; transition: background 0.25s ease; }
-  .s6-m-btn span { font-family: var(--font-body); font-size: 4.2667vw; font-weight: 400; color: #332000; line-height: 1; }
-  .s6-m-btn:hover { background: rgba(255,245,239,0.5); }
+  .s6-m-btn { position: absolute; left: 8vw; top: 107.7333vw; width: 84vw; height: 12.5333vw; z-index: 2; display: flex; align-items: center; justify-content: center; border: 1px solid var(--accent); border-radius: 2.6667vw; background: rgba(26,13,5,0.45); text-decoration: none; cursor: pointer; transition: background 0.25s ease; }   /* 201:409, top 404 */
+  .s6-m-btn span { font-family: var(--font-body); font-size: 4.2667vw; font-weight: 400; color: var(--cream); line-height: 1; }
+  .s6-m-btn:hover { background: rgba(51,32,0,0.8); }
 
   /* === S7 ANNA — Figma 375×1019 (node 1:993, HTML mobile); +13.3333vw bottom margin so consult button doesn't touch the next section */
   /* Section height bumped from 1069 → 1095 so the longer EN bio (which
@@ -5251,42 +5616,49 @@ body.sidemenu-open .chat-widget { display: none; }
      text. Figma EN frame 1:993 is 1019 with bio h=171, but the live rendered
      EN bio runs ~49.8667vw due to web-font line-height — we add ~6.9333vw headroom
      so all three locales keep ~4.8vw breathing room before "About the Master". */
-  #s7 { aspect-ratio: 375 / 1054 !important; background: #1a0d05 !important; }
+  #s7 { aspect-ratio: 375 / 1165 !important; background: #1a0d05 !important; }   /* макет главной 201:413 */
 
   .s7-mobile-html { position: absolute; inset: 0; z-index: 0; }
 
   /* Background — solid #332000, no photo glow */
+  /* Фон 201:414/415: тот же тёмный кадр, что на десктопе, под затемнением 0.55 */
   .s7-m-bg { position: absolute; inset: 0; background: #332000; overflow: hidden; z-index: 0; }
-  .s7-m-bg-img { display: none; }
+  .s7-m-bg-img { position: absolute; inset: 0; width: 100% !important; max-width: none !important; height: 100%; object-fit: cover; opacity: 0.6; display: block; }
+  .s7-m-bg::after { content: ''; position: absolute; inset: 0; background: rgba(26, 13, 5, 0.55); }
 
   /* Title block — x:30 y:40 w:315 h:146 */
   .s7-m-title-block { position: absolute; left: 8vw; top: 10.6667vw; width: 84vw; z-index: 1; }
   .s7-m-kicker  { position: absolute; top: 0;    left: 0; width: 84vw; margin: 0; font-family: var(--font-body);    font-size: 4.8vw; font-weight: 500; color: #fff5ef; line-height: normal; }
-  .s7-m-heading { position: absolute; top: 8.2667vw; left: 0; width: 84vw; margin: 0; font-family: var(--font-heading); font-size: 6.4vw; font-weight: 300; color: #fff5ef; line-height: 6.16vw; text-transform: uppercase; }
+  .s7-m-heading { position: absolute; top: 0; left: 0; width: 84vw; margin: 0; font-family: var(--font-heading); font-size: 6.4vw; font-weight: 300; color: #fff5ef; line-height: 6.16vw; text-transform: uppercase; text-align: center; white-space: pre-line; }   /* 201:420 — по центру; «КОДЫ / ДНК РЕАЛЬНОСТИ» в две строки (04.11.2026) */
   .s7-m-desc    { position: absolute; top: 18.6667vw; left: 0; width: 84vw; margin: 0; font-family: var(--font-body);    font-size: 4.2667vw; font-weight: 400; color: #fff5ef; line-height: 1.2; white-space: pre-wrap; }
 
   /* Subtitle — x:30 y:207 w:291 h:63 */
-  .s7-m-subtitle { position: absolute; left: 8vw; top: 55.2vw; width: 77.6vw; z-index: 1; }
-  .s7-m-name { position: absolute; top: 0;    left: 0; margin: 0; font-family: var(--font-heading); font-size: 9.6vw; font-weight: 600; color: #de8b23;  line-height: 8.96vw; }
-  .s7-m-role { position: absolute; top: 10.4vw; left: 0; margin: 0; font-family: var(--font-heading); font-size: 6.4vw; font-weight: 300; color: #fff5ef; line-height: 6.16vw; }
+  .s7-m-subtitle { position: absolute; left: 11.2vw; top: 30.4vw; width: 77.6vw; z-index: 1; text-align: center; }   /* 201:427: x 42, y 114, ширина 291, по центру */
+  .s7-m-name { position: absolute; top: 0;    left: 0; width: 100%; margin: 0; font-family: var(--font-heading); font-size: 9.6vw; font-weight: 600; color: #de8b23;  line-height: 8.96vw; }
+  .s7-m-role { position: absolute; top: 10.2933vw; left: 0; width: 100%; margin: 0; font-family: var(--font-heading); font-size: 5.3333vw;   /* 20, отступ 5 под именем */ font-weight: 300; color: #fff5ef; line-height: 6.16vw; }
 
   /* Photo — x:0 y:298 w:375 h:288 */
-  .s7-m-photo { position: absolute; left: 0; top: 79.4667vw; width: 100vw; height: 76.8vw; z-index: 1; overflow: hidden; }
+  .s7-m-photo { position: absolute; left: 0; top: 54.4vw; width: 100vw; height: 76.8vw; z-index: 1; overflow: hidden; }   /* 204/375, 288 */
   .s7-m-photo-img { width: 100% !important; max-width: none !important; height: 100%; object-fit: cover; object-position: center; display: block; }
 
   /* Main text — x:30 y:596 w:315 h:256 */
-  .s7-m-main { position: absolute; left: 8vw; top: 158.9333vw; width: 84vw; z-index: 1; }
+  .s7-m-main { position: absolute; left: 8vw; top: 140.2667vw; width: 84vw; z-index: 1; }   /* 526/375 */
   .s7-m-specialist { position: absolute; top: 0;    left: 0; width: 84vw; margin: 0; font-family: var(--font-heading); font-size: 6.4vw; font-weight: 300; color: #fff5ef; line-height: 6.16vw; }
-  .s7-m-bio        { position: absolute; top: 22.6667vw; left: 0; width: 84vw; margin: 0; font-family: var(--font-body);    font-size: 4.2667vw; font-weight: 400; color: #fff5ef; line-height: 1.3;    white-space: pre-wrap; }
+  .s7-m-bio        { position: absolute; top: 22.48vw; left: 0; width: 84vw; margin: 0; font-family: var(--font-body);    font-size: 4.2667vw; font-weight: 400; color: #fff5ef; line-height: 1.17;   white-space: pre-wrap; }
+  /* Цифры 2×2 — 201:430: колонки 147.5, зазор 20; кегли 32/36 и 15 */
+  .s7-m-stats { position: absolute; left: 8vw; top: 199.2vw; width: 84vw; margin: 0; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 5.3333vw; }
+  #s7 .s7-m-stats .s7-d-stat { padding-top: 4.8vw; gap: 1.0667vw; }
+  #s7 .s7-m-stats .s7-d-stat__num { font-size: 8.5333vw; line-height: 9.6vw; }
+  #s7 .s7-m-stats .s7-d-stat__label { font-size: 4vw; }
 
   /* Buttons — x:30 w:315 h:49 r:10 stroke:#fff5ef */
-  .s7-m-btn { position: absolute; left: 8vw; width: 84vw; height: 13.0667vw; z-index: 2; display: flex; align-items: center; justify-content: center; border: 1px solid #fff5ef; border-radius: 2.6667vw; background: transparent; text-decoration: none; cursor: pointer; transition: background 0.25s ease; }
+  .s7-m-btn { position: absolute; left: 8vw; width: 84vw; height: 12.5333vw; z-index: 2; display: flex; align-items: center; justify-content: center; border: 1px solid #fff5ef; border-radius: 2.6667vw; background: transparent; text-decoration: none; cursor: pointer; transition: background 0.25s ease; }
   /* Buttons pushed down 6.9333vw (Figma had y:870 / 939 for a 1019 frame; we use
      1095 so EN bio fits → buttons at 896 / 965 keep the same Figma 4.8vw gap
      from main text on EN and ~8vw on RU/UA). */
-  .s7-m-btn--about   { top: 238.9333vw; }
-  .s7-m-btn--consult { top: 257.3333vw; }
-  .s7-m-btn span { font-family: var(--font-body); font-size: 4.8vw; font-weight: 500; color: #fff5ef; line-height: 1; }
+  .s7-m-btn--consult { top: 268.5333vw; background: #332000; border-color: var(--accent); }   /* 1007/375 */
+  .s7-m-btn--about   { top: 286.9333vw; }                                                  /* 1076/375 */
+  .s7-m-btn span { font-family: var(--font-body); font-size: 4.2667vw; font-weight: 400;   /* 16, Regular — макет 201:425/426 */ color: #fff5ef; line-height: 1; }
   .s7-m-btn:hover { background: rgba(255,245,239,0.08); }
 
   /* === S8 DNA — Figma 375×~690 (node 1:235) === */
@@ -5296,9 +5668,9 @@ body.sidemenu-open .chat-widget { display: none; }
      Секция поднята до 750 — под последним пунктом остаётся 46px, как запас
      под четвёртым пунктом в макете (48). Координаты заголовка, ДНК и стека
      переведены из % в vw, иначе от выросшей высоты они уехали бы вниз. */
-  #s8 { aspect-ratio: 375 / 750 !important; }
+  #s8 { aspect-ratio: 375 / 690 !important; }   /* макет главной 201:436 */
   #s8 .s8-title {
-    top: 5.0667vw;         /* 19/375 — было 2.75% от 690 */
+    top: 5.3333vw;         /* 20/375 — макет 201:451 */
     left: calc(50% - 10.5333vw);
     transform: none;
     font-size:   9.6vw;    /* 36/375 — базовые 36px на 768 выглядели мелко */
@@ -5318,32 +5690,38 @@ body.sidemenu-open .chat-widget { display: none; }
      совпадают с heading-ом в любой ширине / языке. */
   #s8 .s8-traits-stack {
     position: absolute;
-    top: 70.1333vw;        /* 263/375 — было 38.12% от 690 */
-    left: 7.73%;
+    top: 70.4vw;           /* 264/375 — макет 201:439 */
+    left: 8%;
     width: 84%;
     z-index: 2;
     display: flex;
     flex-direction: column;
-    gap: 6vw;
+    gap: 5.3333vw;         /* 20 — шаг пунктов в макете 92/111/92 */
   }
   #s8 .s8-trait {
     position: relative !important;
     top: auto !important;
     left: auto !important;
     width: 100%;
-    gap: 1.6vw;
+    gap: 0;
     align-items: flex-start;
   }
   /* Золотая линия под заголовком — раньше была baked в bg-s8-mobile.jpg.
      Теперь CSS pseudo, привязан к h3 → следует за heading-ом в любых
      раскладках и языках. Solid #c48235 (gold/янтарный из дизайна),
      2px высота для чёткой видимости. */
+  /* 04.11.2026, макет 201:436: линия идёт от левого края экрана до конца
+     слова и лежит по низу строки заголовка, не занимая места, — абзац
+     стоит сразу под заголовком (264 → 298), а не на 5px ниже. */
+  #s8 .s8-trait h3 { position: relative; }
   #s8 .s8-trait h3::after {
     content: '';
     display: block;
-    width: 100%;          /* по ширине h3 (heading shrinks to text via fit-content) */
+    position: absolute;
+    left: -8vw;           /* от края экрана: поле колонки 30/375 */
+    bottom: 0;
+    width: calc(100% + 8vw);
     height: 2px;
-    margin-top: 1vw;
     background: #c48235;
     border-radius: 1px;
   }
@@ -5406,78 +5784,85 @@ body.sidemenu-open .chat-widget { display: none; }
   /* Caption — x:30/375=8% y:869/994=87.42% w:315/375=84% */
   .s9-m-caption { position: absolute; left: 8%; top: 87.42%; width: 84%; margin: 0; font-family: var(--font-heading); font-size: 6.4vw; font-weight: 300; color: #332000; line-height: 6.16vw; z-index: 1; }
 
-  /* === S10 UNITY — Figma 375×788 (node 1:425, HTML mobile) === */
-  #s10 { aspect-ratio: 375 / 788 !important; }
+  /* === S10 UNITY — макет главной 201:453 (375×914, правка 03.11.2026) ===
+     Все вертикали в vw от 375: секция выросла под кнопку, % от высоты
+     сдвинули бы всё вниз. */
+  #s10 { aspect-ratio: 375 / 914 !important; }
 
   .s10-mobile-html { position: absolute; inset: 0; z-index: 0; background: #000; }
 
   /* Image — x:0 y:163 w:375 h:295 → % to scale with aspect-ratio */
-  .s10-m-img { position: absolute; left: 0; top: 20.69%; width: 100%; height: 37.44%; z-index: 0; overflow: hidden; }
+  .s10-m-img { position: absolute; left: 0; top: 43.4667vw; width: 100%; height: 78.6667vw; z-index: 0; overflow: hidden; }   /* y 163, h 295 */
   .s10-m-img-bg { width: 100% !important; max-width: none !important; height: 100%; object-fit: cover; object-position: center top; display: block; }
 
   /* Title "СИЛА В ЕДИНСТВЕ" — x:30 y:40 w:315, Cormorant SemiBold 9.6vw uppercase */
-  .s10-m-title { position: absolute; left: 8%; top: 5.08%; width: 84%; margin: 0; font-family: var(--font-heading); font-size: 9.6vw; font-weight: 600; color: #fff5ef; line-height: 8.96vw; text-transform: uppercase; z-index: 1; }
+  .s10-m-title { position: absolute; left: 8%; top: 10.6667vw;   /* 40 */ width: 84%; margin: 0; font-family: var(--font-heading); font-size: 9.6vw; font-weight: 600; color: #fff5ef; line-height: 8.96vw; text-transform: uppercase; white-space: pre-line; z-index: 1; }
 
   /* Intro — x:30 y:110 w:315, Raleway Medium 4.8vw */
-  .s10-m-intro { position: absolute; left: 8%; top: 13.96%; width: 84%; margin: 0; font-family: var(--font-body); font-size: 4.8vw; font-weight: 500; color: #fff5ef; line-height: normal; z-index: 1; }
+  .s10-m-intro { position: absolute; left: 8%; top: 29.0667vw;   /* 109 */ width: 84%; margin: 0; font-family: var(--font-body); font-size: 4.8vw; font-weight: 500; color: #fff5ef; line-height: normal; z-index: 1; }
 
   /* Items — containers with text + gradient line at bottom, % tops to prevent clipping */
-  .s10-m-item { position: absolute; left: 0; z-index: 1; }
-  .s10-m-item--1 { top: 61.93%; width: 93.87%; height: 23.2vw; } /* y:488 w:352 */
-  .s10-m-item--2 { top: 76.78%; width: 80.27%; height: 18.1333vw; } /* y:605 w:301 */
-  .s10-m-item--3 { top: 89.21%; width: 65.33%; height: 18.1333vw; } /* y:703 w:245 */
+  /* Пункты — 201:463/459/455: текст с полем 40 и шириной 260, под ним
+     через 30 — линия на 352 / 301 / 245 */
+  .s10-m-item { position: absolute; left: 0; z-index: 1; display: flex; flex-direction: column; gap: 8vw; }
+  .s10-m-item--1 { top: 130.1333vw; width: 93.87%; }   /* y 488, линия 352 */
+  .s10-m-item--2 { top: 156.2667vw; width: 80.27%; }   /* y 586, линия 301 */
+  .s10-m-item--3 { top: 187.4667vw; width: 65.33%; }   /* y 703, линия 245 */
 
-  /* Text — Figma widths per item (item3 text intentionally wider than container) */
-  .s10-m-item-text { position: absolute; top: 0; left: 5.3333vw; margin: 0; font-family: var(--font-body); font-size: 4.2667vw; font-weight: 400; color: #fff5ef; line-height: 1.3; }
-  .s10-m-item--1 .s10-m-item-text { width: 54.1333vw; }
-  .s10-m-item--2 .s10-m-item-text { width: 53.3333vw; }
-  .s10-m-item--3 .s10-m-item-text { width: 72.5333vw; }
+  .s10-m-item-text { margin: 0; padding-left: 10.6667vw; width: 80vw; flex: none;   /* 40 + 260, border-box */ font-family: var(--font-body); font-size: 4.2667vw; font-weight: 400; color: #fff5ef; line-height: normal; }
+  .s10-m-item-text, .s10-m-item .s10-m-line { position: relative; }
 
   /* Gradient line — solid gold anchored to the LEFT edge (the "wall" the
      lines lean against in Figma 1:425), softly fading to transparent on
      the right. Mirrors the visual in 1:441/437/433 where the line origin
      is the section's left edge and the line dissipates into the bg. */
+  /* «Об Академии» — 201:470, y 819 */
+  .s10-m-btn { position: absolute; left: 8vw; top: 218.4vw; width: 84vw; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 3.7333vw 5.3333vw; background: #332000; border: 1px solid var(--accent); border-radius: 2.6667vw; font-family: var(--font-body); font-size: 4.2667vw; color: var(--cream); text-decoration: none; white-space: nowrap; z-index: 1; }
   .s10-m-line { position: absolute; bottom: 0; left: 0; width: 100%; height: 0.5333vw; background: linear-gradient(to right, #de8b23 0%, #de8b23 18%, #fff5ef 50%, #de8b23 82%, rgba(49,15,0,0.4) 96%, transparent 100%); }
 
-  /* === S11 PROGRAMS — Figma 375×1239 (node 1:442, mobile) === */
-  #s11 { aspect-ratio: 375 / 1239 !important; }
+  /* === S11 PROGRAMS — макет главной 201:471 (375×1184, правка 03.11.2026) === */
+  #s11 { aspect-ratio: 375 / 1184 !important; }
   #s11.s11-figma { background: #000 !important; }
 
   .s11-mobile-html { position: absolute; inset: 0; z-index: 0; }
 
   /* Background */
   .s11-m-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
-  .s11-m-bg-img { width: 100% !important; max-width: none !important; height: 100%; object-fit: cover; object-position: center top; display: block; }
+  /* Кадр 201:472: выше секции (1406/1184), поднят на 28 и шире на 14% */
+  .s11-m-bg-img { position: absolute; left: -7.01%; top: -2.36%; width: 114.09% !important; max-width: none !important; height: 118.75%; object-fit: cover; object-position: center top; display: block; }
 
   /* Gradient top — h:300/1239=24.21% */
-  .s11-m-grad-top { position: absolute; left: 0; top: 0; width: 100%; height: 24.21%; background: linear-gradient(to bottom, #000 0%, transparent 100%); z-index: 1; pointer-events: none; }
+  /* Затемнение 201:473 — от чёрного вверху почти на всю высоту (1299/1184) */
+  .s11-m-grad-top { position: absolute; left: 0; top: 0; width: 100%; height: 109.71%; background: linear-gradient(to bottom, #000 0%, transparent 100%); z-index: 1; pointer-events: none; }
 
   /* Gradient bottom — фейд в чёрный, чтобы стык с подвалом (#s12) был незаметен.
      Нижний край секции уходит в #000, совпадая с верхом футера. */
-  .s11-m-grad-bot { position: absolute; left: 0; bottom: 0; width: 100%; height: 12%; background: linear-gradient(to top, #000 0%, rgba(0,0,0,0.85) 35%, transparent 100%); z-index: 1; pointer-events: none; }
+  .s11-m-grad-bot { position: absolute; left: 0; bottom: 0; width: 100%; height: 4.98%;  /* 59/1184 */ background: linear-gradient(to top, #000 0%, rgba(0,0,0,0.85) 35%, transparent 100%); z-index: 1; pointer-events: none; }
 
   /* Title — top:82/1239=6.62%, Cormorant SemiBold 9.6vw center.
      Soft dark text-shadow keeps the title readable even where the bg
      image's orange crack texture sits behind it. */
-  .s11-m-title { position: absolute; top: 6.62%; left: 50%; transform: translateX(-50%); width: 84vw; margin: 0; font-family: var(--font-heading); font-size: 9.6vw; font-weight: 600; line-height: 1.1; color: #fff5ef; text-align: center; z-index: 2; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7), 0 0 16px rgba(0, 0, 0, 0.5); }
+  .s11-m-title { position: absolute; top: 1.6%; left: 8%; width: 84vw; margin: 0; font-family: var(--font-heading); font-size: 9.6vw; font-weight: 600; line-height: 8.96vw; color: #fff5ef; text-align: left; z-index: 2;   /* 201:474: top 19, слева по полю 30 */ text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7), 0 0 16px rgba(0, 0, 0, 0.5); }
 
   /* Cards container — top:174/1239=14.04%, 5.3333vw gap between cards
      (Figma 1:454/1:461 are at y:325 and y:650 respectively → 5.3333vw gap) */
-  .s11-m-cards { position: absolute; top: 14.04%; left: 0; width: 100%; z-index: 2; display: flex; flex-direction: column; gap: 5.3333vw; }
+  .s11-m-cards { position: absolute; top: 9.38%; left: 0; width: 100%; z-index: 2; display: flex; flex-direction: column; gap: 5.3333vw; }   /* 111/1184 */
 
   /* Card base — fixed heights from Figma (Container 1/2 = 305, Container 3 = 324)
      so the section's allotted 330.4vw height is filled and there's no dead
      scrolling band below the last card. */
-  .s11-m-card { width: 100%; padding: 8vw 10.6667vw; display: flex; flex-direction: column; gap: 5.3333vw; box-sizing: border-box; min-height: 81.3333vw; }
-  .s11-m-card--3 { min-height: 86.4vw; }
+  .s11-m-card { width: 100%; padding: 8vw 10.6667vw; display: flex; flex-direction: column; gap: 5.3333vw; box-sizing: border-box; }
+  /* заголовок → абзац 10, остальное 20 (201:477) */
+  .s11-m-card-title + .s11-m-card-body { margin-top: -2.6667vw; }
 
   /* Card gradient backgrounds (exact Figma values) */
   .s11-m-card--1 { background: linear-gradient(180deg, rgba(219,132,59,0) 0%, rgba(219,132,59,0.3) 33.05%, rgba(219,132,59,0.3) 74.02%, rgba(219,132,59,0.21) 84%, rgba(219,132,59,0) 100%); }
   .s11-m-card--2 { background: linear-gradient(180deg, rgba(243,181,25,0) 0%, rgba(243,181,25,0.3) 33.69%, rgba(243,181,25,0.3) 68%, rgba(243,181,25,0.21) 84.39%, rgba(243,181,25,0) 100%); }
-  .s11-m-card--3 { background: linear-gradient(180deg, rgba(255,216,74,0) 0%, rgba(255,216,74,0.5) 29.23%, rgba(255,216,74,0.5) 71.87%, rgba(255,216,74,0.35) 84%, rgba(255,216,74,0) 100%); }
+  .s11-m-card--3 { background: linear-gradient(180deg, rgba(158,119,33,0) 0%, rgba(158,119,33,0.5) 29.23%, rgba(158,119,33,0.5) 71.87%, rgba(158,119,33,0.35) 84%, rgba(158,119,33,0) 100%); }
 
   /* Card text — Cormorant Medium 7.4667vw title, Raleway 4.2667vw body/sub */
-  .s11-m-card-title { margin: 0; font-family: var(--font-heading); font-size: 7.4667vw; font-weight: 500; color: #fff5ef; line-height: 1; }
+  .s11-m-card-title { margin: 0; font-family: var(--font-heading); font-size: 7.4667vw; font-weight: 500; color: #fff5ef; line-height: 1.21; }
+  .s11-m-card-note  { margin: 0; font-family: var(--font-body); font-size: 3.7333vw; font-weight: 400; color: var(--gold-light); white-space: nowrap; line-height: 4.2667vw; }   /* строка 16, как в макете 201:471 — иначе кнопка ниже на 5px */
   .s11-m-card-body  { margin: 0; font-family: var(--font-body); font-size: 4.2667vw; font-weight: 400; color: #fff5ef; line-height: normal; }
   .s11-m-card-sub   { margin: 0; font-family: var(--font-body); font-size: 4.2667vw; font-weight: 400; color: #fff5ef; line-height: normal; }
 
@@ -5485,7 +5870,7 @@ body.sidemenu-open .chat-widget { display: none; }
      label so the button stays exactly 12.5333vw (was rendering 14.4vw because
      Raleway's default line-height pushed text +1.8667vw and shifted the next
      card down). */
-  .s11-m-btn { display: flex; align-items: center; justify-content: center; width: 78.6667vw; height: 12.5333vw; padding: 0 5.3333vw; border: 1px solid #fff5ef; border-radius: 2.6667vw; background: transparent; text-decoration: none; transition: background 0.3s; box-sizing: border-box; }
+  .s11-m-btn { display: flex; align-items: center; justify-content: center; width: 78.6667vw; height: 12.5333vw; padding: 0 5.3333vw; border: 1px solid var(--accent); border-radius: 2.6667vw; background: #332000;   /* 201:483 */ text-decoration: none; transition: background 0.3s; box-sizing: border-box; }
   .s11-m-btn span { font-family: var(--font-body); font-size: 4.2667vw; font-weight: 400; line-height: 1; color: #fff5ef; white-space: nowrap; }
 
   /* === S12 FOOTER — Figma 375×687 (node 740:569, mobile) === */
@@ -7219,6 +7604,42 @@ body.sidemenu-open .chat-widget { display: none; }
 .lyt__btn:focus-visible {
   outline: 2px solid #fff5ef;
   outline-offset: -2px;
+}
+/* Свой постер (главная): оранжевый круг ▶ и подпись — макет 201:1744/1746.
+   Круг 96 стоит чуть левее центра кадра (371.5/871), подпись — под ним. */
+.lyt__brand-play {
+  position: absolute;
+  left: 42.65%;           /* 371.5/871 */
+  top: 41.22%;            /* 183/444 */
+  z-index: 2;             /* над затемнением постера */
+  width: 11.02%;          /* 96/871 */
+  aspect-ratio: 1;
+  display: block;
+  transition: transform 0.25s var(--ease-luxe);
+  pointer-events: none;
+}
+.lyt__brand-play svg { width: 100%; height: 100%; display: block; }
+/* ▶ без круга — главная, макет 201:1745 (04.11.2026): треугольник 36 в
+   (412, 200) от кадра 871×444, подписи под ним больше нет */
+.lyt__brand-play--plain {
+  left: 47.30%;           /* 412/871 */
+  top: 45.05%;            /* 200/444 */
+  width: 4.133%;          /* 36/871 */
+}
+.lyt__btn--brand:hover .lyt__brand-play { transform: scale(1.06); }
+.lyt__btn--brand:active .lyt__brand-play { transform: scale(0.97); }
+.lyt__caption {
+  position: absolute;
+  left: 48.2%;            /* центр подписи под кругом */
+  top: 66%;               /* 293/444 — по рендеру макета */
+  z-index: 2;
+  transform: translateX(-50%);
+  font-family: var(--font-body);
+  font-size: clamp(11px, 1.042vw, 15px);   /* 15/1440 */
+  font-weight: 400;
+  color: rgba(255, 245, 240, 0.8);
+  white-space: nowrap;
+  pointer-events: none;
 }
 .lyt__play {
   position: relative;
@@ -14454,6 +14875,20 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   line-height: 1.1;
 }
 
+/* «Не нашли ответ? Напишите Анне в Telegram →» — только на главной (макет 201:2265) */
+.faq-contact {
+  display: inline-block;
+  margin-top: 36px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--gold-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.3s;
+}
+.faq-contact:hover { color: var(--cream); }
+
 /* ── Accordion list ────────────────────────────────────────── */
 .faq-list {
   border-top: 1px solid rgba(201, 169, 110, 0.2);
@@ -17303,6 +17738,10 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 }
 .method-hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .method-hero-bg img { object-fit: cover; object-position: right center; }
+/* Кадр method-hero-v3 — слой макета 201:1806 один в один: спираль внизу кадра
+   продолжается в небе блока 2. На десктопе пропорция секции = пропорции кадра,
+   поэтому fill — без пересчёта cover (иначе спираль на стыке «ступенькой»). */
+@media (min-width: 1024px) { .method-hero-bg img { object-fit: fill; object-position: center; } }
 
 /* Тёмный скрим слева → прозрачный к спирали справа: держит читаемость текста */
 .method-hero-scrim {
@@ -17416,33 +17855,55 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   margin-top: clamp(6px, 0.9vw, 10px);
 }
 
+/* Кнопки — макет 201:1853 / 201:1855: тёмная 295×51 с рамкой акцента и
+   прозрачная с кремовой рамкой, зазор 12; под ними подпись автора */
+.method-hero-actions {
+  margin-top: clamp(32px, 3.26vw, 47px);
+  display: flex;
+  gap: 12.44px;
+  align-items: center;
+}
 .method-hero-btn {
-  margin-top: clamp(32px, 3.6vw, 50px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(13px, 1.2vw, 17px) clamp(26px, 2.4vw, 38px);
-  border: 0;
-  border-radius: 999px;
+  box-sizing: border-box;
+  min-width: min(20.49vw, 295px);
+  height: min(3.542vw, 51px);
+  padding: 0 20px;
+  border: 1px solid #de8b23;
+  border-radius: 10px;
   cursor: pointer;
   text-decoration: none;
   font-family: var(--font-body);
-  font-weight: 500;
-  font-size: clamp(14px, 1.15vw, 16px);
-  letter-spacing: 0.03em;
-  color: #fdf6ec;
-  background: linear-gradient(135deg, #e8ac66 0%, #d07f38 100%);
-  box-shadow:
-    0 12px 28px rgba(120, 70, 20, 0.34),
-    inset 0 1px 0 rgba(255, 240, 215, 0.4);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+  font-weight: 400;
+  font-size: clamp(13px, 1.111vw, 16px);
+  color: #fff5ef;
+  background: #332000;
+  white-space: nowrap;
+  transition: transform 0.22s ease, background 0.22s ease;
 }
 .method-hero-btn:hover {
-  filter: brightness(1.05);
+  background: #4a2e00;
   transform: translateY(-1px);
-  box-shadow:
-    0 16px 34px rgba(120, 70, 20, 0.4),
-    inset 0 1px 0 rgba(255, 240, 215, 0.5);
+}
+.method-hero-btn--ghost {
+  min-width: 0;
+  padding: 0 min(2.133vw, 30.72px);
+  border-color: #fff5ef;
+  background: transparent;
+  font-weight: 500;
+  font-size: clamp(12px, 1.022vw, 14.72px);
+  letter-spacing: 0.03em;
+  box-shadow: 0 12px 28px rgba(120, 70, 20, 0.34);
+}
+.method-hero-btn--ghost:hover { background: rgba(255, 245, 239, 0.08); }
+.method-hero-author {
+  margin: clamp(14px, 1.56vw, 22.5px) 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(12px, 1.111vw, 16px);
+  color: rgba(255, 245, 239, 0.65);
+  white-space: nowrap;
 }
 .method-hero-btn:active { transform: translateY(0); }
 .method-hero-btn:focus-visible { outline: 2px solid #e8ac66; outline-offset: 3px; }
@@ -17453,9 +17914,12 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 /* ── Мобильная версия хиро (375×667): фон method-hero-mobile.png (спираль,
    иконки-цепочка и кнопка запечены). Текст — абсолютный оверлей в % от секции.
    Десктоп-хиро полностью скрыт. ── */
+/* Мобильный первый экран — макет 201:2419 (375×779, правка 03.11.2026):
+   чистый кадр спирали, шаги 2×2 иконками, две кнопки и подпись автора.
+   Координаты в % от 779 по вертикали и в vw по горизонтали. */
 @media (max-width: 767px) and (min-height: 460px) {
   .method-hero {
-    aspect-ratio: 375 / 667;
+    aspect-ratio: 375 / 779;
     min-height: 0;
     display: block;
     overflow: hidden;
@@ -17469,22 +17933,34 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   .mh-bg img { object-fit: cover; }
   .method-hero-m > :not(.mh-bg) { position: absolute; z-index: 2; }
   .mh-btn { pointer-events: auto; }
+  /* Слои затемнения: слева под текстом (размытый градиент) и полоса под кнопками */
+  .mh-shade {
+    inset: 0; z-index: 1 !important; pointer-events: none; overflow: hidden;
+    background: linear-gradient(180deg, rgba(13, 8, 5, 0) 61.6%, rgba(13, 8, 5, 0.65) 75%, rgba(13, 8, 5, 0.6) 88.5%, rgba(13, 8, 5, 0) 100%);
+  }
+  /* Затемнение под текстом — слой 201:2422: y 150, высота 420, blur 30.
+     ⚠️ Отдельным слоем, а не вторым фоном: `background-position: 0 19.3%`
+     считается от (секция − слой), и полоса вставала на 69…489 с резким
+     нижним краем поперёк шагов (исправлено 10.11.2026). */
+  .mh-shade::before {
+    content: ''; position: absolute; left: 0; right: 0;
+    top: 19.255%; height: 53.915%;                         /* 150 · 420 / 779 */
+    background: linear-gradient(90deg, rgba(8, 5, 3, 0.75) 0%, rgba(8, 5, 3, 0.45) 55%, rgba(8, 5, 3, 0) 85%);
+    filter: blur(8vw);                                     /* 30 */
+  }
 
   .mh-overline {
-    top: 10.5%; left: 9.3%; margin: 0;
-    font-family: var(--font-body); font-weight: 600;
-    font-size: 11px; letter-spacing: 0.24em; color: #d08a3a;
+    top: 8.99%; left: 9.3%; margin: 0;
+    font-family: var(--font-body); font-weight: 600; line-height: 1.5;
+    font-size: 2.9333vw; letter-spacing: 0.24em; color: #d08a3a;
   }
   .mh-title {
-    top: 14%; left: 9.3%; width: 82%; margin: 0;
+    top: 11.99%; left: 9.3%; width: 82%; margin: 0;
     font-family: var(--font-heading); font-weight: 500;
-    font-size: 36px; line-height: 1.1; color: #f2ede4;   /* было 46 — эталон моб. заголовков 28–36 */
+    font-size: 9.6vw; line-height: 1.1; color: #f2ede4;
   }
   .mh-title span { display: block; }
-
-  .mh-rule {
-    top: 27%; left: 9.3%; width: 62px; height: 8px;
-  }
+  .mh-rule { top: 23.12%; left: 9.3%; width: 16.5333vw; height: 8px; }
   .mh-rule::before {
     content: ''; position: absolute; left: 0; top: 50%;
     width: 8px; height: 8px; transform: translateY(-50%) rotate(45deg);
@@ -17494,33 +17970,46 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
     content: ''; position: absolute; left: 14px; right: 0; top: 50%;
     height: 1px; transform: translateY(-50%); background: #c89b62;
   }
-
   .mh-sub {
-    top: 30.5%; left: 9.3%; right: 40%; margin: 0;
+    top: 26.11%; left: 9.3%; width: 50.9333vw; margin: 0;
     font-family: var(--font-body); font-weight: 400; line-height: 1.45;
-    font-size: 16px; color: #f2ede4;
+    font-size: 4.2667vw; color: #f2ede4;
   }
   .mh-body {
-    top: 50.5%; left: 9.3%; right: 39%; margin: 0;
-    font-family: var(--font-body); font-weight: 400; line-height: 1.5;
-    font-size: 14px; color: #b6b0a6;
+    top: 43.24%; left: 9.3%; width: 51.7333vw; margin: 0;
+    font-family: var(--font-body); font-weight: 400; line-height: 1.3125;
+    font-size: 4.2667vw; color: #d8d2c8;
   }
-
-  /* Подписи шагов — под запечёнными иконками (x-центры из фона) */
-  .mh-steps { top: 80.5%; left: 0; right: 0; height: 0; }
-  .mh-steps span {
-    position: absolute; transform: translateX(-50%);
-    font-family: var(--font-body); font-weight: 400; font-size: 11px;
+  /* Шаги 2×2 — макет 201:2447 (сверка 10.11.2026): иконки 28, подпись 11 под
+     ними (+7.5). Левая колонка выключена влево (иконка 38.9, подпись 35),
+     правая — по центру иконки 139.5…167.7 (подписи 132 и 123). Ряды 438 и 495. */
+  .mh-steps {
+    top: 56.23%; left: 9.3%;
+    display: grid; grid-template-columns: 23.4933vw 16.3467vw; row-gap: 1.28vw;   /* 35…123 · 123…184.3 · 4.8 */
+  }
+  .mh-step { display: flex; flex-direction: column; align-items: flex-start; gap: 2vw; color: #c9a96e; }
+  .mh-step:nth-child(even) { align-items: center; }
+  .mh-step svg { width: 7.5vw; height: 7.5vw; margin-left: 1.0667vw; }
+  .mh-step:nth-child(even) svg { margin-left: 0; }
+  .mh-step span {
+    font-family: var(--font-body); font-weight: 400; font-size: 2.9333vw; line-height: 1.5;
     color: #d8d2c8; white-space: nowrap;
   }
-
-  /* Текст кнопки — поверх запечённой оранжевой кнопки */
+  /* Кнопки 315×51 — y 586 и 649 (макет 201:2430/2432, сверка 10.11.2026) */
   .mh-btn {
-    top: 85.5%; height: 8.4%; left: 17.6%; right: 19.2%;
+    top: 75.225%; left: 8%; width: 84%; height: 6.547%;
+    box-sizing: border-box;
     display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-body); font-weight: 600; font-size: 16px;
-    color: #fff5ec; text-decoration: none;
-    border-radius: 999px;
+    border: 1px solid #de8b23; border-radius: 2.6667vw; background: #332000;
+    font-family: var(--font-body); font-weight: 400; font-size: 4.2667vw;
+    color: #fff5ef; text-decoration: none;
+  }
+  .mh-btn--ghost { top: 83.312%; border-color: #fff5ef; background: transparent; }
+  .mh-author {
+    top: 94.352%; left: 8%; width: 84%; margin: 0;   /* 735 */
+    text-align: center; white-space: pre-line;
+    font-family: var(--font-body); font-size: 4vw; line-height: 1.0008;   /* 15/15 */
+    color: rgba(255, 245, 239, 0.65);
   }
 }
 
@@ -17569,27 +18058,56 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 }
 .method-m2-lead b { font-weight: 600; color: #2c2213; }
 
-/* Реальный плеер — точно на запечённом месте */
+/* Панель и иконки — живые элементы макета 201:1861…1872 (раньше были в кадре) */
+.method-m2-panel {
+  position: absolute;
+  z-index: 1;
+  left: 16.875%;          /* 243/1440 */
+  top: 7.75%;             /* 62/800 */
+  width: 66.25%;          /* 954/1440 */
+  height: 85.5%;          /* 684/800 */
+  box-sizing: border-box;
+  background: rgba(244, 232, 218, 0.94);
+  border: 1px solid rgba(200, 155, 98, 0.55);
+  border-radius: min(1.25vw, 18px);
+  box-shadow: 0 14px 40px rgba(120, 80, 40, 0.16);
+}
+.method-m2-ic { position: absolute; z-index: 2; display: block; height: auto; pointer-events: none; }
+.method-m2-ic--crystal { left: 20.625%; top: 12.75%; width: 4.306%; }   /* 297,102 · 62 */
+.method-m2-ic--rings   { left: 20.625%; top: 81%;    width: 4.306%; }   /* 297,648 · 62 */
+.method-m2-ic--spark   { left: 51.04%;  top: 81%;    width: 2.917%; }   /* 735,648 · 42 */
+.method-m2-divider {
+  position: absolute;
+  z-index: 2;
+  left: 49.93%;           /* 719/1440 */
+  top: 78.75%;            /* 630/800 */
+  width: 1px;
+  height: 11.25%;         /* 90/800 */
+  background: rgba(200, 155, 98, 0.5);
+}
+
+/* Плеер — макет 201:1862: 832×371 в (304, 235), скругление 12 */
 .method-m2-player {
   position: absolute;
-  top: 29.1%;
-  left: 21.2%;
-  width: 57.3%;
-  height: 46.9%;
+  top: 29.375%;
+  left: 21.11%;
+  width: 57.78%;
+  height: 46.375%;
   z-index: 3;
-  border-radius: 0.7vw;
+  border-radius: min(0.833vw, 12px);
   overflow: hidden;
-  box-shadow: 0 1.4vw 3vw rgba(60, 40, 15, 0.18);
+  background: #14100c;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
 }
-/* Превью (постер) плеера чуть опущено вниз — бокс шире 16:9 и при cover
-   срезал верхний текст «МЕТОД». Сдвиг только для этого плеера; сам плеер
-   не двигается, глобальный .lyt не затрагивается. */
-.method-m2-player .lyt__poster { object-position: center 22%; }
+/* Постер — свой тёмный кадр; ▶ — тёмный круг с рамкой акцента (201:1864) */
+.method-m2-player .lyt__btn--brand::before { display: none; }
+.method-m2-player .lyt__brand-play { left: 44.95%; top: 38.54%; width: 10.1%; z-index: 2; }
+.method-m2-player .lyt__brand-play circle { fill: #332000; fill-opacity: 0.85; stroke: #de8b23; stroke-width: 1.5; }
 
 /* Нижние подписи (справа от запечённых иконок) */
 .method-m2-note {
   position: absolute;
-  top: 80%;
+  top: 81%;               /* 648/800 */
   width: 22.5%;
   margin: 0;
   font-family: var(--font-body);
@@ -17599,7 +18117,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   color: #4b4033;
 }
 .method-m2-note--left  { left: 26.5%; }
-.method-m2-note--right { left: 58.3%; }
+.method-m2-note--right { left: 55.8%; }   /* 803.52/1440 */
 
 /* ── Мобильная версия: фон БЕЗ содержимого (рамка-карточка + свет из окна),
    весь контент рисуем в HTML/CSS в потоке → секция тянется под текст 15px.
@@ -17609,7 +18127,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 
 @media (max-width: 767px) and (min-height: 460px) {
   .method-m2 {
-    aspect-ratio: 918 / 1714;
+    aspect-ratio: 375 / 700;            /* макет 201:2464 */
     /* «Стена» = длинный тёплый градиент: сверху = тёплый янтарно-песочный тон
        (подхватывает закат hero), затем мягко и долго светлеет к крему. Снизу =
        ТОЧНЫЙ тон верхней кромки картинки блока 3 (rgb 247,229,216) — без линии. */
@@ -17625,7 +18143,10 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   .method-m2::after,
   .method-m2::before { display: none; }  /* блендинг делает сам фон-градиент */
   .method-m2-bg,
-  .method-m2-inner { display: none; }
+  .method-m2-inner,
+  .method-m2-panel,
+  .method-m2-ic,
+  .method-m2-divider { display: none; }
 
   /* Стык hero → блок 2: низ hero сводим к верхнему тону «стены» (rgb 187,154,130).
      Держим ниже кнопки (height 6% = старт с 94%). z-index:3 — над мобильным hero. */
@@ -17636,78 +18157,64 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
       rgba(196, 157, 119, 1) 100%);   /* тёплый тон = верх «стены» блока 2 */
   }
 
-  /* КАРТОЧКА — реальный скруглённый элемент, «висит» на стене с тенью по дуге. */
+  /* ── Мобилка — макет 201:2464 (375×700, сверка 10.11.2026). Все размеры
+     в vw от 375: секция с фиксированной пропорцией, и вертикаль масштабируется
+     вместе с шириной. Обёртка — на всю секцию: фон неба (201:2465) + карточка. */
   .method-m2-m {
-    display: block; position: absolute;
-    top: 5.5%; bottom: 5.5%; left: 5%; right: 5%; z-index: 2;   /* больше «стены» над карточкой → длиннее мягкий переход */
-    border-radius: 26px;
-    border: 1.5px solid rgba(190, 141, 98, 0.8);
-    overflow: hidden;
-    background: #f6ecdc;
-    box-shadow: 0 26px 44px -14px rgba(48, 30, 14, 0.42);
+    display: block; position: absolute; inset: 0; z-index: 2;
   }
-  .m2m-bg { position: absolute; inset: 0; z-index: 0; }
+  .m2m-bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; }
   .m2m-bg img { object-fit: cover; }
-
-  /* Контент — по центру внутри рамки */
-  /* Раскладка: свободное место делится авто-марджинами поровну — НАД шапкой
-     и между плеером и подписями. Шапка прижата к видео (маленький зазор),
-     подписи — у низа рамки. Снизу пусто не остаётся. */
-  .m2m-inner {
-    position: absolute; inset: 0; z-index: 2;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: flex-start;
-    text-align: center; padding: 7% 8.5%;
+  /* Карточка 201:2467: 18.75, 58.5 · 337.5×623, радиус 18 */
+  .m2m-card {
+    position: absolute; z-index: 1;
+    left: 5vw; top: 15.6vw; width: 90vw; min-height: 166.175vw;
+    box-sizing: border-box; padding: 6.2613vw 0 4vw;           /* 23.48 */
+    background: rgba(244, 232, 218, 0.94);
+    border-radius: 4.8vw;
+    /* рамка — inset-тенью: в Figma координаты детей от внешнего края, обычный
+       border сдвигал бы всё содержимое на 1px */
+    box-shadow: inset 0 0 0 1px rgba(200, 155, 98, 0.55), 0 0.5333vw 2.6667vw rgba(60, 30, 10, 0.12);
+    overflow: hidden;
   }
-  .m2m-head {
-    display: flex; flex-direction: column; align-items: center; width: 100%;
-    margin-top: auto; margin-bottom: 24px;   /* авто сверху = место над заголовком; 24px = зазор до видео */
-  }
+  /* Заголовок 201:2471 — по центру блока 25.25…304.25, Cormorant 600 22/25.3 */
   .m2m-title {
-    margin: 0 0 12px; font-family: var(--font-heading); font-weight: 600;
-    font-size: 22px; line-height: 1.15; color: #2c2213;
+    margin: 0 0 3.3867vw 6.7333vw; width: 74.4vw;               /* до абзаца 61.48 */
+    text-align: center;
+    font-family: var(--font-heading); font-weight: 600;
+    font-size: 5.8667vw; line-height: 6.7467vw; color: #2c2213;
   }
+  /* Абзац 201:2472 — x 57.25, ширина 237, 16/22.5 */
   .m2m-lead {
-    margin: 0; width: 85%;
+    margin: 0 0 0 15.2667vw; width: 63.2vw;
     font-family: var(--font-body); font-weight: 400;
-    font-size: 15px; line-height: 1.5; color: #4b4033;
+    font-size: 4.2667vw; line-height: 6vw; color: #4b4033;
   }
-
-  /* Плеер — немного уже внутренней рамки; 16:9, превью-постер виден полностью */
+  /* Постер 201:2473 — x 42.45, y 265.48, 250.61×140.95, радиус 12 */
   .m2m-player {
-    width: 90%; aspect-ratio: 16 / 9;
-    border-radius: 8px; overflow: hidden;
-    box-shadow: 0 10px 24px rgba(60, 40, 15, 0.16);
-    margin: 0; flex: 0 0 auto;
+    margin: 6.4vw 0 0 11.32vw;                                  /* 24 от абзаца */
+    width: 66.8293vw; height: 37.5875vw;
+    border-radius: 3.2vw; overflow: hidden;
+    box-shadow: 0 2.6667vw 6.4vw rgba(60, 40, 15, 0.16);
   }
-
-  .m2m-notes {
-    width: 100%; display: flex; flex-direction: column;
-    /* Подписи подняты на пол-зазора вверх: фикс. отступ до видео + авто снизу
-       (остаток делится с авто над шапкой). */
-    margin-top: 32px; margin-bottom: auto;
-  }
-  /* Подписи: иконка слева + текст справа */
-  .m2m-note {
-    display: flex; align-items: center; gap: 14px;
-    width: 100%; text-align: left;
-  }
-  .m2m-nic { flex: 0 0 auto; width: 40px; height: 40px; object-fit: contain; }
+  /* Пункты 201:2487 / 2494 — x 58.25, ширина 225, 16/20.1; иконок в макете нет */
   .m2m-ntx {
-    margin: 0; font-family: var(--font-body); font-weight: 400;
-    font-size: 15px; line-height: 1.34; color: #4b4033;
+    margin: 4vw 0 0 15.5333vw; width: 60vw;                    /* 15 от разделителя */
+    font-family: var(--font-body); font-weight: 400;
+    font-size: 4.2667vw; line-height: 5.36vw; color: #4b4033;
   }
-
-  /* Тонкий разделитель с ромбом (как в реф.) */
+  .m2m-ntx--1 { margin-top: 8.552vw; }                         /* 32 от постера */
+  /* Разделители 201:2489 / 2496 — ширина 228.34, ромб 6 по центру. По центру
+     карточки (54.58…282.92), а не на 83.31 из первой версии макета — просьба
+     заказчика 10.11.2026, в макете поправлено так же. */
   .m2m-div {
-    position: relative; width: 82%; height: 1px; margin: 15px 0;
-    align-self: center;
+    display: block; position: relative;
+    margin: 4.1867vw auto 0; width: 60.8907vw; height: 1px;
     background: rgba(200, 160, 90, 0.32);
   }
-  .m2m-notes .m2m-div:last-child { margin-bottom: 0; }
   .m2m-div::after {
     content: ''; position: absolute; left: 50%; top: 50%;
-    width: 6px; height: 6px; transform: translate(-50%, -50%) rotate(45deg);
+    width: 1.6vw; height: 1.6vw; transform: translate(-50%, -50%) rotate(45deg);
     background: #c89b62;
   }
 }
@@ -17722,7 +18229,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 .method-m3 {
   position: relative;
   width: 100%;
-  aspect-ratio: 1439 / 850;
+  aspect-ratio: 1440 / 851;
   overflow: hidden;
   background: #f3ead9;
 }
@@ -17730,34 +18237,43 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 .method-m3-bg img { object-fit: cover; }
 .method-m3-inner { position: absolute; inset: 0; z-index: 2; }
 
-/* Заголовок — над запечённым разделителем (диамант на линии, ~16.6%). */
+/* Макет 201:1951: заголовок Cormorant 46/64 с разрядкой 5.1 (строчными),
+   орнамент 180×12 под ним, колонка карточек 862 от (286, 169) с шагом 5 */
 .method-m3-title {
   position: absolute;
-  top: 5.6%;
+  top: 5.6%;                  /* 47.63/851 */
   left: 0;
   right: 0;
   margin: 0;
   text-align: center;
   font-family: var(--font-heading);
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: min(48px, 3.33vw);   /* было 40 — эталон секционных заголовков 44–52 */
+  letter-spacing: 0.111em;
+  font-size: min(3.2vw, 46.08px);
+  line-height: 1.3875;
   color: #000;
 }
-
-/* Текст принципа — справа от запечённой иконки/разделителя (x ≈ 27.9%). */
+.method-m3-ornament { position: absolute; left: 43.819%; top: 14.571%; width: 12.5%; height: auto; display: block; }
+.method-m3-list {
+  position: absolute; left: 19.861%; top: 19.859%; width: 59.861%;
+  margin: 0; padding: 0; list-style: none;
+  display: flex; flex-direction: column; gap: min(0.347vw, 5px);
+}
 .method-m3-item {
-  position: absolute;
-  left: 29.8%;
-  width: 49%;
-  margin: 0;
-  transform: translateY(-50%);
-  font-family: var(--font-body);
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 1.45;
-  color: #000;
+  display: flex; align-items: center; box-sizing: border-box;
+  min-height: min(5.694vw, 82px);
+  padding: min(0.972vw, 14px) min(1.944vw, 28px) min(0.972vw, 14px) min(2.431vw, 35px);
+  background: rgba(251, 244, 237, 0.94);
+  border: 1px solid #e8d7c3;
+  border-radius: min(0.694vw, 10px);
+  box-shadow: 0 4px 14px rgba(115, 77, 38, 0.1);
+}
+.method-m3-ic { flex: 0 0 auto; width: min(3.194vw, 46px); height: auto; margin: 0 min(0.208vw, 3px); display: block; }
+.method-m3-bar { flex: 0 0 1.5px; height: min(3.611vw, 52px); margin: 0 min(1.875vw, 27px) 0 min(0.972vw, 14px); background: rgba(200, 143, 63, 0.6); }
+.method-m3-text {
+  flex: 1; min-width: 0;
+  font-family: var(--font-body); font-weight: 400;
+  font-size: min(1.111vw, 16px); line-height: 1.45; color: #000;
 }
 
 /* ── Мобильная версия: фон БЕЗ рамок (только сцена + верхний разделитель);
@@ -18146,41 +18662,57 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 .method-m5 {
   position: relative;
   width: 100%;
-  aspect-ratio: 1672 / 941;
+  aspect-ratio: 1440 / 800;   /* макет 201:3057 */
   overflow: hidden;
   background: #efe6d5;
 }
+/* Кадр method-hyp-bg-v1: чистый фон макета + декор (ромбы, линии, маркеры
+   списка, пунктир снизу), нарисованный по координатам слоёв 201:3062…3093 */
 .method-m5-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .method-m5-bg img { object-fit: cover; }
-.method-m5-photo {
-  position: absolute; top: 0; right: 0; height: 90%; width: 46%; z-index: 1;
-  box-shadow: -6px 26px 50px -12px rgba(30, 22, 14, 0.42);
-}
+/* Скол «crack-1» — 600×300 от (−5, 500) */
+.method-m5-crack { position: absolute; left: -0.347%; top: 62.5%; width: 41.667%; height: 37.5%; z-index: 1; pointer-events: none; }
+/* Фото — 533×800 от x 907, во всю высоту */
+.method-m5-photo { position: absolute; top: 0; left: 62.986%; width: 37.014%; height: 100%; z-index: 1; }
 .method-m5-inner { position: absolute; inset: 0; z-index: 2; }
-.method-m5-inner .m4-hl { color: #b6772e; }
+.method-m5-inner .m4-hl { color: #9e5720; font-weight: 600; font-size: min(1.667vw, 24px); }
 
 .method-m5-overline {
-  position: absolute; top: 12.8%; left: 18.6%; margin: 0;
+  position: absolute; top: 11.25%; left: 21.944%; margin: 0;
   font-family: var(--font-body); font-weight: 600;
   text-transform: uppercase; letter-spacing: 0.16em;
-  font-size: min(13px, 0.9vw); color: #b6772e;
+  font-size: min(0.903vw, 13px); color: #a46331;
 }
 .method-m5-main {
-  position: absolute; top: 17.5%; left: 18.6%; width: 34%; margin: 0;
-  font-family: var(--font-body); font-weight: 500; line-height: 1.7;
-  font-size: min(20px, 1.39vw); color: #241c12;   /* было 24 — максимум текст-акцентов главной 20 */
+  position: absolute; top: 18.75%; left: 21.875%; margin: 0; white-space: nowrap;
+  font-family: var(--font-body); font-weight: 500; line-height: 1.636;   /* 36/22 */
+  font-size: min(1.528vw, 22px); color: #2e2a26;
 }
 .method-m5-intro {
-  position: absolute; top: 41%; left: 18.6%; width: 28%; margin: 0;
-  font-family: var(--font-body); font-weight: 400; line-height: 1.5;
-  font-size: min(15px, 1.05vw); color: #3a3226;
+  position: absolute; top: 43%; left: 21.875%; margin: 0; white-space: nowrap;
+  font-family: var(--font-body); font-weight: 500; line-height: 1.625;   /* 26/16 */
+  font-size: min(1.111vw, 16px); color: #3a342f;
 }
 .method-m5-item {
-  position: absolute; left: 21.1%;
+  position: absolute; left: 23.958%;   /* 345/1440 */
   transform: translateY(-50%);
-  font-family: var(--font-body); font-weight: 400;
-  font-size: min(16px, 1.1vw); color: #241c12; white-space: nowrap;
+  font-family: var(--font-body); font-weight: 500; line-height: 1.5;
+  font-size: min(1.111vw, 16px); color: #342d27; white-space: nowrap;
 }
+/* «О Мастере» — 295×51 в (316, 698) */
+.method-m5-btn {
+  position: absolute;
+  left: 21.944%; top: 87.25%;
+  width: 20.486%; height: 6.375%;
+  box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid #de8b23; border-radius: 10px;
+  background: #332000;
+  font-family: var(--font-body); font-size: min(1.111vw, 16px);
+  color: #fff5ef; text-decoration: none; white-space: nowrap;
+  transition: background 0.3s;
+}
+.method-m5-btn:hover { background: #4a2e00; }
 .method-m5-m { display: none; }
 
 /* ── Мобильная версия блока 5 (375×801) ──
@@ -18197,6 +18729,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   /* Десктопные слои и старый фолбэк — прячем. */
   .method-m5-bg,
   .method-m5-photo,
+  .method-m5-crack,
   .method-m5-inner { display: none; }
 
   .method-m5-m {
@@ -18246,44 +18779,81 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 .method-m6 {
   position: relative;
   width: 100%;
-  aspect-ratio: 1440 / 800;
+  aspect-ratio: 1440 / 900;   /* макет 201:2280 */
   overflow: hidden;
-  background: #1d1d1f;
+  background: #e7d4cc;
 }
 .method-m6-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .method-m6-bg img { object-fit: cover; }
+/* Скол «crack-2» — 600×900 от x −5, продолжает трещину из «Гипотезы» */
+.method-m6-crack { position: absolute; left: -0.347%; top: 0; width: 41.667%; height: 100%; z-index: 1; pointer-events: none; }
+/* Панель 416×620 от (278, 100) — полупрозрачная, с размытием под собой */
+.method-m6-panel {
+  position: absolute; z-index: 1;
+  left: 19.306%; top: 11.111%; width: 28.889%; height: 68.889%;
+  box-sizing: border-box;
+  background: rgba(255, 250, 245, 0.45);
+  border: 1px solid rgba(201, 165, 120, 0.8);
+  border-radius: min(0.833vw, 12px);
+  box-shadow: 0 8px 28px rgba(120, 80, 40, 0.12);
+  -webkit-backdrop-filter: blur(3px);
+          backdrop-filter: blur(3px);
+}
+.method-m6-deco { position: absolute; z-index: 1; display: block; pointer-events: none; }
+.method-m6-deco--divider { left: 22.5%; top: 67.5%; width: 22.292%; height: auto; }      /* 324,607.5 · 321×7 */
+.method-m6-deco--axis    { left: 49.965%; top: 11.111%; width: 1.667%; height: 68.889%; } /* 719.5,100 · 24×620 */
+.method-m6-deco--arrows  { left: 66.797%; top: 18%; width: 0.642%; height: 53.444%; z-index: 3; } /* 961.88,162 · 9×481 */
 .method-m6-inner { position: absolute; inset: 0; z-index: 2; }
-.method-m6-inner .m4-hl { color: #c8853f; }
+.method-m6-inner .m4-hl { color: #9e5720; }
 
 .method-m6-title {
-  position: absolute; top: 18.5%; left: 19%; margin: 0;
-  font-family: var(--font-heading); font-weight: 500;
-  font-size: min(40px, 2.78vw); color: #c8853f;
+  position: absolute; top: 16.444%; left: 22.888%; margin: 0;   /* 329.59,148 */
+  font-family: var(--font-heading); font-weight: 500; line-height: 1.5;
+  font-size: min(2.471vw, 35.584px); color: #9e5720;
 }
 .method-m6-main {
-  position: absolute; top: 27.5%; left: 19%; width: 24%; margin: 0;
-  /* Текст — Raleway, как на главной и в моб. версии (был Cormorant 21px). */
-  font-family: var(--font-body); font-weight: 400; line-height: 1.55;
-  font-size: min(17px, 1.18vw); color: #ffffff;
+  position: absolute; top: 24.444%; left: 22.888%; width: 24.028%; margin: 0;   /* 220 · w346 */
+  font-family: var(--font-body); font-weight: 500; line-height: 1.55;
+  font-size: min(1.111vw, 16px); color: #2e2a26;
 }
+/* Первая буква — заглавная: в переводе фраза идёт с маленькой (общий ключ с мобилкой) */
+.method-m6-main::first-letter { text-transform: uppercase; }
 .method-m6-sub {
-  position: absolute; top: 54%; left: 19%; width: 26.5%; margin: 0;
-  font-family: var(--font-body); font-weight: 400; line-height: 1.55;
-  font-size: min(17px, 1.18vw); color: #ffffff;
+  position: absolute; top: 38.667%; left: 22.888%; margin: 0; white-space: nowrap;   /* 348 */
+  font-family: var(--font-body); font-weight: 500; line-height: 1.463;
+  font-size: min(1.111vw, 16px); color: #3a342f;
 }
 .method-m6-bottom {
-  position: absolute; top: 80%; left: 19%; width: 26.5%; margin: 0;
-  font-family: var(--font-body); font-weight: 400; line-height: 1.55;
-  font-size: min(17px, 1.18vw); color: #ffffff;
+  position: absolute; top: 71.667%; left: 22.5%; margin: 0; white-space: nowrap;   /* 324,645 */
+  font-family: var(--font-body); font-weight: 500; line-height: 1.463;
+  font-size: min(1.111vw, 16px); color: #3a342f;
 }
-/* Подписи плашек — по центру плашки (лево 54.5% … право 83.8%). */
+/* Плиты 393×60 от x 770 — светлый градиент, золотая кромка, текст по центру */
 .method-m6-bar {
-  position: absolute; left: 54.5%; width: 29.3%;
+  position: absolute; left: 53.472%; width: 27.292%; height: 6.667%;
   transform: translateY(-50%);
+  box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
   text-align: center;
-  font-family: var(--font-body); font-weight: 500;
-  font-size: min(16px, 1.11vw); color: #2a2118;
+  background: linear-gradient(180deg, #fdf9f5, #f0e6dd);
+  border: 1px solid #c9a578;
+  border-radius: min(0.556vw, 8px);
+  box-shadow: 0 6px 16px rgba(110, 70, 35, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  font-family: var(--font-body); font-weight: 500; line-height: 1.33;
+  font-size: min(1.111vw, 16px); color: #2a2118;
 }
+/* «Обучение в Академии» — 295×51, top 788, по центру */
+.method-m6-btn {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  top: 87.556%; width: 20.486%; height: 5.667%;
+  box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid #de8b23; border-radius: 10px; background: #332000;
+  font-family: var(--font-body); font-size: min(1.111vw, 16px);
+  color: #fff5ef; text-decoration: none; white-space: nowrap;
+  transition: background 0.3s;
+}
+.method-m6-btn:hover { background: #4a2e00; }
 
 .method-m6-m { display: none; }
 
@@ -18298,6 +18868,9 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
     background: #1d1d1f;
   }
   .method-m6-bg,
+  .method-m6-crack,
+  .method-m6-panel,
+  .method-m6-deco,
   .method-m6-inner { display: none; }
 
   .method-m6-m { display: block; position: absolute; inset: 0; z-index: 2; }
@@ -18355,51 +18928,76 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 .method-m7-inner { position: absolute; inset: 0; z-index: 2; }
 .method-m7-inner .m4-hl { color: #c07a2e; }
 
-/* Левая колонка. Координаты сняты по референсу дизайнера (1440×810):
-   текст начинается на x=298 (20.7%), заголовок на y=138 (17%). */
+/* Карточка — макет 201:1883: 961 шириной от (241, 74), поля 64/56/64/72,
+   колонки с зазором 64; правая — 470, семь плашек с шагом 12.
+   Всё в min(vw, px): на 1440 — px макета, ниже — пропорционально. */
+.method-m7-card {
+  position: absolute;
+  left: 16.736%;                          /* 241/1440 */
+  top: 9.136%;                            /* 74/810 */
+  width: 66.736%;                         /* 961/1440 */
+  box-sizing: border-box;
+  display: flex;
+  gap: min(4.444vw, 64px);
+  align-items: center;
+  padding: min(4.444vw, 64px) min(3.889vw, 56px) min(4.444vw, 64px) min(5vw, 72px);
+  background: #e9d9c5;
+  border-radius: min(1.111vw, 16px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+.method-m7-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: min(1.944vw, 28px);
+}
 .method-m7-title {
-  position: absolute; top: 16.9%; left: 20.7%; width: 32%; margin: 0;
-  font-family: var(--font-heading); font-weight: 500; line-height: 1.16;
-  font-size: min(36px, 2.6vw); color: #241c12;
+  margin: 0;
+  font-family: var(--font-heading); font-weight: 500;
+  font-size: min(2.311vw, 33.28px); line-height: 1.16; color: #241c12;
 }
-/* Вторая строка «ДНК Реальности?» — крупнее (прежний кегль заголовка). */
-.method-m7-title .rich-lg { font-size: min(52px, 3.6vw); }
+/* Вторая строка «ДНК Реальности?» — 46.08/53.45 */
+.method-m7-title .rich-lg { font-size: min(3.2vw, 46.08px); line-height: 1.16; }
 .method-m7-p1 {
-  position: absolute; top: 32.5%; left: 20.7%; width: 25%; margin: 0;
+  margin: 0;
   font-family: var(--font-body); font-weight: 400; line-height: 1.72;
-  font-size: min(18px, 1.25vw); color: #3a3226;
+  font-size: min(1.111vw, 16px); color: #3a3226;
 }
-.method-m7-rule {
-  position: absolute; top: 61.5%; left: 20.7%; width: 24%; height: 1px;
-  background: rgba(120, 80, 30, 0.35);
-}
+.method-m7-rule { display: block; width: 100%; height: 1px; background: rgba(120, 80, 30, 0.35); }
 .method-m7-p2 {
-  position: absolute; top: 64%; left: 20.7%; width: 25%; margin: 0;
-  /* Текст-акцент — Raleway, как на главной (был сериф 20px). */
+  margin: 0;
   font-family: var(--font-body); font-weight: 500; line-height: 1.66;
-  font-size: min(17px, 1.18vw); color: #241c12;
+  font-size: min(1.049vw, 15.104px); color: #241c12;
 }
-
-/* Правая колонка — 7 строк внутри запечённых плашек (x 739–1175, ширина 436px).
-   Номера и вертикальный делитель теперь в HTML: в новом фоне плашки пустые. */
+.method-m7-list {
+  flex: 0 0 min(32.639vw, 470px);
+  margin: 0; padding: 0; list-style: none;
+  display: flex; flex-direction: column;
+  gap: min(0.833vw, 12px);
+}
 .method-m7-row {
-  position: absolute; left: 51.32%; right: 18.4%;
-  transform: translateY(-50%);
   display: flex; align-items: center;
+  gap: min(1.389vw, 20px);
+  padding: min(0.903vw, 13px) min(1.528vw, 22px);
+  background: #242625;
+  border: 1px solid rgba(226, 215, 197, 0.35);
+  border-radius: min(0.694vw, 10px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
 }
 .method-m7-num {
-  /* Номер занимает поле от левого края плашки до делителя (x 766–833 в референсе). */
-  flex: 0 0 auto; width: 15.37%; margin-left: 6.19%;
-  font-family: var(--font-heading); font-weight: 500;
-  font-size: min(40px, 2.78vw); line-height: 1; color: #d0762b;
+  flex: 0 0 auto;
+  font-family: var(--font-body); font-weight: 500;
+  font-size: min(2.222vw, 32px); line-height: normal; color: #d0762b;
 }
-/* Тонкая светлая линия между номером и подписью (x=833 в референсе). */
 .method-m7-bar {
-  flex: 1; padding-left: 6.19%;
-  border-left: 1px solid rgba(226, 214, 196, 0.55);
-  font-family: var(--font-body); font-weight: 400; line-height: 1.4;
-  font-size: min(18px, 1.25vw); color: #ece0cc;
+  flex: 1; min-width: 0;
+  font-family: var(--font-body); font-weight: 400; line-height: normal;
+  font-size: min(1.111vw, 16px); color: #ece0cc;
 }
+/* Ручные переносы из перевода в плашках не нужны — ширина своя */
+.method-m7-bar br { display: none; }
+.method-m7-bar > span:not(:last-child)::after { content: ' '; }   /* пробел на месте переноса */
 
 /* ── Мобильная версия (375×666): запечённый фон-манускрипт + оверлей ── */
 .method-m7-m { display: none; }
@@ -18498,7 +19096,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 .method-m8 {
   position: relative;
   width: 100%;
-  aspect-ratio: 1440 / 800;
+  aspect-ratio: 1440 / 832;   /* макет 201:1911 */
   overflow: hidden;
   background: #26262a;
 }
@@ -18506,37 +19104,86 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 .method-m8-bg img { object-fit: cover; }
 .method-m8-inner { position: absolute; inset: 0; z-index: 2; }
 
+/* Карточка — 954 шириной от (249, 48), поля 56/64; внутри — заголовок,
+   подзаголовок и две колонки по 4 плашки (зазор колонок 26, плашек 14) */
+.method-m8-card {
+  position: absolute;
+  left: 17.292%;              /* 249/1440 */
+  top: 5.769%;                /* 48/832 */
+  width: 66.25%;              /* 954/1440 */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: min(3.889vw, 56px) min(4.444vw, 64px);
+  background: #e9d9c5;
+  border-radius: min(1.111vw, 16px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
 .method-m8-title {
-  position: absolute; top: 9%; left: 0; right: 0; margin: 0;
+  margin: 0;
   text-align: center;
-  font-family: var(--font-heading); font-weight: 500;
-  font-size: min(44px, 3.06vw); color: #f2ede4;   /* было 42 — эталон 44–52 */
+  font-family: var(--font-heading); font-weight: 500; line-height: normal;
+  font-size: min(3.2vw, 46.08px); color: #241c12;
 }
 .method-m8-sub {
-  position: absolute; top: 18.5%; left: 0; right: 0; margin: 0;
+  margin: min(0.833vw, 12px) 0 0;
   text-align: center;
-  font-family: var(--font-body); font-weight: 400; line-height: 1.5;
-  font-size: min(18px, 1.25vw); color: #c2bcb2;
+  font-family: var(--font-body); font-weight: 400; line-height: normal;
+  font-size: min(1.111vw, 16px); color: #3a3226;
 }
-
-/* Шапки колонок */
+.method-m8-cols {
+  width: 100%;
+  margin-top: min(2.778vw, 40px);
+  display: flex;
+  gap: min(1.806vw, 26px);
+}
+.method-m8-colwrap { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: min(0.972vw, 14px); }
 .method-m8-col {
-  position: absolute; top: 34.3%; transform: translateY(-50%);
-  font-family: var(--font-heading); font-weight: 500;
-  font-size: min(26px, 1.8vw);
+  margin-bottom: min(0.139vw, 2px);
+  font-family: var(--font-body); font-weight: 500; line-height: normal;
+  font-size: min(1.528vw, 22px); color: #3a3226;
 }
-.method-m8-col1 { left: 15%; color: #e9e3d9; }
-.method-m8-col2 { left: 51.4%; color: #d08a3a; }
-
-/* Подписи строк — справа от запечённого «NN •». */
+.method-m8-colwrap--2 .method-m8-col { color: #d0762b; }
+.method-m8-row {
+  display: flex; align-items: center;
+  gap: min(1.389vw, 20px);
+  padding: min(0.972vw, 14px) min(1.528vw, 22px);
+  background: #242625;
+  border: 1px solid rgba(226, 215, 197, 0.35);
+  border-radius: min(0.694vw, 10px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+.method-m8-num {
+  flex: 0 0 auto;
+  font-family: var(--font-body); font-weight: 500; line-height: normal;
+  font-size: min(2.222vw, 32px); color: #d0762b;
+}
 .method-m8-item {
-  position: absolute; transform: translateY(-50%);
-  width: 26.5%;
-  font-family: var(--font-body); font-weight: 400; line-height: 1.3;
-  font-size: min(18px, 1.25vw); color: #cbc5bc;
+  flex: 1; min-width: 0;
+  font-family: var(--font-body); font-weight: 400; line-height: normal;
+  font-size: min(1.111vw, 16px); color: #ece0cc;
 }
-.method-m8-item--l { left: 22.5%; }
-.method-m8-item--r { left: 58.7%; }
+/* «Обучение методу» — макет 201:1949: 295×51, top 700, по центру */
+.method-m8-btn {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 84.13%;                /* 700/832 */
+  width: 20.49%;              /* 295/1440 */
+  height: 6.13%;              /* 51/832 */
+  box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid #de8b23;
+  border-radius: 10px;
+  background: #332000;
+  font-family: var(--font-body); font-size: min(1.111vw, 16px);
+  color: #fff5ef;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.3s;
+}
+.method-m8-btn:hover { background: #4a2e00; }
 
 .method-m8-m { display: none; }
 
@@ -18664,7 +19311,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 .method-m9 {
   position: relative;
   width: 100%;
-  aspect-ratio: 1440 / 700;
+  aspect-ratio: 1440 / 747;   /* макет 201:2135 */
   overflow: hidden;
   background: #efe5da;
 }
@@ -18672,17 +19319,17 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 .method-m9-bg img { object-fit: cover; }
 .method-m9-inner { position: absolute; inset: 0; z-index: 2; }
 
-/* Координаты сняты по референсу дизайнера (1440×700): текст слева на x=249
-   (17.3%), заголовок y=166 (23.7%), делитель y=327, абзацы 379 и 468. */
+/* Текст от x 286: заголовок y 86 (46/56), ромб-делитель y 251,
+   абзацы 282 и 446 (16/27.5, ширина 390 и 312), кнопки y 606 */
 .method-m9-title {
-  position: absolute; top: 22.6%; left: 17.3%; margin: 0;
-  font-family: var(--font-heading); font-weight: 500;
-  font-size: min(52px, 3.6vw);   /* было 56 — эталон 44–52 */ line-height: 1.22; color: #2a2926;
+  position: absolute; top: 11.538%; left: 19.869%; margin: 0;
+  font-family: var(--font-heading); font-weight: 500; white-space: nowrap;
+  font-size: min(3.2vw, 46.08px); line-height: 1.22; color: #2a2926;
 }
-/* золотой делитель: ромб + тонкая линия */
+/* золотой делитель: ромб + тонкая линия (112 шириной) */
 .method-m9-rule {
-  position: absolute; top: 46.7%; left: 17.3%; transform: translateY(-50%);
-  width: 7.8%; height: 8px;
+  position: absolute; top: 34.1%; left: 19.88%;
+  width: 7.778%; height: 8px;
 }
 .method-m9-rule::before {
   content: ''; position: absolute; left: 0; top: 50%;
@@ -18696,12 +19343,34 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 }
 .method-m9-p1,
 .method-m9-p2 {
-  position: absolute; left: 17.3%; margin: 0; width: 30%;
+  position: absolute; left: 19.861%; margin: 0;
   font-family: var(--font-body); font-weight: 400; line-height: 1.72;
-  font-size: min(18px, 1.25vw); color: #6f6b74;
+  font-size: min(1.111vw, 16px); color: #4a3828;
 }
-.method-m9-p1 { top: 50.5%; }
-.method-m9-p2 { top: 74%; }
+.method-m9-p1 { top: 37.751%; width: 27.083%; }   /* 282 · w390 */
+.method-m9-p2 { top: 59.705%; width: 21.667%; }   /* 446 · w312 */
+.method-m9-p1 br, .method-m9-p2 br { display: none; }
+.method-m9-p1 > span:not(:last-child)::after,
+.method-m9-p2 > span:not(:last-child)::after { content: ' '; }
+.method-m9-btn {
+  position: absolute; top: 81.124%; left: 19.861%;   /* 606 */
+  height: 6.827%; min-width: 20.486%;                  /* 51 · 295 */
+  box-sizing: border-box; padding: 0 min(2.133vw, 30.72px);
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid #de8b23; border-radius: 10px; background: #332000;
+  font-family: var(--font-body); font-size: min(1.111vw, 16px);
+  color: #fff5ef; text-decoration: none; white-space: nowrap;
+  transition: background 0.3s;
+}
+.method-m9-btn:hover { background: #4a2e00; }
+.method-m9-btn--ghost {
+  left: 41.944%;                                       /* 604 */
+  min-width: 0;
+  border-color: rgba(52, 33, 0, 0.92); background: transparent;
+  color: #000;
+  box-shadow: 0 12px 28px rgba(120, 70, 20, 0.34);
+}
+.method-m9-btn--ghost:hover { background: rgba(255, 255, 255, 0.35); }
 
 .method-m9-m { display: none; }
 
@@ -18752,46 +19421,70 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 .method-m10 {
   position: relative;
   width: 100%;
-  aspect-ratio: 1440 / 700;
+  aspect-ratio: 1440 / 780;   /* макет 201:2155 */
   overflow: hidden;
   background: #26262a;
 }
 .method-m10-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .method-m10-bg img { object-fit: cover; }
 .method-m10-inner { position: absolute; inset: 0; z-index: 2; }
+.method-m10-deco { position: absolute; z-index: 1; display: block; pointer-events: none; }
+.method-m10-deco--links      { left: 33.646%; top: 31.859%; width: 32.708%; height: 25.513%; }   /* связи 447×175 c полями svg */
+.method-m10-deco--rule-top   { left: 37.5%;   top: 19.872%; width: 25%;     height: 3.846%; }    /* 540,167 · 360 */
+.method-m10-deco--rule-bottom{ left: 34.028%; top: 87.692%; width: 31.944%; height: 3.846%; }    /* 490,696 · 460 */
 
 .method-m10-title {
-  position: absolute; top: 6.5%; left: 0; right: 0; margin: 0;
+  position: absolute; top: 10.962%; left: 0; right: 0; margin: 0;
   text-align: center;
-  font-family: var(--font-heading); font-weight: 500;
-  font-size: min(44px, 3.06vw);   /* ровно 44 на 1440 — эталон 44–52 */ color: #f2ede4;
+  font-family: var(--font-heading); font-weight: 500; line-height: 1.275;
+  font-size: min(3.2vw, 46.08px); color: #2a2926;
 }
-/* центральная карточка «Метод ДНК Реальности» — подпись под запечённой иконкой */
-.method-m10-center {
-  position: absolute; top: 41.4%; left: 50.2%; transform: translate(-50%, -50%);
-  text-align: center; width: 20%;
-  font-family: var(--font-body); font-weight: 600;
-  font-size: min(20px, 1.4vw); color: #2a2926;
+/* Карточки — тёмный градиент, кромка, тень; иконка в медном кольце 44 */
+.method-m10-card, .method-m10-center {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex; align-items: center;
+  background: linear-gradient(180deg, rgba(36, 33, 30, 0.92), rgba(22, 20, 18, 0.95));
+  border: 1px solid rgba(110, 88, 70, 0.9);
+  border-radius: min(0.833vw, 12px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 200, 150, 0.08);
+  color: #dcd5ca;
+  text-decoration: none;
 }
-/* подписи карточек — справа от запечённой иконки, тёмный текст на кремовой плашке */
 .method-m10-card {
-  position: absolute; transform: translateY(-50%);
-  font-family: var(--font-body); font-weight: 400; line-height: 1.25;
-  font-size: min(15px, 1.05vw); color: #2f2d2a;
-  overflow-wrap: break-word;
+  width: 15.278%; height: 11.026%;               /* 220×86 */
+  gap: min(1.25vw, 18px);
+  padding: 0 min(1.25vw, 18px);
+  font-family: var(--font-body); font-weight: 400; line-height: 1.12;
+  font-size: min(1.042vw, 15px);
+  transition: border-color 0.3s, transform 0.3s;
 }
-.method-m10-c1 { top: 32.6%; left: 25.2%; width: 9.3%; }
-.method-m10-c2 { top: 50.3%; left: 25.2%; width: 9.3%; }
-.method-m10-c3 { top: 62.6%; left: 48.2%; width: 9%; }
-.method-m10-c4 { top: 32.6%; left: 71%; width: 9%; }
-.method-m10-c5 { top: 50.3%; left: 71%; width: 9%; }
-/* сноска снизу по центру */
+.method-m10-card:hover { border-color: #ce6e2e; transform: translateY(-1px); }
+.method-m10-ic {
+  position: relative; flex: 0 0 auto;
+  width: min(3.056vw, 44px); aspect-ratio: 1;
+  background: url('/images/icons/method/gde-ring.svg') center / 100% 100% no-repeat;
+  display: flex; align-items: center; justify-content: center;
+}
+.method-m10-ic img { width: 40%; height: auto; display: block; }
+.method-m10-c1 { left: 19.444%; top: 28.333%; }              /* 280,221 */
+.method-m10-c2 { left: 19.444%; top: 44.103%; }              /* 280,344 */
+.method-m10-c3 { left: 42.361%; top: 55.385%; height: 10.769%; }   /* 610,432 · h84 */
+.method-m10-c4 { left: 65.278%; top: 29.231%; flex-direction: row-reverse; justify-content: space-between; }   /* 940,228 — иконка справа */
+.method-m10-c5 { left: 65.278%; top: 44.103%; flex-direction: row-reverse; justify-content: space-between; }   /* 940,344 */
+.method-m10-c4 .method-m10-label, .method-m10-c5 .method-m10-label { flex: 1; }
+/* Центр — 286×146 от (577, 231), SemiBold 24 по центру */
+.method-m10-center {
+  left: 40.069%; top: 29.615%; width: 19.861%; height: 18.718%;
+  justify-content: center; text-align: center;
+  font-family: var(--font-body); font-weight: 600; line-height: 1.12;
+  font-size: min(1.667vw, 24px);
+}
 .method-m10-note {
-  position: absolute; top: 81.5%; left: 0; right: 0; margin: 0;
-  transform: translateY(-50%);
-  text-align: center; line-height: 1.5;
-  font-family: var(--font-body); font-weight: 400;
-  font-size: min(18px, 1.25vw); color: #cbc5bc;
+  position: absolute; top: 80.321%; left: 0; right: 0; margin: 0;   /* 626.5 */
+  text-align: center;
+  font-family: var(--font-body); font-weight: 400; line-height: 1.34;
+  font-size: min(1.244vw, 17.92px); color: #cbc5bc;
 }
 
 .method-m10-m { display: none; }
@@ -18809,6 +19502,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
     background: #100b07;
   }
   .method-m10-bg,
+  .method-m10-deco,
   .method-m10-inner { display: none; }
 
   .method-m10-m { display: block; position: absolute; inset: 0; z-index: 2; }
@@ -19170,7 +19864,9 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   .method-step-ic { height: 20px; }
   .method-step-label { font-size: 10px; }
   .method-step-arrow { height: 12px; margin-top: 4px; }
-  .method-hero-btn { margin-top: 16px; padding: 8px 20px; font-size: 12px; }
+  .method-hero-actions { margin-top: 16px; }
+  .method-hero-btn { height: auto; min-width: 0; padding: 8px 16px; font-size: 12px; }
+  .method-hero-author { margin-top: 8px; font-size: 11px; }
 
   /* У блока 3 кегль задан фиксированным 16px (не vw) — на 667px он не влезал
      в карточки и строки наезжали друг на друга. */
@@ -23365,4 +24061,1587 @@ html:has(.shop)::-webkit-scrollbar { width: 0; height: 0; }
     right: 4%;
     width: 230px;
   }
+}
+
+/* ==========================================================================
+   Главная — блок «Отзывы» (макет 201:1748, 1440×743; правка макета 03.11.2026)
+   Карточки — общий ReviewsMarquee. Секция в потоке: текст отзывов в UA/EN
+   длиннее, но карточка фиксированной высоты с затуханием, так что высота
+   блока от локали не зависит. Замеры — от базы 1440.
+   ========================================================================== */
+.home-reviews {
+  background: #000;
+  padding: min(6.944vw, 100px) 0 min(7.014vw, 101px);   /* 100 / 101 из 1440;
+     px-потолок обязателен: выше 1440 на <html> zoom, и голый vw задвоится */
+}
+.home-reviews-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.home-reviews-bg img { object-fit: cover; }
+.home-reviews-inner {
+  position: relative;
+  z-index: 2;
+  width: 78.47%;                        /* 1130/1440 */
+  margin: 0 auto;                       /* 155…1285 */
+  text-align: center;
+}
+.home-reviews-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 3.056vw, 44px);   /* 44/1440 */
+  font-weight: 500;
+  line-height: 1.12;
+  text-transform: uppercase;
+  color: #fff;
+  font-feature-settings: 'lnum' 1, 'pnum' 1;
+}
+.home-reviews-subtitle {
+  margin: 12px 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.25vw, 18px);    /* 18/1440 */
+  font-weight: 400;
+  line-height: normal;
+  color: rgba(255, 245, 239, 0.7);
+}
+
+/* Десктоп ≥1101: три карточки в ряд на всю колонку, без ленты и маски */
+@media (min-width: 1101px) {
+  .home-reviews .reviews-marquee {
+    margin-top: min(2.778vw, 40px);
+    -webkit-mask-image: none;
+            mask-image: none;
+  }
+  .home-reviews .reviews-scroller { overflow: visible; }
+  .home-reviews .reviews-track {
+    width: 100%;
+    gap: min(2.083vw, 30px);
+    padding: 0;
+  }
+  .home-reviews .review-card {
+    flex: 1 1 0;
+    width: auto;
+    height: min(29.167vw, 420px);
+    padding: min(1.875vw, 27px) min(1.667vw, 24px) min(1.389vw, 20px);
+    border-radius: 14px;
+    background: linear-gradient(23deg, #20211a 10.94%, #16140f 89.06%);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.45);
+  }
+  .home-reviews .review-card__quote {
+    height: min(2.083vw, 30px);
+    font-size: min(4.375vw, 63px);
+    font-weight: 600;
+    line-height: 0.48;
+    margin-bottom: min(0.833vw, 12px);
+  }
+  .home-reviews .review-card__body { flex: 0 0 min(17.361vw, 250px); }
+  .home-reviews .review-card__text {
+    font-size: min(1.076vw, 15.5px);
+    font-weight: 400;
+    line-height: 1.613;                 /* 25/15.5 */
+  }
+  .home-reviews .review-card__more { margin-top: min(0.833vw, 12px); }
+  .home-reviews .review-card__foot {
+    margin-top: min(0.833vw, 12px);
+    padding-top: min(0.417vw, 6px);
+    border-top: none;
+  }
+  .home-reviews .review-card__avatar {
+    width: min(2.431vw, 35px);
+    height: min(2.431vw, 35px);
+    font-size: min(1.25vw, 18px);
+    font-weight: 600;
+    border: none;
+  }
+  .home-reviews .review-card__author { font-weight: 400; }
+}
+@media (max-width: 1100px) {
+  .home-reviews { padding: min(12vw, 80px) 0; }
+  .home-reviews-inner { width: 100%; }
+}
+
+/* ==========================================================================
+   Подвал ГЛАВНОЙ — макет 201:2378 (1440×664; правка макета 03.11.2026)
+   Только десктопная разметка (.desktop-only): блок слоганов, «Состояние —
+   Новая валюта», соцсети, навигация в четыре колонки между двумя линиями
+   и копирайт. Кнопки книги и строки юр-ссылок здесь нет — они ушли в
+   колонки. Всё в % от 1440×664, кегли в px: подвал живёт в сетке 1440
+   (выше 1441 — zoom, в landscape — та же раскладка через aspect-ratio).
+   Остальные страницы — на прежнем подвале 1440×495.
+   ========================================================================== */
+.s12-footer.s12-figma.s12-home { aspect-ratio: 1440 / 664; }
+@media (max-width: 768px) and (orientation: landscape) {
+  .home .s12-footer.s12-figma.s12-home { aspect-ratio: 1440 / 664 !important; }
+}
+/* Кадр — тот же камень с трещиной, но крупнее и сдвинут (слой 201:2379) */
+#s12.s12-figma.s12-home .s12-bg img {
+  object-fit: fill;
+  width: 116.86% !important;
+  max-width: none !important;
+  height: 123.2% !important;
+  left: -4.92% !important;
+  top: -7.83% !important;
+}
+#s12.s12-figma.s12-home .s12-bg { overflow: hidden; }
+@media (min-width: 700px), (orientation: landscape) {
+  #s12.s12-figma.s12-home::before { height: 30.27%; }       /* 201/664 */
+  /* Затемнение под навигацией — слой 201:2382 */
+  #s12.s12-figma.s12-home::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    top: 51.66%;            /* 343/664 */
+    height: 48.19%;         /* 320/664 */
+    background: linear-gradient(to bottom, rgba(5, 3, 0, 0) 0%, rgba(5, 3, 0, 0.7) 35%, rgba(5, 3, 0, 0.9) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+#s12.s12-figma.s12-home .s12-headline-block {
+  top: 25.23%;            /* центр блока 167.5/664 */
+  left: 10.76%;           /* 155/1440 */
+}
+#s12.s12-figma.s12-home .s12-currency-block {
+  top: 44.88%;            /* центр блока 298/664 */
+  left: 70.83%;           /* 1020/1440 */
+  gap: 9px;
+}
+#s12.s12-figma.s12-home .s12-currency-body {
+  max-width: 290px;       /* в макете абзац в две строки */
+  line-height: 1.2;
+  white-space: normal;
+}
+#s12.s12-figma.s12-home .s12-social {
+  top: 40.96%;            /* 272/664 */
+  left: 10.69%;           /* 154/1440 */
+}
+.s12-h-divider {
+  position: absolute;
+  z-index: 2;
+  left: 10.69%;           /* 154/1440 */
+  width: 78.47%;          /* 1130/1440 */
+  height: 1px;
+  background: rgba(255, 245, 239, 0.15);
+}
+.s12-h-divider--top    { top: 60.09%; }   /* 399/664 */
+.s12-h-divider--bottom { top: 88.55%; }   /* 588/664 */
+.s12-h-nav {
+  position: absolute;
+  z-index: 2;
+  left: 10.69%;           /* 154/1440 */
+  top: 64.61%;            /* 429/664 */
+  display: flex;
+  gap: 28px;
+}
+/* Только там, где подвал главной десктопный (от 700). Без медиа правило
+   включало десктопную навигацию и на телефоне — она ложилась поверх
+   мобильной 2×2. Лежачий телефон — отдельное правило в landscape-блоке. */
+@media (min-width: 700px) {
+  .s12-home .desktop-only.s12-h-nav { display: flex !important; }
+}
+.s12-h-col {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.s12-h-col__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: normal;
+  color: var(--gold);
+}
+.s12-h-col__link {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: normal;
+  color: rgba(255, 245, 239, 0.85);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.s12-h-col__link:hover { color: var(--gold-light); }
+.s12-h-copy {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 91.57%;            /* 608/664 */
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: #fff5ef;
+  white-space: nowrap;
+}
+/* Планшет 700–1440: кегли и колонки от базы 1440, чтобы четыре колонки
+   помещались в ширину секции (выше 1441 работает zoom — там px) */
+@media (min-width: 700px) and (max-width: 1440px) {
+  .s12-h-nav { gap: 1.944vw; }
+  .s12-h-col { width: 18.06vw; gap: 0.694vw; }
+  .s12-h-col__title { font-size: 1.528vw; }
+  .s12-h-col__link, .s12-h-copy { font-size: max(1.042vw, 9px); }
+  #s12.s12-figma.s12-home .s12-currency-body { max-width: 20.14vw; }
+}
+
+/* Пагинатор ленты отзывов (только с prop `pager`) — макет 201:1801:
+   активная «таблетка» 18×6 #FFC800/0.7, остальные — точки 6×6. На десктопе
+   главной три карточки стоят в ряд без прокрутки — там он не нужен. */
+.reviews-pager { display: none; }
+@media (max-width: 1100px) {
+  .reviews-pager {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 8vw;
+    margin-top: 28px;
+  }
+  .reviews-pager__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 245, 239, 0.3);
+    transition: width 0.3s var(--ease-luxe), background 0.3s var(--ease-luxe);
+  }
+  .reviews-pager__dot--active { width: 18px; background: rgba(255, 200, 0, 0.7); }
+}
+
+/* Главная, «Отзывы» на телефоне — макет 201:1791 (375×666): чёрный фон
+   без кадра, карточки 280×420 с шагом 296, первая — на поле 30 */
+@media (max-width: 699px) and (orientation: portrait) {
+  .home-reviews { padding: 14.9333vw 0 15.2vw; }          /* 56 / 57 */
+  .home-reviews-bg { display: none; }
+  .home-reviews-title { font-size: 9.6vw; }               /* 36 */
+  .home-reviews-subtitle { font-size: 4.2667vw; }         /* 16 */
+  .home-reviews .reviews-marquee {
+    margin-top: 7.4667vw;                                 /* 28 */
+    -webkit-mask-image: none;
+            mask-image: none;
+  }
+  .home-reviews .reviews-scroller { justify-content: flex-start; scroll-snap-type: x mandatory; }
+  .home-reviews .reviews-track { gap: 4.2667vw; padding: 0 8vw; }   /* 16 / 30 */
+  .home-reviews .review-card {
+    width: 74.6667vw;                                     /* 280 */
+    height: 112vw;                                        /* 420 */
+    padding: 7.2vw 6.4vw 5.3333vw;                        /* 27 / 24 / 20 */
+    border-radius: 3.7333vw;
+    scroll-snap-align: start;
+    scroll-margin-left: 8vw;
+    background: linear-gradient(28.6deg, #20211a 10.94%, #16140f 89.06%);
+  }
+  .home-reviews .review-card__quote { height: 8vw; font-size: 16.8vw; font-weight: 600; line-height: 0.48; margin-bottom: 3.2vw; }
+  .home-reviews .review-card__body { flex: 0 0 66.6667vw; }        /* 250 */
+  .home-reviews .review-card__text { font-size: 4.1333vw; font-weight: 400; line-height: 1.613; }
+  .home-reviews .review-card__more { font-size: 3.7333vw; margin-top: 3.2vw; }
+  .home-reviews .review-card__foot { margin-top: 3.2vw; padding-top: 1.6vw; border-top: none; }
+  .home-reviews .review-card__avatar { width: 9.3333vw; height: 9.3333vw; font-size: 4.8vw; font-weight: 600; border: none; }
+  .home-reviews .review-card__author { font-size: 4vw; font-weight: 400; }
+  .home-reviews .reviews-pager { margin-top: 7.4667vw; }
+}
+
+/* Подвал ГЛАВНОЙ на телефоне — макет 201:502 (375×875): верх как у общего
+   мобильного подвала, ниже — навигация 2×2 между двумя линиями, строки
+   юр-ссылок нет (оферта и политика ушли в колонку «Документы»).
+   Координаты в vw от 375. */
+.s12-m-nav, .s12-m-h-divider { display: none; }
+@media (max-width: 699px) and (orientation: portrait) {
+  .s12-footer.s12-figma.s12-home { aspect-ratio: 375 / 875 !important; }
+  .s12-home .s12-m-left  { top: 10.6667vw; transform: translateX(-50%); }     /* 40 */
+  .s12-home .s12-m-right { top: 62.9333vw; transform: translateX(-50%); }     /* 236 */
+  .s12-home .s12-m-right-body { font-size: 3.7333vw; }                        /* 14 */
+  .s12-home .s12-m-book  { top: 100.9333vw; }                                 /* 378.5 */
+  .s12-home .s12-m-book-label { font-size: 4.2667vw; color: var(--gold-light); text-decoration: underline; }
+  .s12-home .s12-m-logo  { top: 124.2667vw; }                                 /* 466 */
+  .s12-home .s12-m-social { top: 121.7333vw; }                                /* 456.5 */
+  .s12-home .s12-m-legal { display: none; }
+  .s12-home .s12-m-copy  { top: 221.6vw; bottom: auto; }                      /* 831 */
+  .s12-home .s12-m-grad-bot { height: 73.66%; background: linear-gradient(0deg, #000 2%, rgba(0, 0, 0, 0) 98%); }
+
+  .s12-m-h-divider {
+    display: block;
+    position: absolute;
+    left: 8vw;
+    width: 84vw;
+    height: 1px;
+    background: rgba(255, 245, 239, 0.15);
+    z-index: 2;
+  }
+  .s12-m-h-divider--top    { top: 138.1333vw; }   /* 518 */
+  .s12-m-h-divider--bottom { top: 217.3333vw; }   /* 815 */
+  .s12-m-nav {
+    display: grid;
+    position: absolute;
+    left: 8vw;
+    top: 144vw;                                    /* 540 */
+    width: 84vw;
+    grid-template-columns: 1fr 1fr;
+    gap: 7.4667vw 5.6vw;                           /* 28 / 21 */
+    z-index: 2;
+  }
+  .s12-m-nav .s12-h-col { width: auto; gap: 2.1333vw; }
+  .s12-m-nav .s12-h-col__title { font-size: 5.3333vw; }   /* 20 */
+  .s12-m-nav .s12-h-col__link  { font-size: 3.7333vw; }   /* 14 */
+}
+
+/* FAQ главной на телефоне — макет 201:1778: список на поле 30 (8%),
+   ответ 15/1.5 приглушённый, ссылка «Не нашли ответ?» 16px */
+@media (max-width: 768px) and (orientation: portrait) {
+  .home #s-faq { background: #060504; }
+  .home #s-faq .faq-inner { padding: 32px 8vw 40px; }
+  .home #s-faq .faq-item__q { line-height: 22px; }   /* строки вопроса по 22, как в макете */
+  /* вопрос → ответ 10, ответ → следующий вопрос 29 (макет 201:1778) */
+  .home #s-faq .faq-item__a { font-size: 15px; line-height: 1.5; color: rgba(255, 245, 239, 0.75); margin-top: -4px; padding-bottom: 14px; }
+  .home #s-faq .faq-item__icon,
+  .home #s-faq .faq-item__icon::before { width: 20px; }
+  .home #s-faq .faq-item__icon { height: 20px; }
+  .home #s-faq .faq-item__icon::after { height: 20px; }
+  .home .faq-contact { margin-top: 20px; font-size: 16px; }
+}
+
+/* Горизонтальный телефон: главная разложена по сетке 1440 и ужата zoom'ом,
+   а vw считается от РЕАЛЬНОЙ ширины (667) — кегли вида min(Xvw, Ypx) и
+   clamp(…vw…) здесь мельчали вдвое. Возвращаем им px из макета 1440,
+   zoom уменьшит их пропорционально вместе со всей раскладкой. */
+@media (max-width: 768px) and (orientation: landscape) {
+  .home #s1 .s1-d-title    { font-size: 48px; }
+  .home #s1 .s1-d-subtitle { font-size: 20px; }
+  .home #s1 .s1-d-btn      { font-size: 16px; }
+  .home #s2 .s2-title      { font-size: 44px; }
+  .home #s3 .s3-btn        { font-size: 16px; }
+  .home #s6 .s6-btn__label { font-size: 16px; }
+  .home #s6 .s6-title      { font-size: 44px; }
+  .home #s6 .lyt__caption  { font-size: 15px; }
+
+  .home #s7 .s7-d-title          { font-size: 44px; }
+  .home #s7 .s7-d .s7-name       { font-size: 36px; }
+  .home #s7 .s7-d-lead           { font-size: 18px; }
+  .home #s7 .s7-d-bio            { font-size: 16px; }
+  .home #s7 .s7-d-stats          { gap: 20px; }
+  .home #s7 .s7-d-stat           { padding-top: 18px; }
+  .home #s7 .s7-d-stat__num      { font-size: 36px; }
+  .home #s7 .s7-d-stat__label    { font-size: 14px; }
+  .home #s7 .s7-d-btn            { font-size: 16px; padding: 14px 20px; }
+
+  /* «Отзывы» — десктопная раскладка в три колонки, как на 1440 */
+  .home .home-reviews { padding: 100px 0 101px; }
+  .home .home-reviews-inner { width: 78.47%; }
+  .home .home-reviews-title { font-size: 44px; }
+  .home .home-reviews-subtitle { font-size: 18px; }
+  .home .home-reviews .reviews-marquee { margin-top: 40px; -webkit-mask-image: none; mask-image: none; }
+  .home .home-reviews .reviews-scroller { overflow: visible; }
+  .home .home-reviews .reviews-track { width: 100%; gap: 30px; padding: 0; }
+  .home .home-reviews .review-card {
+    flex: 1 1 0; width: auto; height: 420px;
+    padding: 27px 24px 20px; border-radius: 14px;
+    background: linear-gradient(23deg, #20211a 10.94%, #16140f 89.06%);
+  }
+  .home .home-reviews .review-card__quote { height: 30px; font-size: 63px; font-weight: 600; line-height: 0.48; margin-bottom: 12px; }
+  .home .home-reviews .review-card__body { flex: 0 0 250px; }
+  .home .home-reviews .review-card__text { font-size: 15.5px; font-weight: 400; line-height: 1.613; }
+  .home .home-reviews .review-card__more { font-size: 12.5px; margin-top: 12px; }
+  .home .home-reviews .review-card__foot { margin-top: 12px; padding-top: 6px; border-top: none; }
+  .home .home-reviews .review-card__avatar { width: 35px; height: 35px; font-size: 18px; font-weight: 600; border: none; }
+  .home .home-reviews .review-card__author { font-size: 15px; font-weight: 400; }
+  .home .reviews-pager { display: none; }
+}
+
+/* «Отзывы» на странице «Метод» — макет 201:2234 (1440×853): тот же блок,
+   что на главной, но свой кадр (руины → святилище → свет), затемнение под
+   заголовком, заголовок 46 и кнопка «О Мастере» под карточками */
+.home-reviews--method { padding-bottom: min(6.736vw, 97px); }   /* секция 853 — как в макете 201:2234 */
+.home-reviews--method::before {
+  content: '';
+  position: absolute; left: 0; right: 0; top: 0;
+  height: min(23.611vw, 340px);
+  z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(13, 10, 8, 0) 0%, rgba(13, 10, 8, 0.6) 30%, rgba(13, 10, 8, 0.5) 60%, rgba(13, 10, 8, 0) 100%);
+}
+.home-reviews--method .home-reviews-title { font-size: clamp(28px, 3.2vw, 46.08px); }
+.home-reviews--method .home-reviews-subtitle { margin-top: 3px; color: rgba(255, 255, 255, 0.88); }
+.home-reviews-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: min(20.486vw, 295px);
+  min-width: 220px;
+  height: 51px;
+  margin-top: min(4.792vw, 69px);      /* 40 + 29 */
+  border: 1px solid #de8b23;
+  border-radius: 10px;
+  background: #332000;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: #fff5ef;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+.home-reviews-cta:hover { background: #4a2e00; }
+@media (max-width: 768px) {
+  .home-reviews-cta { width: 84vw; margin-top: 7.4667vw; }
+}
+
+/* «Метод» — цитата-передышка, макет 201:2332 (1440×300): созвездия на
+   тёмном, кавычка, цитата 30/1.3 по центру, подпись 14 */
+.method-quote {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / 300;
+  overflow: hidden;
+  background: #140d05;
+}
+.method-quote-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.method-quote-bg img { object-fit: cover; }
+.method-quote-inner {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 18.333%;                 /* 55/300 */
+  width: 62.5%;                 /* 900/1440 */
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: min(1.389vw, 20px);
+  text-align: center;
+}
+.method-quote-mark {
+  font-family: var(--font-heading); font-weight: 500;
+  font-size: min(4.444vw, 64px); line-height: 0.53;
+  color: rgba(222, 139, 35, 0.6);
+}
+.method-quote-text {
+  margin: 0;
+  font-family: var(--font-heading); font-weight: 500;
+  font-size: min(2.083vw, 30px); line-height: 1.3;
+  color: #fff5ef;
+  white-space: pre-line;
+}
+.method-quote-author {
+  font-family: var(--font-body); font-style: normal;
+  font-size: min(0.972vw, 14px);
+  color: rgba(255, 245, 239, 0.6);
+}
+
+/* FAQ «Метода» — макет 201:2251 (1440×681): свой кадр-созвездия во всю
+   секцию без затемнений общего FAQ, список 780 по центру, первый вопрос
+   раскрыт, ссылка «Напишите Анне в Telegram» */
+#s-faq.method-faq .faq-bg { height: 100%; }
+#s-faq.method-faq .faq-bg::after { display: none; }
+#s-faq.method-faq .faq-bg img { object-position: center top !important; }
+#s-faq.method-faq .faq-inner { max-width: 780px; padding: 80px 0 93px; box-sizing: content-box; }   /* секция 681 */
+#s-faq.method-faq .faq-title { margin-bottom: 52px; }
+#s-faq.method-faq .faq-list { border-top: none; }
+#s-faq.method-faq .faq-item__a { font-size: 15px; line-height: 1.5; color: rgba(255, 245, 239, 0.75); }
+
+/* «Метод», десктоп — растушёвки стыков отключены (правка макета 03.11.2026).
+   Порядок блоков и их кадры поменялись: новые фоны макета подогнаны встык
+   (руины → руины, небо → небо, скол продолжается из блока в блок), и в
+   макете между секциями нет переходных градиентов. Старые средние точки
+   были посчитаны под прежний порядок и давали тёмные полосы на каждом шве.
+   Мобильная версия (≤767 при высоте ≥460) живёт на своих правилах. */
+/* С мобильной версией по макету 03.11.2026 растушёвки отключены и на
+   телефоне: в мобильных кадрах макета переходы уже нарисованы (слои «стык
+   сверху — мост от …»), а старые средние точки считались под прежний порядок. */
+@media all {
+  .method-hero::after,
+  .method-m2::before, .method-m2::after,
+  .method-m3::before, .method-m3::after,
+  .method-m4::before, .method-m4::after,
+  .method-m5::before, .method-m5::after,
+  .method-m6::before, .method-m6::after,
+  .method-m7::before, .method-m7::after,
+  .method-m8::before, .method-m8::after,
+  .method-m9::before, .method-m9::after,
+  .method-m10::before, .method-m10::after,
+  .method-m11::before, .method-m11::after { display: none; }
+}
+/* Подписи карточек «Где применяется» — без переноса стрелки на новую строку */
+.method-m10-label { white-space: nowrap; }
+
+/* «Метод», мобильный блок 2 — постер видео как на десктопе: тёмный кадр,
+   ▶ тёмный круг с рамкой акцента и подпись «3 минуты о методе» (201:2464) */
+.m2m-player .lyt__btn--brand::before { display: none; }
+.m2m-player .lyt__brand-play { left: 50%; top: 22%; width: 20%; transform: translateX(-50%); z-index: 2; }
+.m2m-player .lyt__btn--brand:hover .lyt__brand-play { transform: translateX(-50%) scale(1.06); }
+.m2m-player .lyt__brand-play circle { fill: #332000; fill-opacity: 0.85; stroke: #de8b23; stroke-width: 1.5; }
+.m2m-player .lyt__caption { left: 50%; top: 60%; font-size: 3.2vw; z-index: 2; }
+
+/* ══ «Метод», мобильная версия по макету 03.11.2026 ══
+   Карточные блоки («Какие изменения», «Чем отличается», «Следствие») на
+   телефоне показывают ДЕСКТОПНУЮ разметку, разложенную в колонку; старые
+   мобильные сборки на запечённых кадрах (.method-mX-m) отключены. У блоков
+   свой мобильный кадр — слой .method-mbg. Все размеры в vw от 375. */
+.method-mbg { display: none; }
+.method-m8-btn--m { display: none; }
+@media (max-width: 767px) and (min-height: 460px) {
+  .method-mbg { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+
+  /* ── «Какие изменения даёт ДНК Реальности?» — 201:2502 (375×1173) ── */
+  .method-m7 { aspect-ratio: auto !important; height: auto; padding: 10.4vw 4.2667vw 13.8667vw; background: #000; }   /* 39 сверху, 52 под панелью (1173 − 1121) */
+  .method-m7 .method-m7-bg, .method-m7 .method-m7-m { display: none !important; }
+  .method-m7 .method-m7-inner { display: block; position: relative; inset: auto; z-index: 2; }
+  .method-m7-card {
+    position: relative; left: auto; top: auto; width: 100%;
+    flex-direction: column; align-items: stretch; gap: 5.3333vw;
+    padding: 7.7333vw 4.2667vw 6.4vw;
+    border-radius: 4.2667vw;
+    box-shadow: 0 14px 36px rgba(51, 26, 8, 0.35);
+  }
+  .method-m7-col { gap: 5.3333vw; text-align: center; }
+  /* Заголовок 201:2506 (сверка 10.11.2026): строки 32/38.6 и 44/53.45, блок 150 */
+  .method-m7-title { font-size: 8.5333vw; line-height: 10.2947vw; padding-bottom: 1.1973vw; }
+  .method-m7-title .rich-lg { font-size: 11.7333vw; line-height: 14.2541vw; }
+  /* Абзац и тезис в макете выключены влево, по центру только заголовок */
+  .method-m7-p1 { font-size: 4.2667vw; text-align: left; }
+  .method-m7-p2 { font-size: 4.0277vw; text-align: left; }
+  .method-m7-list { flex: none; width: 100%; gap: 2.6667vw; }
+  /* Плашки 201:2511…2529: высота 64 (однострочные 02 и 03 — 62), подпись
+     235 шириной с x 110 — в макете она шире колонки и упирается в обрез плашки */
+  .method-m7-row { height: 17.0667vw; min-height: 0; overflow: hidden; box-sizing: border-box; gap: 5.3333vw; padding: 3.4667vw 5.8667vw; border-radius: 2.6667vw; }
+  .method-m7-row:nth-child(2), .method-m7-row:nth-child(3) { height: 16.5333vw; }
+  .method-m7-num { font-size: 8.5333vw; }
+  .method-m7-bar { font-size: 4vw; flex: none; width: 62.6667vw; }
+
+  /* ── «Чем этот метод отличается?» — 201:2532 (375×1112) ── */
+  .method-m8 { aspect-ratio: auto !important; height: auto; padding: 5.6vw 4.2667vw 11.2vw; background: #000; }
+  .method-m8 .method-m8-bg, .method-m8 .method-m8-m { display: none !important; }
+  .method-m8 .method-m8-inner { display: flex; flex-direction: column; align-items: center; position: relative; inset: auto; z-index: 2; }
+  .method-m8-card {
+    position: relative; left: auto; top: auto; width: 100%;
+    padding: 8.5333vw 4.2667vw 6.4vw;
+    border-radius: 4.2667vw;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  }
+  .method-m8-title { font-size: 8vw; line-height: 1.15; }
+  .method-m8-sub { margin-top: 3.2vw; font-size: 4.2667vw; }
+  .method-m8-cols { margin-top: 10.6667vw; flex-direction: column; gap: 7.4667vw; }
+  .method-m8-colwrap { gap: 2.6667vw; }
+  /* Заголовок колонки → первая плашка: 10 + отступ 2 + 10 = 22 (макет 201:2540, сверка 10.11.2026) */
+  .method-m8-col { font-size: 5.8667vw; line-height: 6.9333vw; margin-bottom: 3.2vw; }   /* строка 26 */
+  .method-m8-row { min-height: 18.1333vw; box-sizing: border-box; gap: 5.3333vw; padding: 3.7333vw 5.8667vw; border-radius: 2.6667vw; }   /* плашка 68 */
+  .method-m8-num { font-size: 8.5333vw; }
+  .method-m8-item { font-size: 4vw; }
+  .method-m8-btn--d { display: none; }
+  .method-m8-btn--m {
+    display: flex; position: relative; left: auto; top: auto; transform: none;
+    width: 84vw; height: 13.6vw; margin-top: 14.6667vw;   /* 55 под панелью: 963 → 1018 */
+    border-radius: 2.6667vw; font-size: 4.2667vw;
+  }
+}
+
+@media (max-width: 767px) and (min-height: 460px) {
+  .method-hero::after,
+  .method-m2::before, .method-m2::after, .method-m3::before, .method-m3::after,
+  .method-m4::before, .method-m4::after, .method-m5::before, .method-m5::after,
+  .method-m6::before, .method-m6::after, .method-m7::before, .method-m7::after,
+  .method-m8::before, .method-m8::after, .method-m9::before, .method-m9::after,
+  .method-m10::before, .method-m10::after, .method-m11::before, .method-m11::after { display: none !important; }
+}
+
+/* «Вход в Метод» (десктоп) — макет 201:2030, 295×51 в (573, 779) */
+.method-m4-btn {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  top: 86.556%; width: 20.486%; height: 5.667%;
+  box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid #de8b23; border-radius: 10px; background: #332000;
+  font-family: var(--font-body); font-size: min(1.111vw, 16px);
+  color: #fff5ef; text-decoration: none; white-space: nowrap;
+  transition: background 0.3s;
+}
+.method-m4-btn:hover { background: #4a2e00; }
+
+/* «Все модели начинают изучать человека слишком поздно» на телефоне —
+   макет 201:2613 (375×1385): в потоке, шапка → 7 плит → подиум → вопрос →
+   рамка «Не метафизически» → кнопка. Плиты и подиум — прежние ассеты. */
+.m4n { display: none; }
+@media (max-width: 767px) and (min-height: 460px) {
+  .method-m4 { aspect-ratio: auto !important; height: auto !important; background: #f4d7ba; }
+  .method-m4 .method-m4-bg, .method-m4 .method-m4-inner { display: none !important; }
+  .method-m4 .method-m4-m { display: block !important; position: relative !important; inset: auto !important; z-index: 2; }
+  .method-m4 .m4m-bg { position: absolute; inset: 0; z-index: 0; }
+  .m4n {
+    display: block; position: relative; z-index: 1;
+    padding: 11.7333vw 8vw 21.6vw;           /* 44 сверху; кнопка кончается на 1304 из 1385 */
+  }
+  .m4n-overline {
+    margin: 0; padding-bottom: 2.6667vw;
+    border-bottom: 1px solid rgba(182, 119, 46, 0.45);
+    font-family: var(--font-body); font-weight: 600; line-height: 1.36;
+    font-size: 3.4667vw; letter-spacing: 0.145em; text-transform: uppercase; color: #8a5420;
+  }
+  .m4n-title {
+    margin: 6.4vw 0 0;
+    font-family: var(--font-heading); font-weight: 600;
+    font-size: 7.7333vw; line-height: 1.4; color: #241c12;
+  }
+  .m4n-title .m4-hl { color: #b6772e; }
+  .m4n-para {
+    margin: 4vw 0 0;
+    font-family: var(--font-body); font-weight: 400;
+    font-size: 4.2667vw; line-height: 1.6; color: #3a3226;
+  }
+  .m4n-para .m4-hl { color: #000; }
+  .m4n .m4m-pills { margin: 9.6vw -1.6vw 0; gap: 1.8vw; }   /* плиты 327.6 от x 24 */
+  .m4n .m4m-pill { min-height: 11.2vw; padding: 1.2vw 12vw; }
+  .m4n .m4m-ic { left: 2.2587vw; width: 9.9325vw; height: 9.9325vw; }
+  .m4n .m4m-plabel { font-size: 2.8317vw; letter-spacing: 0.03em; color: #241c12; }
+  .m4n .m4m-podium { margin-top: 5.3333vw; }
+  .m4n .m4m-podium-t { font-size: 2.9469vw; letter-spacing: 0.04em; color: #241c12; }
+  .m4n-q {
+    position: relative; margin: 2.9333vw 0 0; padding-left: 3.2vw;
+    font-family: var(--font-body); font-weight: 500;
+    font-size: 4.2667vw; line-height: 1.5; color: #241c12;
+  }
+  .m4n-q::before {   /* золотая вертикаль с точкой — 201:2703/2704 */
+    content: ''; position: absolute; left: 0; top: 0; width: 2px; height: 15.4667vw;
+    background: rgba(182, 119, 46, 0.8);
+  }
+  .m4n-q .m4-hl, .m4n-box .m4-hl { color: #b6772e; }
+  .m4n-box {
+    margin-top: 9.0667vw; box-sizing: border-box;
+    padding: 3.7333vw 3.2vw 4vw 3.7333vw;
+    background: rgba(251, 244, 237, 0.55);
+    border: 1px solid rgba(182, 119, 46, 0.55);
+    border-radius: 2.6667vw;
+  }
+  .m4n-func { margin: 0; font-family: var(--font-body); font-size: 3.4133vw; line-height: 1.5; color: #3a3226; }
+  .m4n-box-t {
+    position: relative; margin: 1.8667vw 0 0; padding-left: 9.9vw;
+    font-family: var(--font-body); font-size: 4.2667vw; line-height: 1.4; color: #241c12;
+  }
+  .m4n-box-ic {
+    position: absolute; left: 0; top: 0.5vw;
+    width: 6.9333vw; height: 6.9333vw; box-sizing: border-box;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid #b6772e; border-radius: 50%;
+    font-family: var(--font-body); font-weight: 500; font-size: 3.584vw; color: #8a5420;
+  }
+  .m4n-btn {
+    display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+    margin-top: 12.8vw; height: 13.6vw;
+    border: 1px solid #de8b23; border-radius: 2.6667vw; background: #332000;
+    font-family: var(--font-body); font-size: 4.2667vw; color: #fff5ef; text-decoration: none;
+  }
+}
+
+/* «Метод», телефон: у «Отзывов» свой кадр виден и на мобилке (на главной
+   мобильный блок без кадра), плиты «Все модели…» с шагом макета 57.6 */
+@media (max-width: 768px) and (orientation: portrait) {
+  .home-reviews--method .home-reviews-bg { display: block; }
+  .home-reviews--method .home-reviews-bg img { object-position: center top; }
+}
+@media (max-width: 767px) and (min-height: 460px) {
+  .m4n .m4m-pills { gap: 4vw; }
+  .m4n .m4m-podium { margin-top: 8vw; }
+  .m4n-overline { letter-spacing: 0.1em; font-size: 3.3vw; white-space: nowrap; }
+}
+
+/* «Исследуемая гипотеза» на телефоне — макет 201:2720 (375×1153) */
+.m5n, .m5n-photo { display: none; }
+@media (max-width: 767px) and (min-height: 460px) {
+  .method-m5 { aspect-ratio: auto !important; height: auto !important; background: #efe1cf !important; }
+  .method-m5 .method-m5-m { position: relative !important; inset: auto !important; display: block !important; }
+  .method-m5 .m5m-bg { position: absolute; inset: 0; z-index: 0; }
+  .m5n-photo { display: block; position: relative; z-index: 1; width: 100%; height: 117.3333vw; overflow: hidden; }   /* 440 */
+  .m5n-photo::before {   /* стык сверху — в тон цитаты */
+    content: ''; position: absolute; left: 0; right: 0; top: 0; height: 24vw; z-index: 1;
+    background: linear-gradient(180deg, #0e0d0b, rgba(14, 13, 11, 0));
+  }
+  .m5n-photo::after {    /* растушёвка под подписью */
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 26.4vw; z-index: 1;
+    background: linear-gradient(180deg, rgba(236, 226, 220, 0) 0%, rgba(236, 226, 220, 0.75) 55%, #ece2dc 100%);
+  }
+  .m5n-photo img { height: 127.95% !important; }
+  .m5n-caption {
+    position: absolute; z-index: 2; left: 8vw; bottom: 2.4vw; margin: 0;
+    font-family: var(--font-body); font-size: 3.4667vw; color: #4a3828;
+  }
+  .m5n { display: block; position: relative; z-index: 1; padding: 10.4vw 8vw 9.4vw; }
+  .m5n-overline {
+    margin: 0; font-family: var(--font-body); font-weight: 600;
+    font-size: 3.4667vw; letter-spacing: 0.16em; color: #a46331;
+  }
+  .m5n-rule { display: block; position: relative; height: 6px; width: 72vw; margin: 4vw 0 5.6vw 0.3vw; }
+  .m5n-rule::before { content: ''; position: absolute; left: 0; top: 0; width: 6px; height: 6px; transform: rotate(45deg) scale(0.71); background: #b78455; }
+  .m5n-rule::after { content: ''; position: absolute; left: 2.4vw; right: 0; top: 2.5px; height: 1px; background: #c9a578; }
+  .m5n-main {
+    margin: 0; font-family: var(--font-body); font-weight: 500;
+    font-size: 5.0667vw; line-height: 1.58; color: #2e2a26;
+  }
+  .m5n-main br { display: none; }
+  .m5n-main > span:not(:last-child)::after { content: ' '; }
+  .m5n-main .m4-hl { display: block; color: #9e5720; font-weight: 600; font-size: 5.6vw; }
+  .m5n-intro { margin: 0; font-family: var(--font-body); font-weight: 500; font-size: 4.2667vw; line-height: 1.625; color: #3a342f; }
+  .m5n-list { margin: 4.6vw 0 0; padding: 0; list-style: none; }
+  .m5n-list li {
+    position: relative; padding-left: 8vw; min-height: 6.4vw;
+    font-family: var(--font-body); font-weight: 500; font-size: 4.2667vw; line-height: 1.5; color: #342d27;
+  }
+  .m5n-list li + li { margin-top: 3.1vw; }
+  .m5n-list li::before {   /* кольцо 16 с ромбом внутри */
+    content: ''; position: absolute; left: 0; top: 1.07vw; width: 4.2667vw; height: 4.2667vw; box-sizing: border-box;
+    border: 1.5px solid #b78455; border-radius: 50%; background: #f3ece5;
+  }
+  .m5n-list li::after {
+    content: ''; position: absolute; left: 1.47vw; top: 2.54vw; width: 1.33vw; height: 1.33vw;
+    background: #8c5023; transform: rotate(45deg);
+  }
+  .m5n-dots {
+    display: block; margin: 10vw 0 0 0.8vw; width: 82.4vw; height: 8px;
+    background:
+      linear-gradient(45deg, transparent 35%, #aa744e 35% 65%, transparent 65%) center / 8px 8px no-repeat,
+      repeating-linear-gradient(90deg, #aa744e 0 1px, transparent 1px 5px) left center / 38.7vw 1.2px no-repeat,
+      repeating-linear-gradient(90deg, #aa744e 0 1px, transparent 1px 5px) right center / 38.7vw 1.2px no-repeat;
+  }
+  .m5n-btn {
+    display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+    margin-top: 8.8vw; height: 13.6vw;
+    border: 1px solid #de8b23; border-radius: 2.6667vw; background: #332000;
+    font-family: var(--font-body); font-size: 4.2667vw; color: #fff5ef; text-decoration: none;
+  }
+}
+
+.method-m6-text { display: contents; }
+@media (max-width: 767px) and (min-height: 460px) {
+  /* ── Цитата — макет 201:2910 (375×270) ── */
+  .method-quote { aspect-ratio: 375 / 270; }
+  .method-quote .method-quote-bg { display: none; }
+  .method-quote::before, .method-quote::after { content: ''; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
+  .method-quote::before { top: 0; height: 25.9%; background: linear-gradient(180deg, #140d05, rgba(20, 13, 5, 0)); }
+  .method-quote::after { bottom: 0; height: 22.2%; background: linear-gradient(180deg, rgba(14, 13, 11, 0), #0e0d0b); }
+  .method-quote-inner { top: 11.11%; width: 84%; gap: 3.7333vw; }
+  .method-quote-mark { font-size: 13.8667vw; }
+  .method-quote-text { font-size: 6.4vw; white-space: normal; }
+  .method-quote-author { font-size: 3.4667vw; }
+
+  /* ── «Следствие» — макет 201:2762 (375×1135): десктопная разметка в потоке ── */
+  .method-m6 { aspect-ratio: auto !important; height: auto !important; background: #e7d4cc !important; padding: 3.4667vw 6.4vw 13.6vw; }
+  .method-m6 .method-m6-m { display: none !important; }
+  .method-m6 .method-m6-inner {
+    display: flex !important; flex-direction: column; align-items: stretch;
+    position: relative; inset: auto; z-index: 2;
+  }
+  .method-m6-text {
+    display: block; box-sizing: border-box;
+    padding: 7.4667vw 5.3333vw 7.4667vw;
+    background: rgba(255, 250, 245, 0.45);
+    border: 1px solid rgba(201, 165, 120, 0.8);
+    border-radius: 3.2vw;
+    box-shadow: 0 8px 28px rgba(120, 80, 40, 0.12);
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  }
+  .method-m6-text > * { position: static !important; width: auto !important; white-space: normal !important; }
+  .method-m6-title { font-size: 9.4891vw; line-height: 1.5; }
+  .method-m6-main { margin-top: 2.1333vw !important; font-size: 4.2667vw; line-height: 1.55; }
+  .method-m6-sub { margin-top: 5.3333vw !important; font-size: 4.2667vw; }
+  .method-m6-sub br { display: block; }
+  .method-m6-bottom {
+    margin-top: 6.4vw !important; padding-top: 6.4vw; text-align: center; font-size: 4.2667vw;
+    background:
+      linear-gradient(45deg, transparent 35%, #b78455 35% 65%, transparent 65%) center top / 7px 7px no-repeat,
+      linear-gradient(#c9a578, #c9a578) left 3px / calc(50% - 8px) 1px no-repeat,
+      linear-gradient(#c9a578, #c9a578) right 3px / calc(50% - 8px) 1px no-repeat;
+  }
+  .method-m6-bar {
+    position: relative !important; left: auto !important; top: auto !important; transform: none !important;
+    width: 100% !important; height: 12.8245vw !important; margin-top: 6.86vw;
+    /* Подписи плит — 16/17.082 (правка макета 201:2762 заказчиком, 11.11.2026;
+       было 12.82). Плита 48.09 не менялась, текст центрирован flex'ом. */
+    border-radius: 1.71vw; font-size: 4.2667vw; line-height: 4.5552vw;
+  }
+  .method-m6-text + .method-m6-bar { margin-top: 8.6vw; }
+  .method-m6-bar + .method-m6-bar::before {   /* стрелка между плитами */
+    content: '↓'; position: absolute; left: 0; right: 0; top: -6.6vw; text-align: center;
+    font-size: 4.2667vw; line-height: 1; color: #b78455;
+  }
+  .method-m6-btn {
+    position: relative !important; left: auto !important; top: auto !important; transform: none !important;
+    width: 100% !important; height: 13.6vw !important; margin-top: 9.6vw;
+    border-radius: 2.6667vw; font-size: 4.2667vw;
+  }
+}
+
+.method-m9-crystal, .method-m10-label-m { display: none; }
+@media (max-width: 767px) and (min-height: 460px) {
+  /* ── «Этот метод не требует веры» — макет 201:2805 (375×938) ── */
+  .method-m9 { aspect-ratio: auto !important; height: auto !important; background: #060505 !important; padding: 2.9333vw 8vw 12.6vw; }
+  .method-m9 .method-m9-m { display: none !important; }
+  .method-m9 .method-m9-inner { display: flex !important; flex-direction: column; align-items: stretch; position: relative; inset: auto; z-index: 2; }
+  .method-m9-inner > * { position: relative !important; left: auto !important; top: auto !important; width: auto !important; }
+  .method-m9-title { font-size: 9.6vw; line-height: 1.222; white-space: normal; }
+  .method-m9-rule { width: 29.8667vw !important; margin-top: 5.6vw; }
+  .method-m9-p1, .method-m9-p2 { font-size: 4.2667vw; }
+  .method-m9-p1 { margin-top: 5.3333vw !important; }
+  .method-m9-p2 { margin-top: 5.3333vw !important; }
+  .method-m9-crystal { display: block; width: 117.3333vw !important; max-width: none; margin: 4vw 0 0 -16.5vw; height: auto; }
+  .method-m9-btn {
+    height: 13.6vw !important; min-width: 0 !important; margin-top: 7vw;
+    border-radius: 2.6667vw; font-size: 4.2667vw;
+  }
+  .method-m9-btn--ghost { margin-top: 7.2vw; }
+
+  /* ── «Где применяется метод» — макет 201:2822 (375×873) ── */
+  .method-m10 { aspect-ratio: auto !important; height: auto !important; background: #100b07 !important; padding: 3.2vw 8vw 12vw; }
+  .method-m10 .method-m10-m { display: none !important; }
+  .method-m10 .method-m10-deco { display: none !important; }
+  .method-m10 .method-m10-inner { display: flex !important; flex-direction: column; align-items: stretch; position: relative; inset: auto; z-index: 2; }
+  .method-m10-inner > * { position: relative !important; left: auto !important; top: auto !important; }
+  .method-m10-title { order: 0; font-size: 9.0667vw; line-height: 1.73; }
+  .method-m10-title::after {   /* разделитель под заголовком — ромб с линиями */
+    content: ''; display: block; height: 6px; margin: 1.6vw auto 0; width: 64vw;
+    background:
+      linear-gradient(45deg, transparent 35%, #ce6e2e 35% 65%, transparent 65%) center / 6px 6px no-repeat,
+      linear-gradient(90deg, rgba(206, 110, 46, 0), #ce6e2e) left center / calc(50% - 6px) 1px no-repeat,
+      linear-gradient(90deg, #ce6e2e, rgba(206, 110, 46, 0)) right center / calc(50% - 6px) 1px no-repeat;
+  }
+  .method-m10-center {
+    order: 1; width: 76.2667vw !important; height: 38.9333vw !important; margin: 7.4667vw auto 0;
+    font-size: 6.4vw; border-radius: 3.2vw;
+  }
+  .method-m10-center::after {   /* связь вниз */
+    content: ''; position: absolute; left: 50%; bottom: -9.0667vw; width: 1.5px; height: 9.0667vw;
+    background: #e88c34; box-shadow: 0 0 6px rgba(255, 140, 41, 0.7);
+  }
+  .method-m10-card {
+    width: 100% !important; height: 17.6vw !important; margin-top: 2.1333vw;
+    flex-direction: row !important; justify-content: flex-start !important;
+    gap: 4.2667vw; padding: 0 3.7333vw; border-radius: 3.2vw; font-size: 4vw;
+  }
+  .method-m10-c2 { order: 2; margin-top: 10.1333vw; }
+  .method-m10-c5 { order: 3; }
+  .method-m10-c1 { order: 4; }
+  .method-m10-c3 { order: 5; }
+  .method-m10-c4 { order: 6; }
+  .method-m10-ic { width: 11.7333vw; }
+  .method-m10-label { display: none; }
+  .method-m10-label-m { display: block; flex: 1; white-space: normal; line-height: 1.12; }
+  .method-m10-note {
+    order: 7; margin: 15vw 0 0 !important; font-size: 4.2667vw; line-height: 1.5; white-space: normal;
+    padding-top: 0;
+  }
+  .method-m10-note::before {
+    content: ''; display: block; height: 4px; width: 74.6667vw; margin: 0 auto 4.8vw;
+    background:
+      linear-gradient(45deg, transparent 35%, #ce6e2e 35% 65%, transparent 65%) center / 4px 4px no-repeat,
+      linear-gradient(90deg, rgba(206, 110, 46, 0), #ce6e2e 50%, rgba(206, 110, 46, 0)) center / 100% 1px no-repeat;
+  }
+  .method-m10-note br { display: none; }
+  .method-m10-note > span:not(:last-child)::after { content: ' '; }
+}
+
+/* FAQ «Метода» на телефоне — макет 201:2964: поле 30 (8%), ответ 15/1.5 */
+@media (max-width: 768px) and (orientation: portrait) {
+  #s-faq.method-faq .faq-bg { display: block; }
+  #s-faq.method-faq .faq-bg img { object-position: 70% top !important; }
+  #s-faq.method-faq .faq-inner { padding: 32px 8vw 40px; max-width: 100%; box-sizing: border-box; }
+  #s-faq.method-faq .faq-title { margin-bottom: 24px; }
+  #s-faq.method-faq .faq-item__q { line-height: 1.4; }
+  #s-faq.method-faq .faq-item__a { font-size: 15px; line-height: 1.5; }
+  .method-faq .faq-contact { margin-top: 20px; font-size: 16px; }
+}
+
+/* Планшет-портрет 700–768: подвал здесь десктопный (сетка 1440 / 664),
+   общие мобильные правила ≤768 давали ему чужую пропорцию */
+@media (min-width: 700px) and (max-width: 768px) and (orientation: portrait) {
+  .s12-footer.s12-figma.s12-home { aspect-ratio: 1440 / 664 !important; }
+}
+/* «Какие изменения» в горизонтальном телефоне: старые абсолютные ширины
+   колонок из прежней вёрстки сжимали текст до слова в строке */
+@media (max-height: 459px), (min-width: 768px) {
+  .method-m7-col > * { position: static !important; width: auto !important; left: auto !important; top: auto !important; }
+  .method-m7-list > * { position: relative !important; top: auto !important; left: auto !important; right: auto !important; transform: none !important; }
+}
+
+/* «Метод», hero на десктопе — по замерам макета 201:1808…1857 (сверка 03.11.2026):
+   колонка от x 153.6 и сверху 183 (раньше центровалась по высоте и стояла выше
+   на 40px и правее на 18px), кегли 12.8 / 46.08 / 16 / 16 / 12.8, отступы из
+   автолейаута макета. Значения в min(vw, px): на 1440 — px макета. */
+@media (min-width: 1024px) {
+  .method-hero { align-items: flex-start; }
+  .method-hero-inner { padding-inline: min(10.667vw, 153.6px); padding-top: min(12.739vw, 183.44px); }
+  .method-hero-overline { margin: 0; font-size: min(0.889vw, 12.8px); line-height: 1.5; letter-spacing: 0.3em; }
+  .method-hero-title { margin-top: min(1.6vw, 23.04px); font-size: min(3.2vw, 46.08px); line-height: 1.04; letter-spacing: 0.005em; }
+  .method-hero-subtitle { margin-top: min(1.778vw, 25.6px); font-size: min(1.111vw, 16px); line-height: 1.5; }
+  .method-hero-body { margin-top: min(1.244vw, 17.92px); font-size: min(1.111vw, 16px); line-height: 1.62; }
+  .method-hero-steps { margin-top: min(3.022vw, 43.52px); gap: min(0.889vw, 12.8px); }
+  .method-step-wrap { gap: min(0.889vw, 12.8px); }
+  .method-step-ic { width: min(1.955vw, 28.16px); height: min(1.955vw, 28.16px); }
+  .method-step-label { font-size: min(0.889vw, 12.8px); line-height: 1.5; }
+  .method-step-arrow { width: min(2.133vw, 30.72px); margin-top: min(0.694vw, 10px); }
+  .method-hero-actions { margin-top: min(3.264vw, 47px); }
+}
+
+/* «Все модели начинают изучать человека слишком поздно» — макет 201:2030
+   (сверка 03.11.2026). Кадр method-models-v1 — фрейм макета со скрытым
+   текстом: розовое боке, рамка «Не метафизически», плиты с иконками,
+   пунктиры, подиум и золотая черта запечены. Текст — по координатам слоёв. */
+@media (min-width: 768px), (max-height: 459px) {
+  .method-m4 { background: #efe6d5; }
+  .method-m4-overline {
+    top: 5.111%; left: 20.139%;                 /* 290,46 */
+    font-size: min(0.903vw, 13px); line-height: 1.36; letter-spacing: 0.145em; color: #8a5420;
+  }
+  .method-m4-title {
+    top: 10.111%; left: 20.139%; width: auto; white-space: nowrap;   /* 290,91 */
+    font-size: min(2.471vw, 35.584px); line-height: 1.14;
+  }
+  .method-m4-para {
+    top: 27.012%; left: 20.139%; width: 21.042%;                     /* 290,243 · w303 */
+    font-size: min(1.111vw, 16px); line-height: 1.6;
+  }
+  .method-m4-q {
+    top: 50.123%; left: 20.139%; width: 18.542%;                     /* 290,451 · w267 */
+    font-size: min(1.111vw, 16px); line-height: 1.5;
+  }
+  .method-m4-func {
+    top: 64.4%; left: 20.208%;                                       /* 291,579.6 */
+    font-size: min(0.889vw, 12.8px); line-height: 1.5;
+  }
+  .method-m4-box {
+    top: 67.29%; left: 20.046%; width: 24.028%; transform: none;     /* 288.67,605.6 */
+    align-items: flex-start; gap: min(0.778vw, 11.2px);
+  }
+  .method-m4-box-q { border-color: transparent; width: min(1.806vw, 26px); height: min(1.806vw, 26px); font-size: min(0.933vw, 13.44px); color: #8a5420; }
+  .method-m4-box-text { width: min(21.458vw, 309px); font-size: min(1.111vw, 16px); line-height: 1.4; }
+  .method-m4-label {
+    left: 52.569%; width: 26.875%;                                   /* плита 757 · w387 */
+    font-size: min(0.871vw, 12.544px); letter-spacing: 0.03em;
+  }
+  .method-m4-podium-q {
+    left: 65.833%; top: 57.556%; transform: none;                     /* 948,518 */
+    font-size: min(4.356vw, 62.72px); line-height: 1.5;
+  }
+  .method-m4-podium {
+    left: 66.667%; top: 69.222%; width: 30%; transform: translateX(-50%);   /* центр 960, 623 */
+    font-size: min(0.987vw, 14.208px); line-height: 1.35; letter-spacing: 0.04em;
+  }
+}
+
+/* «Если хочется исследовать глубже» — макет 201:2211 (1440×775, сверка
+   03.11.2026). Кадр method-deeper-v1 — фрейм макета со скрытым текстом:
+   рамка, руки, карточки с иконками и стрелками запечены. */
+@media (min-width: 768px), (max-height: 459px) {
+  .method-m11 { aspect-ratio: 1440 / 775; }
+  .method-m11-title { top: 29.039%; font-size: min(3.2vw, 46.08px); line-height: 1.0667; }   /* 225 */
+  .method-m11-sub { top: 44.67%; font-size: min(1.111vw, 16px); line-height: 1.5; }          /* 346 */
+  .method-m11-card {
+    top: 64.387%; transform: translateX(-50%);                                              /* 420+79 */
+    width: 14.167%; font-size: min(1.067vw, 15.36px); line-height: 1.3;
+  }
+  .method-m11-c1 { left: 33.819%; }   /* 386+101 */
+  .method-m11-c2 { left: 50.069%; }   /* 620+101 */
+  .method-m11-c3 { left: 66.250%; }   /* 853+101 */
+  .method-m11-link { top: 54.194%; height: 19.871%; width: 14.167%; }   /* 420 · 204×154 */
+  .method-m11-l1 { left: 33.889%; }
+  .method-m11-l2 { left: 50.139%; }
+  .method-m11-l3 { left: 66.319%; }
+}
+
+/* ══ Главная, первый экран на телефоне — 375×667 (просьба заказчика 04.11.2026) ══
+   Макет 201:746 нарисован на 375×716, и при экране 667 вторая кнопка
+   уходила за край. Блок ужат до 667: верх (надстрочник, заголовок, линия,
+   «АННЫ МЕДВЕДЕВОЙ») стоит как в макете, а 49px сняты с нижних зазоров
+   пропорционально (91/69/47 → 70/53/35). Кадр прижат к верху, чтобы
+   запечённая золотая линия осталась на 287 — между строками заголовка.
+   Кнопки — 47 по высоте с зазором 12, как в макете (были 54 и 5).
+   Фрейм макета 201:746 тоже ужат до 375×667 (04.11.2026), позиции совпадают.
+   Всё в vw от 375.
+   05.11.2026 — правки заказчика в макете 201:746: надстрочник 120, подзаголовок
+   Raleway Light 16 на 367, кнопки подняты на 479/553 (зазор 27). */
+@media (max-width: 768px) and (orientation: portrait) {
+  #s1 { height: 177.8667vw !important; aspect-ratio: 375 / 667 !important; }
+  .s1-m-bg img { object-position: center top !important; }
+  .s1-m-tagline  { top: 32vw; }         /* 120 */
+  .s1-m-title1   { top: 58.1333vw; }    /* 218 */
+  .s1-m-title3   { top: 78.9333vw; }    /* 296 */
+  .s1-m-subtitle { top: 97.8667vw; }    /* 367 */
+  .s1-m-btn {
+    top: 127.7333vw;                     /* 479 */
+    height: 12.5333vw;                   /* 47 — высота кнопки в макете */
+    padding-top: 0; padding-bottom: 0;
+  }
+  .s1-m-btn--secondary { top: 147.4667vw; }   /* 553 */
+}
+
+/* «Метод», плеер (10.11.2026): постер — кадр из ролика, ▶ без круга и
+   подписи, как на главной. Треугольник по центру кадра: 36px на десктопе,
+   20px на телефоне (размеры главной). */
+.method-m2-player .lyt__brand-play--plain,
+.m2m-player .lyt__brand-play--plain {
+  left: 50%;
+  top: 50%;
+  width: 36px;
+  transform: translate(-50%, -50%);
+}
+.method-m2-player .lyt__btn--brand:hover .lyt__brand-play--plain,
+.m2m-player .lyt__btn--brand:hover .lyt__brand-play--plain { transform: translate(-50%, -50%) scale(1.06); }
+.m2m-player .lyt__brand-play--plain { width: 5.3333vw; }   /* 20/375 */
+/* Плеер «Метода» на десктопе шире 16:9 (588×262), и по центру кадр терял
+   верх слова «МЕТОД» — прижимаем кадр к верху, срезается низ с ноутбуком. */
+.method-m2-player .lyt__poster,
+.m2m-player .lyt__poster { object-position: center top; }
+
+/* «Метод», стык «Не требует веры» → «Где применяется» (10.11.2026): высоты
+   секций дробные, и между кадрами просвечивала тёмная подложка m10 (#26262a)
+   волосяной линией. Кромки кадров совпадают (низ m9 222,202,184 · верх m10
+   226,206,189), поэтому m10 просто заходит на m9 на 1px. */
+.method-m10 { margin-top: -1px; }
+
+/* «Метод», «Не требует веры» на планшете 768–1279 (10.11.2026): кегль абзацев
+   поднят до 14px@1024, а колонка осталась макетной (27%) — первый абзац рос до
+   7 строк и наезжал на второй. Колонка шире, второй абзац ниже. */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .method-m9-p1,
+  .method-m9-p2 { width: 34%; }
+  .method-m9-p2 { top: 64%; }
+}
+
+/* «Метод», десктоп и планшет: стык «Не требует веры» → «Где применяется»
+   (10.11.2026, просьба заказчика). Тон кромок кадров совпадает (≈227,209,193
+   по колонкам), но у m9 снизу обрывается мраморный пол, а m10 начинается
+   гладким фоном — смена текстуры читалась линией. Возвращена встречная
+   растушёвка в общий тон; телефон не затронут. */
+@media (min-width: 768px) {
+  .method-m9.method-m9 { --seam-next: 227 209 193; }
+  .method-m10.method-m10 { --seam-prev: 227 209 193; }
+  .method-m9.method-m9::after { display: block; height: 14%; }
+  .method-m10.method-m10::before { display: block; height: 12%; }
+}
+
+/* /mentorship#retreat — якорь «Ближайший ретрит» (ссылка с карточки «Ретриты»
+   на «Методе», 10.11.2026): заголовок блока не прячется под фиксированной шапкой. */
+#retreat { scroll-margin-top: 72px; }
+@media (max-width: 768px) { #retreat { scroll-margin-top: 56px; } }
+
+/* «Метод», «Если хочется исследовать глубже» (10.11.2026): оранжевые иконки
+   и стрелки перекрашены в кадрах (method-deeper-v2 / method-block11-mobile-v4)
+   в #CE6E2E — цвет блока «Где применяется». Ховер карточек — тот же, что у
+   .method-m10-card: медная рамка и подъём на 1px. Карточки запечены в кадр,
+   поэтому рамку рисует кликабельный оверлей по контуру карточки (радиус 10/1440). */
+.method-m11-link {
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: min(0.694vw, 10px);
+  transition: border-color 0.3s, transform 0.3s;
+}
+.method-m11-link:hover {
+  background-color: transparent;
+  border-color: #ce6e2e;
+  transform: translateX(-50%) translateY(-1px);
+}
+
+/* «Где применяется»: неактивная карточка (сейчас «Супервизии», 10.11.2026) —
+   без ссылки, ховер-рамка и подъём отключены. */
+.method-m10-card--off { cursor: default; }
+.method-m10-card--off:hover { border-color: rgba(110, 88, 70, 0.9); transform: none; }
+
+/* «Метод», «Отзывы» на телефоне — макет 201:2891 (375×660, сверка 10.11.2026).
+   ⚠️ Десктопные правила `.home-reviews--method` специфичнее общего мобильного
+   блока: заголовок оставался 28px (clamp) вместо 36, затемнение — 88px вместо
+   260. Здесь всё переопределено от 375: заголовок 13 (капслоком, как в макете),
+   подзаголовок 65, карточки 108, пагинатор 553, кнопка 583, секция 660.
+   Свой кадр — слой 201:2892 (`bgSrcMobile`). */
+.home-reviews-bg-m { display: none; }
+@media (max-width: 699px) and (orientation: portrait) {
+  .home-reviews--method { padding: 3.4667vw 0 6.9333vw; }                       /* 13 / 26 */
+  .home-reviews--method .home-reviews-bg-d { display: none; }
+  .home-reviews--method .home-reviews-bg-m { display: block; object-position: center top; }
+  .home-reviews--method::before {
+    height: 69.3333vw;                                                           /* 260 */
+    background: linear-gradient(180deg, rgba(13, 10, 8, 0) 0%, rgba(13, 10, 8, 0.55) 35%, rgba(13, 10, 8, 0.45) 65%, rgba(13, 10, 8, 0) 100%);
+  }
+  .home-reviews--method .home-reviews-title {
+    font-size: 9.6vw; line-height: 1.12; text-transform: uppercase; color: #fff;  /* 36 / 40.3 */
+  }
+  .home-reviews--method .home-reviews-subtitle {
+    margin-top: 3.2vw; font-size: 4.2667vw; line-height: normal;                 /* 12 · 16 */
+    color: rgba(255, 245, 239, 0.7);
+  }
+  .home-reviews--method .reviews-marquee { margin-top: 6.4vw; }                 /* 24 */
+  .home-reviews--method .reviews-pager { margin-top: 6.4vw; }                   /* 24 */
+  .home-reviews--method .home-reviews-cta { margin-top: 6.4vw; height: 13.6vw; }   /* 24 · 51 */
+  .home-reviews--method .review-card__more { font-size: 3.3333vw; line-height: normal; }   /* 12.5 */
+  .home-reviews--method .review-card { height: 112.2667vw; }                    /* 421 */
+}
+
+/* «Метод», «Принципы» на телефоне — макет 201:2572 (375×988, сверка 10.11.2026).
+   Прежняя сборка шла по старому референсу: кадр со запечённым ромбом и другой
+   кадровкой, заголовок на 48, карточки с 285, секция 1079. Теперь кадр на
+   всю секцию (слой 201:2573, видимая часть), стык сверху — слой 201:2575,
+   заголовок 31.5, карточки с 206, низ 33 под последней карточкой. */
+@media (max-width: 767px) and (min-height: 460px) {
+  .method-m3-m { padding-top: 54.9333vw; }                       /* 206 */
+  .m3m-bg {
+    top: 0; bottom: 0; height: auto; aspect-ratio: auto;
+    -webkit-mask-image: none; mask-image: none;
+  }
+  .m3m-bridge {
+    position: absolute; left: 0; top: 0; z-index: 1;
+    width: 100%; height: 18.6667vw;                              /* 70 */
+    pointer-events: none;
+  }
+  .m3m-title { top: 8.4vw; line-height: 9.5573vw; font-size: 7.4667vw; text-transform: none; }   /* 31.5 · 35.84 · 28; в макете обычный регистр */
+  .m3m-cards { padding-bottom: 8.8vw; }                         /* 33 */
+  /* строка 20.33: в макете высоты текста округлены — 2/3/4 строки = 41/61/81 */
+  .m3m-tx { line-height: 5.4222vw; }
+}
+
+/* «Метод», «Все модели…» на телефоне — сверка с макетом 201:2613 (375×1385,
+   10.11.2026). Был сдвиг до −73px ниже подиума: прежний подиум (свой ассет +
+   drop-shadow) был компактнее макетного. Теперь подиум — рендер слоя 201:2695
+   (`method-m4-podium-mobile-v1.webp`, 3x, обрезается краем секции, как в
+   макете), пунктиры 201:2693/2694 — псевдоэлементами. Вертикали из макета:
+   надстрочник 44, линия 72, заголовок 96 (строка 31), абзац 236, плиты 400 с
+   шагом 57.56, пунктир 809, подиум 828, подпись 894, вопрос 1010, рамка 1104,
+   кнопка 1253. ⚠️ Блок `.img` тега `<img>`: max-width снят — картинка шире колонки. */
+.m4m-podium-img { display: none; }
+@media (max-width: 767px) and (min-height: 460px) {
+  .m4n-overline {
+    padding-bottom: 2.7573vw; line-height: 4.7104vw;                       /* до линии 72 · строка 17.66 */
+    font-size: 3.4667vw; letter-spacing: 0.1449em; white-space: nowrap;   /* 13 · 1.884 */
+  }
+  .m4n-title { margin-top: 6.1333vw; line-height: 8.2667vw; }            /* 96 · строка 31 */
+  .m4n-para { margin-top: 12.5333vw; line-height: 6.8267vw; }            /* 236 · 25.6 */
+  .m4n .m4m-pills { margin-top: 9.6vw; gap: 4.0613vw; }                   /* 400 · шаг 57.56 */
+  /* Плита 201:2623 — грань: мрамор + тон rgba(214,184,170,0.62) + блик сверху,
+     рамка 0.68, торец снизу (мрамор + rgba(176,140,120,0.5) ≈ 212,186,167),
+     тень 0 6.77 13.54. Прежний ассет `method-block4-pill-flat.png` был светлее. */
+  .m4n .m4m-pill {
+    min-height: 11.288vw; box-sizing: border-box;                        /* грань 42.33 */
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 50%, rgba(102, 71, 46, 0.08) 100%),
+      linear-gradient(rgba(214, 184, 170, 0.62), rgba(214, 184, 170, 0.62)),
+      url('/images/content/method-m4-marble-v1.webp') center / cover;
+    border: 0.68px solid rgba(196, 170, 148, 0.5);
+    border-radius: 5.6435vw;                                              /* 21.16 */
+    box-shadow:
+      inset 0 1.27px 0.85px rgba(255, 255, 255, 0.6),
+      0 2.2565vw 0 0 rgb(212, 186, 167),                                 /* торец 8.46 */
+      0 4.0613vw 3.6117vw rgba(89, 56, 31, 0.22);
+    filter: none;
+  }
+
+  .m4n .m4m-podium {
+    display: block; position: relative;
+    margin: 5.76vw 0 0; width: auto; height: 50.6133vw;                   /* 809.3 · до 999 */
+  }
+  .m4n .m4m-podium::before {                                              /* пунктир 201:2693 */
+    content: ''; position: absolute; left: 0.6187vw; top: 0; width: 84vw; height: 0;
+    border-top: 1px dashed rgba(182, 119, 46, 0.7);
+  }
+  .m4n .m4m-podium::after {                                               /* пунктир 201:2694 */
+    content: ''; position: absolute; left: 43.3493vw; top: 1.2453vw; width: 0; height: 4.1483vw;
+    border-left: 1px dashed rgba(182, 119, 46, 0.7);
+  }
+  .m4n .m4m-podium-img {
+    display: block; position: absolute; z-index: 0;
+    left: -6.8453vw; top: 4.984vw; width: 102.0444vw; max-width: none; height: auto;   /* 4.33 · 828 · 382.7 */
+    pointer-events: none;
+  }
+  .m4n .m4m-podium-cyl { position: static; aspect-ratio: auto; }
+  .m4n .m4m-podium-disk { display: none; }
+  .m4n .m4m-podium-q {
+    top: 0.8347vw; left: 1.0667vw; right: 0;                               /* 812.4 · глиф по центру 191 */
+    font-size: 13.0085vw; line-height: 19.5128vw; color: #241c12;           /* 48.78 / 73.17 */
+  }
+  .m4n .m4m-podium-t {
+    top: 22.6133vw; bottom: auto; left: 0; right: 0; transform: translateX(1.8507vw);   /* 894.1 · центр 194.4 */
+    font-size: 2.9469vw; line-height: 3.9781vw; letter-spacing: 0.04em; color: #241c12;  /* 11.05 / 14.92 */
+  }
+  .m4n-q { margin-top: 2.96vw; }                                           /* 1010.1 */
+  .m4n-box { margin-top: 5.8667vw; padding-bottom: 3.7333vw; }            /* 1104.1 · рамка 101 */
+}
+.m4m-links { display: none; }
+@media (max-width: 767px) and (min-height: 460px) {
+  .m4n .m4m-pills { position: relative; }
+  .m4n .m4m-links {                                                        /* 201:2616: x 192.03, y 453.33, 4.23×291.2 */
+    display: block; position: absolute; z-index: 0;
+    left: 44.808vw; top: 14.2213vw; width: 1.1288vw; height: 77.6533vw;
+    pointer-events: none;
+  }
+  .m4n .m4m-pill { z-index: 1; }
+}
+
+/* «Метод», стык «Принципы» → «Все модели…» на телефоне (10.11.2026, просьба
+   заказчика). У кадра m4 оставалась маска старой сборки (прозрачные верхние 4%,
+   проявление до 13%) — сквозь неё на 50–120px виднелась голая персиковая
+   заливка #f4d7ba, и она резала кремовый низ «Принципов» (245,231,222) линией.
+   В макете 201:2613 маски нет: кадр (слой 201:2614) на всю секцию 1385, его
+   верх 246,231,224 — тот же тон, что низ «Принципов». Высота 97.7% от старого
+   правила тоже снята (кадр кончался на 1353). Подложка — градиент макета. */
+@media (max-width: 767px) and (min-height: 460px) {
+  .method-m4 { background: linear-gradient(180deg, #f6dbbf 0%, #f2d3b5 100%); }
+  .method-m4 .m4m-bg { top: 0; height: auto; -webkit-mask-image: none; mask-image: none; }
+}
+@media (max-width: 767px) and (min-height: 460px) {
+  /* Боке кадра начинается от самого края — короткая растушёвка (60px) в тон
+     низа «Принципов» 245,231,222, чтобы текстура проявлялась, а не обрывалась */
+  .method-m4 .m4m-bg::after {
+    content: ''; position: absolute; left: 0; right: 0; top: 0; z-index: 1;
+    height: 16vw; pointer-events: none;
+    background: linear-gradient(180deg, rgb(245, 231, 222) 0%, rgba(245, 231, 222, 0.6) 45%, rgba(245, 231, 222, 0) 100%);
+  }
+}
+
+/* «Метод», «Исследуемая гипотеза» на телефоне — сверка с макетом 201:2720
+   (375×1153, 10.11.2026). Было: ниже второго ромба всё на 5–12px выше макета
+   (последняя строка «генеративным принципом» 33 вместо 30, шаг списка 35.6
+   вместо 36.6), ромб маркера 7 вместо 9 и не было перемычек между маркерами
+   (слои 201:2734…2738). Вертикали макета: надстрочник 480, ромб 511.5, текст
+   540, ромб 684, вступление 710, пункты с 787.5, разделитель 1026.5, кнопка 1066.5. */
+@media (max-width: 767px) and (min-height: 460px) {
+  .m5n { padding: 10.6667vw 8vw 9.4667vw; }                               /* 480 · низ 35.5 */
+  .m5n-rule { width: 73.0667vw; margin: 3.2vw 0 6vw 0.2667vw; }          /* ромб 511.5 · линия 40…305 */
+  .m5n-main + .m5n-rule { margin: 6.4vw 0 5.3333vw 0.2667vw; }           /* ромб 684 · вступление 710 */
+  .m5n-main .m4-hl { line-height: 8vw; }                                  /* строка 30, как остальные */
+  .m5n-list { margin-top: 6.8vw; }                                        /* 787.5 */
+  .m5n-list li + li { margin-top: 3.36vw; }                               /* шаг 36.6 */
+  .m5n-list li::before {                                                  /* маркер 201:2739/2740: кольцо 16 + ромб 9 */
+    border: 0; border-radius: 0; background: url('/images/icons/method/hyp-marker.svg') center / contain no-repeat;
+  }
+  .m5n-list li::after {                                                   /* перемычка 201:2734…: x 37.5, от кольца до следующего */
+    left: 1.9999vw; top: 5.3333vw; width: 1px; height: 5.4933vw;
+    background: rgba(183, 132, 85, 0.9); transform: none;
+  }
+  .m5n-list li:last-child::after { display: none; }
+  .m5n-dots { width: 81.6vw; margin: 8.5333vw 0 0 0.8vw; }               /* 1026.5 · 33…339 */
+  .m5n-btn { margin-top: 8.5333vw; }                                      /* 1066.5 */
+}
+@media (max-width: 767px) and (min-height: 460px) {
+  .m5n-caption { bottom: 2.8vw; }                                         /* подпись 410 (201:2725) */
+}
+@media (max-width: 767px) and (min-height: 460px) {
+  /* Нижний разделитель 201:2757…2759: ромб 8×8 заливкой (градиентный приём
+     рисовал косую чёрточку) + пунктир с шагом 4, линии по 145 */
+  .m5n-dots {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23AA744E'/%3E%3C/svg%3E") center / 8px 8px no-repeat,
+      repeating-linear-gradient(90deg, #aa744e 0 1px, transparent 1px 4px) left center / 38.6667vw 1.2px no-repeat,
+      repeating-linear-gradient(90deg, #aa744e 0 1px, transparent 1px 4px) right center / 38.6667vw 1.2px no-repeat;
+  }
+}
+
+/* «Метод», «Не требует веры» на телефоне — сверка с макетом 201:2805 (375×938,
+   10.11.2026). ⚠️ Кристалл на подиуме (`method-crystal-mobile-v1.png` = группа
+   201:2814, 440×351.5) — ленивая картинка без высоты: пока она не загружена,
+   высота 0, и при нулевой высоте Chrome её не грузит вовсе — блок схлопывался
+   до 633 вместо 938, кнопки вставали сразу под текст. Теперь у неё width/height
+   в разметке и пропорция в CSS. Вертикали: правило 121, абзац 151, второй абзац
+   через 16, сцена с 385 (на 4px заходит под абзац), кнопки 762.5 / 840.5. */
+@media (max-width: 767px) and (min-height: 460px) {
+  .method-m9-rule { margin-top: 5.8667vw; }                               /* 121 */
+  .method-m9-p1 { margin-top: 6vw !important; }                           /* 151 */
+  .method-m9-p2 { margin-top: 4.2667vw !important; }                      /* +16 */
+  .method-m9-crystal { aspect-ratio: 440 / 351.46; margin-top: -0.6933vw; }   /* сцена с 385 */
+}
+@media (max-width: 767px) and (min-height: 460px) {
+  /* В макете вместо «—» двойной пробел, и абзац ложится в 6 строк; с верным
+     тире «сессии,» уезжала на 7-ю и всё ниже опускалось на 27.5. −0.01em
+     (0.16px) возвращает раскладку макета, текст не трогаем. */
+  .method-m9-p1 { letter-spacing: -0.01em; }
+}
+
+/* «Метод», «Где применяется метод» на телефоне — сверка с макетом 201:2822
+   (375×873, 10.11.2026). Было: заголовок со строкой 58.8 + разделитель давали
+   центральную карточку на 111 вместо 123, все карточки и подпись выше на
+   12–28px, секция 828 вместо 873; подпись рвалась «все проекты / Академии ДНК
+   Реальности» вместо макетного «все проекты Академии / ДНК Реальности».
+   Вертикали: заголовок 12, разделитель 87, карточка 123, плашки 307/381/457/
+   534/611 (зазоры в макете 8/10/11/11), разделитель 719, подпись 740.65. */
+.method-m10-note-m { display: none; }
+@media (max-width: 767px) and (min-height: 460px) {
+  .method-m10-title { line-height: 15.6667vw; }                               /* 58.75 */
+  .method-m10-title::after { margin-top: 4.0667vw; }                          /* разделитель 87…91 */
+  .method-m10-center { margin-top: 8.2667vw; }                                /* 123 */
+  .method-m10-c1 { margin-top: 2.6667vw; }                                    /* 457 */
+  .method-m10-c3, .method-m10-c4 { margin-top: 2.9333vw; }                    /* 534 · 611 */
+  .method-m10-note { margin-top: 11.2vw !important; }                         /* разделитель 719 */
+  .method-m10-note::before { margin-bottom: 4.7067vw; }                        /* текст 740.65 */
+  .method-m10-note-d { display: none; }
+  .method-m10-note-m { display: block; white-space: pre-line; }
+  .method-m10 { padding-bottom: 16.0933vw; }                                   /* низ 873 */
+}
+@media (max-width: 767px) and (min-height: 460px) {
+  /* Разделители 201:2826 и 201:2848 — линия, гаснущая к краям, со светящейся
+     точкой по центру (SVG макета). Градиентный «ромб» рисовал косую чёрточку. */
+  .method-m10-title::after {
+    height: 5.3333vw; width: 64vw; margin-top: 2.2vw;                         /* 240×20, линия на 89 */
+    background: url('/images/icons/method/gde-rule-m-top.svg') center / 100% 100% no-repeat;
+  }
+  .method-m10-center { margin-top: 6.4vw; }                                  /* 123 */
+  .method-m10-note { margin-top: 9.2533vw !important; }
+  .method-m10-note::before {
+    height: 4.8696vw; width: 74.6667vw; margin: 0 auto 2.8507vw;              /* 280×18.26, линия на 720.8 */
+    background: url('/images/icons/method/gde-rule-m-bottom.svg') center / 100% 100% no-repeat;
+  }
+}
+
+/* «Метод», «Если хочется исследовать глубже» на телефоне — пересобран по
+   макету 201:2861 (375×667, 10.11.2026). Был запечённый кадр с рамкой,
+   руками и карточками и прозрачные ссылки поверх. Теперь всё по слоям: фон
+   201:2862, руки 201:2889/2890 (поверх всего, как в макете), карточки
+   287×72 с шагом 84 от 268 — живые ссылки с ховером как у «Где применяется».
+   Координаты в vw от 375. */
+.m11n-card, .m11n-fade, .m11n-hand { display: none; }
+@media (max-width: 767px) and (min-height: 460px) {
+  .method-m11 { aspect-ratio: 375 / 667; background: #0c0b0a; overflow: hidden; }
+  .m11m-bg img { object-fit: cover; }
+  .m11m-title {
+    top: 29.0667vw; left: 50%; right: auto; width: 76.5333vw; transform: translateX(-50%);   /* 109 · 287 */
+    white-space: pre-line; font-size: 8.5333vw; line-height: 8.2667vw; color: #f2ede4;      /* 32 / 31 */
+  }
+  .m11m-sub {
+    top: 51.2vw; left: 50%; right: auto; width: 76.5333vw; transform: translateX(-50%);       /* 192 */
+    white-space: pre-line; font-size: 4.2667vw; line-height: 6.4vw; color: #9a948b;         /* 16 / 24 */
+  }
+  .m11m-label, .m11m-link { display: none; }
+
+  .m11n-card {
+    display: block; position: absolute !important; z-index: 2;
+    left: 11.7333vw; width: 76.5333vw; height: 19.2vw; box-sizing: border-box;            /* 44 · 287×72 */
+    border: 1px solid rgba(110, 88, 70, 0.9); border-radius: 3.2vw;
+    background: linear-gradient(180deg, rgba(36, 33, 30, 0.92), rgba(22, 20, 18, 0.95));
+    box-shadow: inset 0 1px 0 rgba(255, 200, 150, 0.08);
+    filter: drop-shadow(0 8px 9px rgba(0, 0, 0, 0.6));
+    text-decoration: none; color: #dcd5ca;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .m11n-card--1 { top: 71.4667vw; }                                          /* 268 */
+  .m11n-card--2 { top: 93.8667vw; }                                          /* 352 */
+  .m11n-card--3 { top: 116.2667vw; }                                         /* 436 */
+  .m11n-card:hover { border-color: #ce6e2e; transform: translateY(-1px); }
+  .m11n-ic { position: absolute; left: 4.8533vw; top: 3.7867vw; height: auto; }   /* 18.2 · 14.2 */
+  .m11n-ic--person { width: 10.0267vw; }                                     /* 37.6 */
+  .m11n-ic--academy { width: 7.36vw; }                                       /* 27.6 */
+  .m11n-ic--doc { width: 6.56vw; }                                           /* 24.6 */
+  .m11n-arrow { position: absolute; left: 66.4533vw; top: 7.7867vw; width: 4.4267vw; height: auto; }   /* 249.2 · 29.2 */
+  /* подпись — по центру поля между иконкой и стрелкой (центр 157, макет 158.5/156.5);
+     у «Академии мастеров» в макете центр 143 */
+  .m11n-label {
+    position: absolute; left: 17.0667vw; right: 9.8667vw; top: 6.6667vw;     /* 64…250 · 25 */
+    text-align: center; white-space: nowrap;
+    font-family: var(--font-body); font-weight: 400; font-size: 4vw; line-height: 5.3248vw;   /* 15 / 19.97 */
+  }
+  .m11n-card--2 .m11n-label { transform: translateX(-3.7333vw); }
+
+  .m11n-fade {                                                               /* 201:2888: 588…705, к тону FAQ */
+    display: block; position: absolute !important; z-index: 2; left: 0; right: 0;
+    top: 156.8vw; height: 31.2vw; pointer-events: none;
+    background: linear-gradient(180deg, rgba(6, 5, 4, 0), #060504);
+  }
+  .m11n-hand { display: block; position: absolute !important; z-index: 3; pointer-events: none; max-width: none; height: auto; }
+  .m11n-hand--robot { left: 30.6667vw; top: 131.7333vw; width: 80vw; }       /* 115 · 494 · 300 */
+  .m11n-hand--flowers { left: -10.9333vw; top: 0.8vw; width: 80vw; }         /* −41 · 3 · 300 */
+}
+@media (max-width: 767px) and (min-height: 460px) {
+  /* в Figma координаты детей карточки — от внешнего края, у нас — изнутри рамки 1px */
+  .m11n-ic { left: 4.5867vw; top: 3.52vw; }                                   /* 18.2 · 14.2 от края */
+  .m11n-arrow { left: 66.1867vw; top: 7.52vw; }                               /* 249.2 · 29.2 */
+  .m11n-label { top: 6.4vw; }                                                 /* 25 */
+}
+@media (max-width: 767px) and (min-height: 460px) {
+  /* Стык «Исследовать глубже» → FAQ: у блока выше растушёвка макета (201:2888)
+     к краю секции доходит до 0.675 тона #060504 (≈7), верх кадра FAQ ≈12–27
+     с искрами. Встречная растушёвка 40px от 0.7 того же тона сводит шов (≈9). */
+  .method-faq::before {
+    content: ''; position: absolute; left: 0; right: 0; top: 0; z-index: 1;
+    height: 10.6667vw; pointer-events: none;
+    background: linear-gradient(180deg, rgba(6, 5, 4, 0.7), rgba(6, 5, 4, 0));
+  }
+}
+
+/* «Метод», FAQ на телефоне — сверка с макетом 201:2964 (375×655, 10.11.2026).
+   Было: секция 679, иконка 16 со светлыми палочками #e8c98a (в макете 20 и
+   #a07840), строка вопроса 22.4 (в макете две строки = 44), зазор вопрос →
+   ответ 14 вместо 10, ссылка «Не нашли ответ?» строкой 24 и запас под ней 40.
+   Вертикали: заголовок 32 (44), список 96, пункты 73/51, ссылка 585, низ 655. */
+@media (max-width: 767px) and (min-height: 460px) {
+  #s-faq.method-faq .faq-inner { padding-bottom: 8.5333vw; }                  /* 32 */
+  #s-faq.method-faq .faq-title { line-height: 11.7333vw; margin-bottom: 5.3333vw; }   /* 44 · список 96 */
+  #s-faq.method-faq .faq-item__q { line-height: 5.8667vw; }                    /* 22 */
+  #s-faq.method-faq .faq-item__icon { width: 5.3333vw; height: 5.3333vw; }     /* 20 */
+  #s-faq.method-faq .faq-item__icon::before { width: 5.3333vw; background: #a07840; }
+  #s-faq.method-faq .faq-item__icon::after { height: 5.3333vw; background: #a07840; }
+  #s-faq.method-faq .faq-item__a {                                              /* 15 / 23 · зазор 10 · низ 14 */
+    line-height: 6.1333vw; margin-top: -1.0667vw; padding-bottom: 3.7333vw;
+  }
+  .method-faq .faq-contact { line-height: 5.0667vw; }                          /* 19 */
+}
+@media (max-width: 767px) and (min-height: 460px) {
+  /* inline-block на строке родителя 24px добавлял 2.5px снизу */
+  .method-faq .faq-contact { display: block; }
+}
+
+/* FAQ «Метода» на телефоне — фон по макету 201:2965…2968: подложка #060504,
+   кадр «созвездия и трещина» с прозрачностью 0.6 (`bgSrcMobile`), вуаль слева
+   под текстом и растушёвка снизу. Открытый вопрос — белый, как в макете. */
+.faq-bg-m { display: none; }
+@media (max-width: 767px) and (min-height: 460px) {
+  #s-faq.method-faq { background: #060504; }
+  #s-faq.method-faq .faq-bg { height: 100%; }
+  #s-faq.method-faq .faq-bg .faq-bg-d { display: none; }
+  #s-faq.method-faq .faq-bg .faq-bg-m { display: block; opacity: 0.6; object-position: center top !important; }
+  #s-faq.method-faq .faq-bg::after {
+    content: ''; display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(6, 5, 4, 0) calc(100% - 21.3333vw), #060504 100%),
+      linear-gradient(90deg, rgba(5, 5, 4, 0.55) 0%, rgba(5, 5, 4, 0.35) 70%, rgba(5, 5, 4, 0) 100%);
+  }
+  #s-faq.method-faq .faq-item--open .faq-item__q { color: #fff5ef; }
+}
+
+/* «Метод», горизонтальный телефон (667×375 и подобные, 11.11.2026, просьба
+   заказчика «убрать жёсткие стыки»). Здесь раскладка десктопная, а растушёвки
+   стыков отключены общим правилом (`@media all` выше): кадры макета стыкуются
+   по тону, но на телефоне смена текстуры на шве читается линией. Замер кромок
+   по 13 колонкам на 667: тон с обеих сторон шва совпадает (±3), поэтому
+   растушёвка встречная, в общий тон — цвет экранов она не меняет.
+   Стыки и тона (низ верхнего / верх нижнего блока):
+     «Отзывы» → «Принципы»        241,222,208
+     «Гипотеза» → «Следствие»      230,210,203
+     «Следствие» → «Не требует веры» 224,205,188
+     «Не требует веры» → «Где применяется» 226,207,189 (на ≥768 уже есть)
+   Цитата (тёмная полоса между светлыми блоками) — резкая и на десктопе,
+   это решение макета, её не трогаем. */
+@media (max-width: 1023px) and (max-height: 459px) and (orientation: landscape) {
+  .method-m5.method-m5   { --seam-next: 230 210 203; }
+  .method-m6.method-m6   { --seam-prev: 230 210 203; --seam-next: 224 205 188; }
+  .method-m9.method-m9   { --seam-prev: 224 205 188; --seam-next: 226 207 189; }
+  .method-m10.method-m10 { --seam-prev: 226 207 189; }
+  .method-m3.method-m3   { --seam-prev: 241 222 208; }
+  .method-m5.method-m5::after,
+  .method-m6.method-m6::before, .method-m6.method-m6::after,
+  .method-m9.method-m9::before, .method-m9.method-m9::after,
+  .method-m10.method-m10::before,
+  .method-m3.method-m3::before { display: block; height: 12%; }
+  /* У «Гипотезы» справа фото (x ≥ 62%): растушёвка его забеливала —
+     над фото гасим её так же, как над сколом. */
+  .method-m5.method-m5::after {
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 1.5%, transparent 5%, transparent 17%, #000 25%, #000 59%, transparent 62%);
+            mask-image: linear-gradient(90deg, #000 0%, #000 1.5%, transparent 5%, transparent 17%, #000 25%, #000 59%, transparent 62%);
+  }
+  /* Скол в кадрах m5…m10 идёт из блока в блок у левого края (x ≈ 4…17%) —
+     растушёвка поверх него рвала трещину светлой полосой. Над сколом её
+     гасим маской (только полоса трещины: слева от неё фон, и шов там виден). */
+  .method-m6.method-m6::before, .method-m6.method-m6::after,
+  .method-m9.method-m9::before, .method-m9.method-m9::after,
+  .method-m10.method-m10::before {
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 1.5%, transparent 5%, transparent 17%, #000 25%);
+            mask-image: linear-gradient(90deg, #000 0%, #000 1.5%, transparent 5%, transparent 17%, #000 25%);
+  }
+
+  /* «Отзывы» → «Принципы»: у «Отзывов» свой ::before (затемнение под
+     заголовком), ::after свободен — им уводим низ в тон верха «Принципов». */
+  .home-reviews--method::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0;
+    height: 12%; z-index: 1; pointer-events: none;
+    background: linear-gradient(180deg,
+      rgb(241 222 208 / 0) 0%, rgb(241 222 208 / 0.06) 26%,
+      rgb(241 222 208 / 0.30) 52%, rgb(241 222 208 / 0.72) 78%,
+      rgb(241 222 208 / 0.95) 92%, rgb(241 222 208 / 1) 100%);
+  }
+  /* Шов на дробном пикселе: сквозь него просвечивала чёрная подложка
+     «Отзывов» тёмной строкой (−6 по яркости). Заливка «Принципов»
+     (243,234,217 — в тон растушёвки) нахлёстом на 1px её закрывает. */
+  .home-reviews--method + .method-m3 { margin-top: -1px; }
+
+  /* «Какие изменения»: старые кегли ландшафта (p1 9px с шириной 30% и top
+     прежней абсолютной сборки, плашки 11px) после переделки по макету
+     раздували карточку на 112px за низ секции — её обрезал следующий блок
+     прямо на шве. Карточка теперь flex в min(vw, px), возвращаем десктопную
+     пропорцию: она помещается (34…354 при секции 372). */
+  .method-m7-p1, .method-m7-p2 { font-size: min(1.111vw, 16px); width: auto; top: auto; }
+  .method-m7-p2 { font-size: min(1.049vw, 15.104px); }
+  .method-m7-rule { width: 100%; top: auto; }
+  .method-m7-bar { font-size: min(1.111vw, 16px); }
+
+}
+
+/* Светлая волосяная линия на стыке «Видео» → «Какие изменения» (десктоп и
+   ландшафт): граница блоков приходится на дробный пиксель, и в нём сквозь
+   оба кадра просвечивает светлая подложка #efe6d5 (кадры здесь ≈150 по
+   яркости). Заливка секции снапится к целому пикселю, а картинка — нет,
+   поэтому одного нахлёста мало: подложка m7 прозрачная, и под дробной
+   строкой лежит кадр «Видео» (нахлёст 1px). Портрет телефона — не затронут. */
+@media (min-width: 768px), (orientation: landscape) {
+  .method-m7 { margin-top: -1px; background: transparent; }
+  /* То же на стыке «Какие изменения» → «Чем отличается»: тёмная заливка
+     #26262a давала тёмную строку (−11 по яркости). */
+  .method-m8 { margin-top: -1px; background: transparent; }
+}
+
+/* «Метод», горизонтальный телефон — блоки съезжали (11.11.2026, просьба
+   заказчика). Раскладка здесь десктопная, но часть правил осталась от
+   прежней сборки страницы и общих компонентов. Сверка — построчный дифф
+   вычисленных стилей с десктопом 1440. */
+@media (max-width: 1023px) and (max-height: 459px) and (orientation: landscape) {
+  /* «Чем отличается»: плашки 11px раздували карточку, и кнопка «Обучение
+     методу» ложилась на неё (низ карточки 331 при кнопке 321). На 8px
+     карточка кончается на 303 — зазор до кнопки как в макете. */
+  .method-m8-item, .method-m8-sub { font-size: 8px; }
+  /* «Не требует веры»: абзацы абсолютные, при 11px первый вырастал до 224 и
+     наезжал на второй (205). На 8.5px — 129…188, второй с 205. */
+  .method-m9-p1, .method-m9-p2 { font-size: 8.5px; }
+
+  /* «Отзывы», FAQ и подвал — общие компоненты: в ландшафте они шли по
+     мобильным правилам (лента карточек 280px, FAQ во всю ширину без кадра,
+     подвал главной в пропорции старого 1440/495 — колонки навигации налезали
+     на копирайт). Тот же приём, что у `.home`: десктопная раскладка на сетке
+     1440 и zoom под ширину экрана. Внутри zoom px — это px макета, поэтому
+     ниже значения десктопа 1:1 (vw здесь считался бы от 667 и мельчил). */
+  .method .home-reviews--method,
+  .method #s-faq.method-faq,
+  .method .s12-footer.s12-figma.s12-home { width: 1440px; zoom: calc(100vw / 1440px); }
+
+  /* — Отзывы (макет 201:2234, 1440×853) — */
+  .method .home-reviews--method { padding: 100px 0 97px; }
+  .method .home-reviews--method::before { height: 340px; }
+  .method .home-reviews--method .home-reviews-inner { width: 78.47%; }
+  .method .home-reviews--method .home-reviews-title { font-size: 46.08px; line-height: 1.12; }
+  .method .home-reviews--method .home-reviews-subtitle { font-size: 18px; }
+  .method .home-reviews--method .reviews-marquee { margin-top: 40px; -webkit-mask-image: none; mask-image: none; }
+  .method .home-reviews--method .reviews-scroller { overflow: visible; }
+  .method .home-reviews--method .reviews-track { width: 100%; gap: 30px; padding: 0; }
+  .method .home-reviews--method .review-card {
+    flex: 1 1 0; width: auto; height: 420px;
+    padding: 27px 24px 20px;
+  }
+  .method .home-reviews--method .review-card__quote { height: 30px; font-size: 63px; line-height: 0.48; margin-bottom: 12px; }
+  .method .home-reviews--method .review-card__body { flex: 0 0 250px; }
+  .method .home-reviews--method .review-card__text { font-size: 15.4944px; line-height: 24.9925px; }
+  .method .home-reviews--method .review-card__more { font-size: 12.5px; margin-top: 12px; }
+  .method .home-reviews--method .review-card__foot { margin-top: 12px; padding-top: 6px; }
+  .method .home-reviews--method .review-card__avatar { width: 35px; height: 35px; font-size: 18px; }
+  .method .home-reviews--method .review-card__author { font-size: 15px; }
+  .method .home-reviews--method .review-card__verified { font-size: 12.75px; }
+  .method .home-reviews--method .reviews-pager { display: none; }
+  .method .home-reviews--method .home-reviews-cta {
+    width: 295px; min-width: 220px; height: 51px; padding: 0;
+    margin-top: 69px; font-size: 16px;
+  }
+
+  /* — FAQ (макет 201:2251, 1440×681): кадр на ≤768 скрыт глобально — возвращаем — */
+  .method #s-faq.method-faq .faq-bg { display: block; height: 100%; }
+  .method #s-faq.method-faq .faq-title { font-size: 44px; line-height: 1.1; }
+  .method #s-faq.method-faq .faq-item__icon { width: 20px; height: 20px; }
+  .method #s-faq.method-faq .faq-item__a { padding-bottom: 24px; }
+
+  /* — Подвал главной (макет 201:2378, 1440×664) — */
+  .method .s12-footer.s12-figma.s12-home { aspect-ratio: 1440 / 664 !important; height: auto !important; min-height: 0 !important; }
+  .method #s12.s12-figma.s12-home .s12-h-nav { display: flex !important; }
+  /* кегли и зазоры прежнего landscape-подвала (блок «:is(.academy, …)») —
+     обратно к десктопу */
+  .method #s12.s12-figma.s12-home .s12-headline,
+  .method #s12.s12-figma.s12-home .s12-currency-title { font-size: 28px; line-height: 1; }
+  .method #s12.s12-figma.s12-home .s12-tagline { font-size: 16px; line-height: 1; }
+  .method #s12.s12-figma.s12-home .s12-currency-body { font-size: 16px; }
+  .method #s12.s12-figma.s12-home .s12-headline-block { gap: 20px; }
+  .method #s12.s12-figma.s12-home .s12-currency-block { gap: 9px; }
+  .method #s12.s12-figma.s12-home .s12-social { gap: 44px; }
+  .method #s12.s12-figma.s12-home .s12-social__link,
+  .method #s12.s12-figma.s12-home .s12-social__link img { width: 40px; height: 40px; }
+  .method #s12.s12-figma.s12-home .s12-h-copy { font-size: 15px; }
 }

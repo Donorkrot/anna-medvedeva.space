@@ -1,9 +1,11 @@
 'use client';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useTranslation } from '@/components/LanguageProvider';
+import { localizePath } from '@/lib/i18n';
 
 export default function UnitySection() {
-  const { tr } = useTranslation();
+  const { tr, lang } = useTranslation();
 
   return (
     <section id="s10" className="section s10-figma">
@@ -43,6 +45,8 @@ export default function UnitySection() {
             <img loading="lazy" decoding="async" src="/images/content/s10-line.png" alt="" />
           </div>
         </div>
+        {/* Кнопка — макет 201:1731 */}
+        <Link href={localizePath('/academy', lang)} className="s10-d-btn">{tr('s11_c2_title')}</Link>
       </div>
 
       {/* ── Mobile: HTML from Figma node 1:425 (375×788) ── */}
@@ -60,7 +64,8 @@ export default function UnitySection() {
         </div>
 
         {/* Title "СИЛА В ЕДИНСТВЕ" — x:30 y:40 w:315, Cormorant SemiBold 36px #fff5ef */}
-        <p className="s10-m-title">{tr('s10_title_1')} {tr('s10_title_2')}</p>
+        {/* Перенос как в макете 201:468 — после первого слова: «СИЛА / В ЕДИНСТВЕ» */}
+        <p className="s10-m-title">{`${tr('s10_title_1')} ${tr('s10_title_2')}`.replace(' ', '\n')}</p>
 
         {/* Intro "Живая экосистема…" — x:30 y:110 w:315, Raleway Medium 18px #fff5ef */}
         <p className="s10-m-intro">{tr('s10_intro')}</p>
@@ -82,6 +87,9 @@ export default function UnitySection() {
           <p className="s10-m-item-text">{tr('s10_item3')}</p>
           <div className="s10-m-line" aria-hidden="true" />
         </div>
+
+        {/* «Об Академии» — макет 201:470 (на десктопе та же кнопка — «Узнать больше») */}
+        <Link href={localizePath('/academy', lang)} className="s10-m-btn">{tr('s11_c2_title')}</Link>
 
       </div>
     </section>

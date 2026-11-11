@@ -27,9 +27,17 @@ type Props = {
   title: string;
   /** Optional className applied to the wrapper. */
   className?: string;
+  /** Свой постер вместо кадра YouTube (фото Анны на главной, макет 201:1742).
+      С ним кнопка ▶ фирменная — оранжевый круг, а не красная плашка YT. */
+  poster?: string;
+  /** Подпись под кнопкой ▶ — только вместе с `poster`. */
+  caption?: string;
+  /** Вместо оранжевого круга — один светлый треугольник ▶ без подложки
+      (главная, макет 201:1745 / 248:1599, 04.11.2026). */
+  plainPlay?: boolean;
 };
 
-export default function LiteYouTube({ id, title, className = '' }: Props) {
+export default function LiteYouTube({ id, title, className = '', poster, caption, plainPlay = false }: Props) {
   const [active, setActive] = useState(false);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const { tr } = useTranslation();
@@ -72,7 +80,7 @@ export default function LiteYouTube({ id, title, className = '' }: Props) {
   //   color=white    — white progress bar (matches the brand)
   //   iv_load_policy=3 — hide annotations
   const src =
-    `https://www.youtube-nocookie.com/embed/${id}` +
+    `https://www.youtube.com/embed/${id}` +
     `?autoplay=1&rel=0&modestbranding=1&playsinline=1&color=white&iv_load_policy=3`;
 
   return (
@@ -91,9 +99,33 @@ export default function LiteYouTube({ id, title, className = '' }: Props) {
           ref={buttonRef}
           type="button"
           aria-label={`${tr('a11y_play')}: ${title}`}
-          className="lyt__btn"
+          className={`lyt__btn${poster ? ' lyt__btn--brand' : ''}`}
           onClick={() => setActive(true)}
         >
+          {poster ? (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element -- постер
+                  в ленивой загрузке, как и кадр YouTube ниже */}
+              <img className="lyt__poster" src={poster} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+              {plainPlay ? (
+                <span className="lyt__brand-play lyt__brand-play--plain" aria-hidden="true">
+                  {/* треугольник Figma, вписанный в круг 36 и повёрнутый на −90° */}
+                  <svg viewBox="0 0 36 36" width="36" height="36">
+                    <path d="M36 18 9 33.59 9 2.41Z" fill="#FFF5F0" />
+                  </svg>
+                </span>
+              ) : (
+                <span className="lyt__brand-play" aria-hidden="true">
+                  <svg viewBox="0 0 96 96" width="96" height="96">
+                    <circle cx="48" cy="48" r="48" fill="#DE8B23" fillOpacity="0.92" />
+                    <path d="M38.5 32.4 65.5 48 38.5 63.6Z" fill="#FFF5F0" />
+                  </svg>
+                </span>
+              )}
+              {caption && <span className="lyt__caption">{caption}</span>}
+            </>
+          ) : (
+          <>
           <picture>
             {!posterFailed && (
               <source media="(min-width: 769px)" srcSet={posterMax} />
@@ -124,6 +156,8 @@ export default function LiteYouTube({ id, title, className = '' }: Props) {
               <path d="M45 24 27 14v20" fill="#fff" />
             </svg>
           </span>
+          </>
+          )}
         </button>
       )}
     </div>

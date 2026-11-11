@@ -14,7 +14,7 @@ export default function DNASection() {
         <Image src="/images/backgrounds/bg-s8-desktop.jpg" alt="" fill sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px" style={{ objectPosition: 'center center', objectFit: 'cover' }} />
       </div>
 
-      <h2 className="s8-title">DNA</h2>
+      <h2 className="s8-title">{tr('s8_heading')}</h2>
 
       <div className="s8-dna desktop-only">
         <Image src="/images/content/s8-dna-desktop.png" alt="" fill sizes="(min-width: 769px) 53vw, (orientation: landscape) 53vw, 1px" />

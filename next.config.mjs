@@ -11,6 +11,16 @@ const nextConfig = {
   // Не раскрываем X-Powered-By: Next.js
   poweredByHeader: false,
 
+  experimental: {
+    // Системный промпт AI-ассистента читается с диска (src/lib/assistant/prompt.ts).
+    // Сборщик сам видит только import'ы, и без этого .md не попал бы в
+    // серверную функцию на Vercel — ассистент молча ответил бы запасным промптом.
+    outputFileTracingIncludes: {
+      '/api/chat': ['./src/lib/assistant/system-prompt.md'],
+      '/api/telegram': ['./src/lib/assistant/system-prompt.md'],
+    },
+  },
+
   // trailingSlash по умолчанию false → /academy/ автоматически 308-редиректится
   // на /academy (единый формат URL без завершающего слеша). Не меняем.
 

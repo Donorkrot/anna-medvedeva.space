@@ -9,6 +9,12 @@ interface ChatMessage {
   streaming?: boolean;
 }
 
+/* С 15.10.2026 у сайта есть свой обработчик чата — /api/chat (перенесён из
+   Vercel-проекта tg-bot-sales). ⚠️ По умолчанию окно пока ходит к СТАРОМУ
+   адресу: своему обработчику нужен OPENAI_API_KEY в env, а его на проде ещё
+   нет, и любой push сломал бы чат. Переключение — заменить значение ниже на
+   '/api/chat' после того, как ключ заведён (порядок в CLAUDE.md, «AI-ассистент»).
+   Локально проверить новый обработчик: NEXT_PUBLIC_CHAT_API_URL=/api/chat. */
 const CHAT_API = process.env.NEXT_PUBLIC_CHAT_API_URL ?? 'https://123-theta-plum.vercel.app/api/chat';
 
 const WELCOME: ChatMessage = {

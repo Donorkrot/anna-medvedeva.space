@@ -61,7 +61,21 @@ function initial(name: string): string {
   return name.trim().charAt(0).toUpperCase();
 }
 
-export default function ReviewsMarquee() {
+export default function ReviewsMarquee({ pager = false }: {
+  /** Точки-пагинатор под лентой (главная, мобильный макет 201:1801):
+   *  активная — золотая «таблетка». Видны только там, где лента листается. */
+  pager?: boolean;
+} = {}) {
+  const scrollerRef = useRef<HTMLDivElement | null>(null);
+  const [active, setActive] = useState(0);
+  const onScroll = () => {
+    const el = scrollerRef.current;
+    const card = el?.querySelector<HTMLElement>('.review-card');
+    if (!el || !card) return;
+    const step = card.offsetWidth + parseFloat(getComputedStyle(card.parentElement!).columnGap || '0');
+    setActive(Math.min(REVIEWS.length - 1, Math.round(el.scrollLeft / step)));
+  };
+
   // для различения «тап» vs «свайп»
   const downX = useRef(0);
   const downY = useRef(0);
@@ -105,9 +119,11 @@ export default function ReviewsMarquee() {
     <>
       <div className="reviews-marquee">
         <div
+          ref={scrollerRef}
           className="reviews-scroller"
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
+          onScroll={pager ? onScroll : undefined}
         >
           <div className="reviews-track">
             {REVIEWS.map((r, i) => (
@@ -136,6 +152,13 @@ export default function ReviewsMarquee() {
             ))}
           </div>
         </div>
+        {pager && (
+          <div className="reviews-pager" aria-hidden="true">
+            {REVIEWS.map((_, i) => (
+              <span key={i} className={`reviews-pager__dot${i === active ? ' reviews-pager__dot--active' : ''}`} />
+            ))}
+          </div>
+        )}
       </div>
 
       {lightbox !== null && (

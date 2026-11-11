@@ -6,6 +6,8 @@ import { useTranslation } from '@/components/LanguageProvider';
 import { localizePath, stripLocale } from '@/lib/i18n';
 
 const BOOK_HREF = 'https://drive.google.com/drive/folders/1V5KF6JG-TGjbRFOk_Y0n7wxdmd0SG49V';
+/** Личка Анны — «Написать Анне» и «Другие способы оплаты» (как на лендингах товаров). */
+const ANNA_TG_HREF = 'https://t.me/medvedieva_anna';
 
 /**
  * Подвал. На страницах академии (/academy, /first-stage) используется
@@ -31,6 +33,10 @@ export default function Footer({ onApply }: { onApply?: () => void } = {}) {
    *  узлу 949:1923 («мраморная река из золота») — заменён по новому макету.
    *  Общие градиенты (.s12-m-grad-top/-bot) выключены: фон светлый. */
   const isShop = pathname.startsWith('/shop');
+  /** Главная и «Метод» — новый подвал по макету 201:2378 / 201:2338
+   *  (1440×664, правка макета 03.11.2026): без кнопки книги, с навигацией в
+   *  четыре колонки. Остальные страницы пока на прежнем подвале. */
+  const isHome = pathname === '/' || pathname.startsWith('/reality-dna-method');
   const bgDesktop = isShop
     ? '/images/shop/shop-footer-bg-v3.png'
     : isAcademy
@@ -56,8 +62,39 @@ export default function Footer({ onApply }: { onApply?: () => void } = {}) {
     </>
   );
 
+  /* Навигация подвала главной — четыре колонки (макеты 201:2394 и 201:523):
+     на десктопе в ряд, на телефоне сеткой 2×2 */
+  const homeNavCols = (
+    <>
+    <div className="s12-h-col">
+      <p className="s12-h-col__title">{tr('footer_col_approach')}</p>
+      <Link href={localizePath('/reality-dna-method', lang)} className="s12-h-col__link">{tr('footer_l_method')}</Link>
+      <Link href={localizePath('/about', lang)} className="s12-h-col__link">{tr('footer_l_about')}</Link>
+      <a href={BOOK_HREF} target="_blank" rel="noopener noreferrer" className="s12-h-col__link">{tr('footer_l_book')}</a>
+    </div>
+    <div className="s12-h-col">
+      <p className="s12-h-col__title">{tr('footer_col_formats')}</p>
+      <Link href={localizePath('/shop', lang)} className="s12-h-col__link">{tr('home_hero_btn_shop')}</Link>
+      <Link href={localizePath('/consultation', lang)} className="s12-h-col__link">{tr('footer_l_consult')}</Link>
+      <Link href={localizePath('/mentorship', lang)} className="s12-h-col__link">{tr('footer_l_mentor')}</Link>
+      <Link href={localizePath('/academy', lang)} className="s12-h-col__link">{tr('footer_l_academy')}</Link>
+    </div>
+    <div className="s12-h-col">
+      <p className="s12-h-col__title">{tr('footer_col_help')}</p>
+      <a href="#s-faq" className="s12-h-col__link">{tr('footer_l_faq')}</a>
+      <a href={ANNA_TG_HREF} target="_blank" rel="noopener noreferrer" className="s12-h-col__link">{tr('footer_l_write')}</a>
+      <a href={ANNA_TG_HREF} target="_blank" rel="noopener noreferrer" className="s12-h-col__link">{tr('footer_l_pay')}</a>
+    </div>
+    <div className="s12-h-col">
+      <p className="s12-h-col__title">{tr('footer_col_docs')}</p>
+      <Link href={localizePath('/offer', lang)} className="s12-h-col__link">{tr('s12_offer')}</Link>
+      <Link href={localizePath('/privacy', lang)} className="s12-h-col__link">{tr('s12_privacy')}</Link>
+    </div>
+    </>
+  );
+
   return (
-    <footer id="s12" className={`s12-footer s12-figma${isShop ? ' s12-light' : ''}`}>
+    <footer id="s12" className={`s12-footer s12-figma${isShop ? ' s12-light' : ''}${isHome ? ' s12-home' : ''}`}>
 
       {/* ── Desktop ── */}
       {/* Единый подвал для всех страниц. На /academy и /first-stage используется
@@ -79,20 +116,40 @@ export default function Footer({ onApply }: { onApply?: () => void } = {}) {
         <p className="s12-currency-body">{tr('s12_currency_body')}</p>
       </div>
 
-      <a href={BOOK_HREF} target="_blank" rel="noopener noreferrer" className="s12-book desktop-only" aria-label={tr('s12_dna_book')}>
-        <span className="s12-book__title">{tr('s12_dna_book')}</span>
-        <span className="s12-book__sub">{tr('s12_book')}</span>
-      </a>
+      {isHome ? (
+        <>
+          <div className="s12-social desktop-only">{social}</div>
 
-      <div className="s12-social desktop-only">{social}</div>
+          <span className="s12-h-divider s12-h-divider--top desktop-only" aria-hidden="true" />
 
-      <div className="s12-legal desktop-only">
-        <Link href={localizePath('/offer', lang)} className="s12-legal__link">{tr('s12_offer')}</Link>
-        <span className="s12-legal__sep" aria-hidden="true">|</span>
-        <Link href={localizePath('/privacy', lang)} className="s12-legal__link">{tr('s12_privacy')}</Link>
-      </div>
+          {/* Навигация — макет 201:2394: четыре колонки по 260, зазор 28 */}
+          <nav className="s12-h-nav desktop-only" aria-label={tr('footer_col_approach')}>
+            {homeNavCols}
+          </nav>
 
-      <p className="s12-logo desktop-only">REALITY DNA <span className="s12-logo__year">© 2026</span></p>
+          <span className="s12-h-divider s12-h-divider--bottom desktop-only" aria-hidden="true" />
+
+          <p className="s12-h-copy desktop-only">REALITY DNA © 2026</p>
+        </>
+      ) : (
+        <>
+          <a href={BOOK_HREF} target="_blank" rel="noopener noreferrer" className="s12-book desktop-only" aria-label={tr('s12_dna_book')}>
+            <span className="s12-book__title">{tr('s12_dna_book')}</span>
+            <span className="s12-book__sub">{tr('s12_book')}</span>
+          </a>
+
+          <div className="s12-social desktop-only">{social}</div>
+
+          <div className="s12-legal desktop-only">
+            <Link href={localizePath('/offer', lang)} className="s12-legal__link">{tr('s12_offer')}</Link>
+            <span className="s12-legal__sep" aria-hidden="true">|</span>
+            <Link href={localizePath('/privacy', lang)} className="s12-legal__link">{tr('s12_privacy')}</Link>
+          </div>
+
+          <p className="s12-logo desktop-only">REALITY DNA <span className="s12-logo__year">© 2026</span></p>
+
+        </>
+      )}
 
       {/* ── Mobile: HTML from Figma node 1:469 (375×600) ── */}
       <div className="s12-mobile-html mobile-only">
@@ -156,6 +213,15 @@ export default function Footer({ onApply }: { onApply?: () => void } = {}) {
             <img loading="lazy" decoding="async" src="/images/icons/telegram.svg" alt="" width={40} height={40} draggable={false} />
           </a>
         </div>
+
+        {/* Главная: навигация между двумя линиями вместо строки юр-ссылок (201:523) */}
+        {isHome && (
+          <>
+            <span className="s12-m-h-divider s12-m-h-divider--top" aria-hidden="true" />
+            <nav className="s12-m-nav" aria-label={tr('footer_col_approach')}>{homeNavCols}</nav>
+            <span className="s12-m-h-divider s12-m-h-divider--bottom" aria-hidden="true" />
+          </>
+        )}
 
         {/* Legal links — x:30 y:515.5 w:315, gap:25, Raleway 12px opacity:50% */}
         <div className="s12-m-legal">

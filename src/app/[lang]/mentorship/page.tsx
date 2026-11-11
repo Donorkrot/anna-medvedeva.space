@@ -443,7 +443,7 @@ export default function MentorshipPage() {
       </section>
 
       {/* ── Блок 9 — «Ближайший ретрит» (текст слева, коллаж фото справа) ── */}
-      <section className="m9">
+      <section className="m9" id="retreat">
         <div className="m9-panel">
           <p className="m9-overline">{tr('mentor_b9_overline')}</p>
           <h2 className="m9-title">

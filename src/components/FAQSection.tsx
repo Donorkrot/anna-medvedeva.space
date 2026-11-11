@@ -37,11 +37,18 @@ interface FAQSectionProps {
   /** Свой фон секции. По умолчанию — тёмный фон сайта; /shop передаёт светлый
    *  (Figma 871:1056), к нему в паре идёт className="faq-light". */
   bgSrc?: string;
+  /** Свой кадр для телефона (≤767 портрет, «Метод» — макет 201:2966);
+   *  без него на телефоне — общий кадр по правилам страницы. */
+  bgSrcMobile?: string;
+  /** Какой вопрос раскрыт при загрузке (на главной — первый, как в макете). */
+  defaultOpen?: number;
+  /** Ссылка «Не нашли ответ? Напишите Анне в Telegram» под списком (главная). */
+  contactLink?: boolean;
 }
 
-export default function FAQSection({ items: customItems, noImage, className, bgSrc }: FAQSectionProps = {}) {
+export default function FAQSection({ items: customItems, noImage, className, bgSrc, bgSrcMobile, defaultOpen, contactLink }: FAQSectionProps = {}) {
   const { tr, lang } = useTranslation();
-  const [openIdx, setOpenIdx] = useState<number | null>(null);
+  const [openIdx, setOpenIdx] = useState<number | null>(defaultOpen ?? null);
 
   const items: FAQItem[] = customItems ?? [
     { q: tr('faq_q1'), a: tr('faq_a1') },
@@ -62,10 +69,22 @@ export default function FAQSection({ items: customItems, noImage, className, bgS
             src={bgSrc ?? '/images/backgrounds/bg-faq-desktop.png'}
             alt=""
             fill
-            sizes="100vw"
+            sizes={bgSrcMobile ? '(max-width: 767px) and (orientation: portrait) 1px, 100vw' : '100vw'}
             quality={75}
+            className={bgSrcMobile ? 'faq-bg-d' : undefined}
             style={{ objectFit: 'cover', objectPosition: 'right top' }}
           />
+          {bgSrcMobile && (
+            <Image
+              src={bgSrcMobile}
+              alt=""
+              fill
+              sizes="(max-width: 767px) and (orientation: portrait) 100vw, 1px"
+              quality={75}
+              className="faq-bg-m"
+              style={{ objectFit: 'cover', objectPosition: 'center top' }}
+            />
+          )}
         </div>
       )}
       <div className="faq-inner">
@@ -94,6 +113,12 @@ export default function FAQSection({ items: customItems, noImage, className, bgS
             );
           })}
         </div>
+
+        {contactLink && (
+          <a href={TG_HREF} target="_blank" rel="noopener noreferrer" className="faq-contact">
+            {tr('faq_contact_tg')}
+          </a>
+        )}
 
       </div>
     </section>

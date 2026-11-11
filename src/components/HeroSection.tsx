@@ -1,6 +1,8 @@
 'use client';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useTranslation } from '@/components/LanguageProvider';
+import { localizePath } from '@/lib/i18n';
 
 /**
  * Мелкие частицы поверх статичного фона первого экрана.
@@ -38,7 +40,7 @@ const S1_PARTICLES_BLUE = makeParticles(370, 9000);           // синие ме
 const S1_PARTICLES_BLUE_BIG = makeParticles(200, 17000, 3.5, 7); // синие крупнее
 
 export default function HeroSection() {
-  const { tr } = useTranslation();
+  const { tr, lang } = useTranslation();
 
   return (
     <section id="s1" className="section">
@@ -118,11 +120,13 @@ export default function HeroSection() {
           ))}
         </div>
 
-        {/* Tagline "Новый / Интеллект / Реальности" — page-centered top */}
+        {/* Затемнение под текстом — макет 201:1678 «Text shade (контраст)» */}
+        <div className="s1-d-shade" aria-hidden="true" />
+
+        {/* Надстрочник «ИНТЕЛЛЕКТ РЕАЛЬНОСТИ» — макет 201:1683 (05.11.2026):
+            одна строка, без «Новый» и без «Reality Intelligence». */}
         <p className="s1-d-tagline">
-          <span>{tr('hero_tagline_1')}</span>
-          <span>{tr('hero_tagline_2')}</span>
-          <span>{tr('hero_tagline_3')}</span>
+          {tr('hero_tagline_2')} {tr('hero_tagline_3')}
         </p>
 
         {/* Title — 2 rows per Figma; row 1 above the line, row 2 below.
@@ -142,14 +146,13 @@ export default function HeroSection() {
         {/* Subtitle */}
         <h2 className="s1-d-subtitle">{tr('hero_subtitle')}</h2>
 
-        {/* CTA Button — Figma node 1:69 */}
-        <a
-          href="#s11"
-          className="s1-d-btn"
-          onClick={e => { e.preventDefault(); document.querySelector('#s11')?.scrollIntoView({ behavior: 'smooth' }); }}
-        >
-          {tr('nav_btn')}
-        </a>
+        {/* Две кнопки — макет 201:1681 (основная) и 201:1685 (вторичная) */}
+        <Link href={localizePath('/shop', lang)} className="s1-d-btn">
+          {tr('home_hero_btn_shop')}
+        </Link>
+        <Link href={localizePath('/academy', lang)} className="s1-d-btn s1-d-btn--secondary">
+          {tr('s11_c2_title')}
+        </Link>
       </div>
 
       {/* ── Mobile — Figma node 1-73 (375×716) ── */}
@@ -161,26 +164,26 @@ export default function HeroSection() {
           <Image src="/images/backgrounds/bg-s1-m-clean.webp" alt="" fill sizes="(max-width: 768px) and (orientation: portrait) 100vw, 1px" priority />
         </div>
 
+        {/* Макет 201:746 (правка 03.11.2026): надстрочник в одну строку,
+            «АКАДЕМИЯ ДНК / РЕАЛЬНОСТИ» над линией, «АННЫ МЕДВЕДЕВОЙ» под ней,
+            две кнопки — как на десктопе */}
+        {/* «ИНТЕЛЛЕКТ РЕАЛЬНОСТИ» — макет 201:759 (05.11.2026), без «Новый» */}
         <p className="s1-m-tagline">
-          <span>{tr('hero_tagline_1')}</span>
-          <span>{tr('hero_tagline_2')}</span>
-          <span>{tr('hero_tagline_3')}</span>
+          {tr('hero_tagline_2')} {tr('hero_tagline_3')}
         </p>
 
         <p className="s1-m-title1">{tr('hero_m_line1')}</p>
-        <p className="s1-m-title2">{tr('hero_m_line2')}</p>
 
         <p className="s1-m-title3">{tr('hero_m_line3')}</p>
 
-        <p className="s1-m-subtitle">{tr('hero_subtitle')}</p>
+        <p className="s1-m-subtitle">{tr('hero_subtitle').replace('\n', ' ')}</p>
 
-        <a
-          href="#s11"
-          className="s1-m-btn"
-          onClick={e => { e.preventDefault(); document.querySelector('#s11')?.scrollIntoView({ behavior: 'smooth' }); }}
-        >
-          {tr('nav_btn')}
-        </a>
+        <Link href={localizePath('/shop', lang)} className="s1-m-btn">
+          {tr('home_hero_btn_shop')}
+        </Link>
+        <Link href={localizePath('/academy', lang)} className="s1-m-btn s1-m-btn--secondary">
+          {tr('s11_c2_title')}
+        </Link>
       </div>
     </section>
   );

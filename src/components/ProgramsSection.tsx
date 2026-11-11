@@ -20,7 +20,8 @@ export default function ProgramsSection() {
 
       {/* ── Desktop ── */}
       <div className="s11-bg desktop-only">
-        <Image src="/images/backgrounds/bg-s11-desktop.jpg" alt="" fill sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px" />
+        {/* Кадр с золотой трещиной справа — слой 201:1648 макета главной */}
+        <Image src="/images/backgrounds/home-products-bg-v1.jpg" alt="" fill sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px" quality={75} />
       </div>
 
       <h2 className="s11-title desktop-only">{tr('s11_title')}</h2>
@@ -30,17 +31,19 @@ export default function ProgramsSection() {
           <h3 className="s11-card__title">{tr('s11_c1_title')}</h3>
           <p className="s11-card__body">{tr('s11_c1_body')}</p>
           <p className="s11-card__sub">{tr('s11_c1_sub')}</p>
-          <Link href={SHOP_HREF} className="s11-btn"><span>{tr('s11_btn')}</span></Link>
+          <Link href={SHOP_HREF} className="s11-btn s11-btn--serif"><span>{tr('s11_btn_c1')}</span></Link>
         </article>
 
         <article className="s11-card s11-card--yellow">
           <h3 className="s11-card__title">{tr('s11_c2_title')}</h3>
           <p className="s11-card__body">{tr('s11_c2_body')}</p>
           <p className="s11-card__sub">{tr('s11_c2_sub')}</p>
-          <Link href={ACADEMY_HREF} className="s11-btn"><span>{tr('s11_btn')}</span></Link>
+          {/* Статус набора — макет 201:1666 */}
+          <p className="s11-card__note">{tr('s11_c2_note')}</p>
+          <Link href={ACADEMY_HREF} className="s11-btn"><span>{tr('s11_btn_c2')}</span></Link>
         </article>
 
-        <article className="s11-card s11-card--gold">
+        <article className="s11-card s11-card--gold s11-card--tight">
           <h3 className="s11-card__title">{tr('s11_c3_title')}</h3>
           <p className="s11-card__body">{tr('s11_c3_body')}</p>
           <p className="s11-card__sub">{tr('s11_c3_sub')}</p>
@@ -55,7 +58,7 @@ export default function ProgramsSection() {
         <div className="s11-m-bg">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img loading="lazy" decoding="async"
-            src="/images/backgrounds/bg-s11-mobile.webp"
+            src="/images/backgrounds/home-products-bg-mobile-v1.webp"
             alt=""
             className="s11-m-bg-img"
             draggable={false}
@@ -77,7 +80,7 @@ export default function ProgramsSection() {
             <p className="s11-m-card-body">{tr('s11_c1_body')}</p>
             <p className="s11-m-card-sub">{tr('s11_c1_sub')}</p>
             <Link href={SHOP_HREF} className="s11-m-btn">
-              <span>{tr('s11_btn')}</span>
+              <span>{tr('s11_btn_c1')}</span>
             </Link>
           </div>
 
@@ -86,8 +89,9 @@ export default function ProgramsSection() {
             <p className="s11-m-card-title">{tr('s11_c2_title')}</p>
             <p className="s11-m-card-body">{tr('s11_c2_body')}</p>
             <p className="s11-m-card-sub">{tr('s11_c2_sub')}</p>
+            <p className="s11-m-card-note">{tr('s11_c2_note')}</p>
             <Link href={ACADEMY_HREF} className="s11-m-btn">
-              <span>{tr('s11_btn')}</span>
+              <span>{tr('s11_btn_c2')}</span>
             </Link>
           </div>
 

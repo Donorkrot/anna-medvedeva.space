@@ -18,24 +18,29 @@ export default function AnnaSection() {
         <Image src="/images/content/s7-photo-desktop.jpg" alt={tr('a11y_anna_alt')} fill sizes="(min-width: 769px) 33vw, (orientation: landscape) 33vw, 1px" style={{ objectFit: 'cover' }} />
       </div>
 
-      <div className="s7-block s7-block-1 desktop-only">
-        <p className="s7-kicker">{tr('s7_kicker')}:</p>
-        <h2 className="s7-title">{tr('s7_title_1')} {tr('s7_title_2')}</h2>
-        <p className="s7-desc">{tr('s7_desc')}</p>
-      </div>
-
-      <div className="s7-block s7-block-2 desktop-only">
+      {/* Текстовая колонка — макет 201:1762 (x 155, y 56, ширина 786) */}
+      <div className="s7-d desktop-only">
+        <h2 className="s7-d-title">{tr('s7_d_title')}</h2>
         <h3 className="s7-name">
           <span className="s7-name__accent">{tr('s7_name')}</span>
           <span className="s7-name__suffix">{tr('s7_name_suffix')}</span>
         </h3>
-        <p className="s7-name-title">{tr('s7_name_title')}</p>
-        <p className="s7-bio">{tr('s7_bio')}</p>
-      </div>
+        <p className="s7-d-lead">{tr('s7_name_title')}</p>
+        <p className="s7-d-bio">{tr('s7_d_bio')}</p>
 
-      <div className="s7-buttons desktop-only">
-        <a href={localizePath('/about', lang)} className="s7-btn"><span>{tr('s7_btn2')}</span></a>
-        <a href={localizePath('/consultation', lang)} className="s7-btn"><span>{tr('s7_btn')}</span></a>
+        {/* Цифры — макет 201:1770 */}
+        <dl className="s7-d-stats">
+          {([1, 2, 3, 4] as const).map((n) => (
+            <div className="s7-d-stat" key={n}>
+              <dt className="s7-d-stat__num">{tr(`s7_stat${n}_num`)}</dt>
+              <dd className="s7-d-stat__label">{tr(`s7_stat${n}_label`)}</dd>
+            </div>
+          ))}
+        </dl>
+
+        {/* Кнопки — макет 201:1775 «О мастере» и 201:1777 «Записаться на консультацию» */}
+        <a href={localizePath('/about', lang)} className="s7-d-btn">{tr('s7_btn2')}</a>
+        <a href={localizePath('/consultation', lang)} className="s7-d-btn s7-d-btn--secondary">{tr('home_hero_btn_consult')}</a>
       </div>
 
       {/* ── Mobile: HTML from Figma node 1:993 (375×1019) ── */}
@@ -45,21 +50,16 @@ export default function AnnaSection() {
         <div className="s7-m-bg">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img loading="lazy" decoding="async"
-            src="/images/backgrounds/bg-s7-mobile.webp"
+            src="/images/backgrounds/bg-s7-mobile-crop-v1.webp"
             alt=""
             className="s7-m-bg-img"
             draggable={false}
           />
         </div>
 
-        {/* Title block — x:30 y:40 w:315 h:146 */}
+        {/* Заголовок — макет главной 201:417 (x 30, y 40) */}
         <div className="s7-m-title-block">
-          {/* Kicker "Key to RI:" — y:0, Raleway Medium 18px */}
-          <p className="s7-m-kicker">{tr('s7_kicker')}:</p>
-          {/* "STATE MASTERY" — y:31, Cormorant Light 24px uppercase */}
-          <p className="s7-m-heading">{tr('s7_title_1')} {tr('s7_title_2')}</p>
-          {/* Desc — y:70, Raleway Regular 16px */}
-          <p className="s7-m-desc">{tr('s7_desc')}</p>
+          <p className="s7-m-heading">{tr('s7_d_title').replace(' ', '\n')}</p>
         </div>
 
         {/* Subtitle — x:30 y:207 w:291 h:63 */}
@@ -87,17 +87,25 @@ export default function AnnaSection() {
           {/* Lead "A specialist…" — y:0, Cormorant Light 24px */}
           <p className="s7-m-specialist">{tr('s7_name_title')}</p>
           {/* Bio — y:85, Raleway Regular 16px */}
-          <p className="s7-m-bio">{tr('s7_bio')}</p>
+          <p className="s7-m-bio">{tr('s7_d_bio')}</p>
         </div>
 
-        {/* Button "About the Master" — x:30 y:870 w:315 h:49 r:10 stroke:#fff5ef */}
-        <a href={localizePath('/about', lang)} className="s7-m-btn s7-m-btn--about">
+        {/* Цифры 2×2 — макет 201:430 (y 747) */}
+        <dl className="s7-m-stats">
+          {([1, 2, 3, 4] as const).map((n) => (
+            <div className="s7-d-stat" key={n}>
+              <dt className="s7-d-stat__num">{tr(`s7_stat${n}_num`)}</dt>
+              <dd className="s7-d-stat__label">{tr(`s7_stat${n}_label`)}</dd>
+            </div>
+          ))}
+        </dl>
+
+        {/* Кнопки — 201:425 (y 1007) и 201:426 (y 1076) */}
+        <a href={localizePath('/about', lang)} className="s7-m-btn s7-m-btn--consult">
           <span>{tr('s7_btn2')}</span>
         </a>
-
-        {/* Button "Individual Session" — x:30 y:939 w:315 h:49 r:10 stroke:#fff5ef */}
-        <a href={localizePath('/consultation', lang)} className="s7-m-btn s7-m-btn--consult">
-          <span>{tr('s7_btn')}</span>
+        <a href={localizePath('/consultation', lang)} className="s7-m-btn s7-m-btn--about">
+          <span>{tr('home_hero_btn_consult')}</span>
         </a>
 
       </div>
