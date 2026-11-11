@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 /**
  * Лента текстовых отзывов («Первая ступень»).
@@ -161,8 +162,20 @@ export default function ReviewsMarquee({ pager = false }: {
         )}
       </div>
 
-      {lightbox !== null && (
-        <div className="review-lightbox" role="dialog" aria-modal="true" onClick={closeLightbox}>
+      {/* Лайтбокс — порталом в <body>: внутри секции он наследовал её zoom
+          (лежачий телефон: «Отзывы» на сетке 1440 × 0.46) и сжимался вдвое.
+          Шире 1440 зум стоит на самом <html> (100vw / 1440px), и от него не
+          уйти порталом — снимаем обратным zoom: на 1920 окно было 693×1210 при
+          экране 1080 и резалось сверху и снизу. Рендерится только на клиенте
+          (после клика), поэтому getComputedStyle здесь безопасен. */}
+      {lightbox !== null && createPortal(
+        <div
+          className="review-lightbox"
+          role="dialog"
+          aria-modal="true"
+          onClick={closeLightbox}
+          style={{ zoom: 1 / (parseFloat(getComputedStyle(document.documentElement).zoom) || 1) }}
+        >
           <button type="button" className="review-lightbox__close" aria-label="Закрыть" onClick={closeLightbox}>
             ×
           </button>
@@ -183,7 +196,8 @@ export default function ReviewsMarquee({ pager = false }: {
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

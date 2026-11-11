@@ -13476,6 +13476,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   position: relative;
   max-width: min(92vw, 520px);
   max-height: 90vh;
+  max-height: 90dvh;   /* видимая высота: в iOS Safari vh больше экрана при видимой адресной строке */
   display: flex;
 }
 .review-lightbox__img {
@@ -13525,7 +13526,10 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 /* Лайтбокс — полный текст отзыва */
 .review-lightbox__card {
   width: min(90vw, 520px);
-  max-height: 84vh;
+  /* Стандарт окна: 520 в ширину и не выше 640 — на 1440×810 длинный отзыв
+     растягивал его на 680, почти во весь экран (просьба заказчика 11.11.2026) */
+  max-height: min(84vh, 640px);
+  max-height: min(84dvh, 640px);
   display: flex;
   flex-direction: column;
   padding: min(6vw, 44px) min(5vw, 40px) min(5vw, 40px);
@@ -13568,6 +13572,13 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   flex: 1 1 auto;
   min-height: 0;
   padding-right: 10px;
+  /* Текст длиннее окна прокручивается внутри — нижняя кромка гаснет, чтобы
+     строка не обрывалась «ножом» и было видно, что дальше есть ещё. Запас
+     снизу выводит последнюю строку из затухания, когда долистали до конца. */
+  padding-bottom: 34px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent);
+  overscroll-behavior: contain;
 }
 .review-lightbox__text p {
   margin: 0 0 1em;
@@ -14304,7 +14315,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   .review-card__author { font-size: min(3.8vw, 15px); }
   .review-card__more { font-size: min(3.1vw, 12.5px); }
   .review-lightbox__ph { font-size: min(4vw, 16px); }
-  .review-lightbox__card { padding: min(8vw, 36px) min(6.4vw, 28px) min(7vw, 30px); max-height: 86vh; }
+  .review-lightbox__card { padding: min(8vw, 36px) min(6.4vw, 28px) min(7vw, 30px); max-height: 80vh; max-height: 80dvh; }
   .review-lightbox__author { font-size: min(4.4vw, 18px); }
   .review-lightbox__text p { font-size: min(4vw, 16px); }
 
@@ -25644,4 +25655,19 @@ html:has(.shop)::-webkit-scrollbar { width: 0; height: 0; }
   .method #s12.s12-figma.s12-home .s12-social__link,
   .method #s12.s12-figma.s12-home .s12-social__link img { width: 40px; height: 40px; }
   .method #s12.s12-figma.s12-home .s12-h-copy { font-size: 15px; }
+}
+
+/* Окно отзыва на лежачем телефоне (высота ≤459): шапка с аватаром и кавычкой
+   съедала половину окна высотой 300 — на текст оставалось 127px, пять строк.
+   Шапка компактнее, кавычка скрыта. */
+@media (max-height: 459px) and (orientation: landscape) {
+  .review-lightbox { padding: 12px; }
+  .review-lightbox__card { max-height: 90vh; max-height: 90dvh; padding: 18px 24px 16px; }
+  .review-lightbox__inner { max-height: 94vh; max-height: 94dvh; }
+  .review-lightbox__head { padding-bottom: 10px; margin-bottom: 10px; }
+  .review-lightbox__head .review-card__avatar { width: 34px; height: 34px; font-size: 17px; }
+  .review-lightbox__author { font-size: 15px; }
+  .review-lightbox__quote { display: none; }
+  .review-lightbox__text p { font-size: 14px; line-height: 1.6; }
+  .review-lightbox__close { top: 10px; right: 10px; width: 36px; height: 36px; font-size: 24px; }
 }
