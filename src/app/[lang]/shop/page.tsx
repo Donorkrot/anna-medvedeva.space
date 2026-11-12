@@ -1,5 +1,5 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { useTranslation } from '@/components/LanguageProvider';
 import FAQSection from '@/components/FAQSection';
@@ -61,6 +61,17 @@ export default function ShopPage() {
   const [kind, setKind] = useState<KindFilter>('all');
   const [price, setPrice] = useState<PriceFilter>('all');
   const [query, setQuery] = useState('');
+
+  /* Фильтр из ссылки: `/shop?price=free` открывает витрину сразу на
+     бесплатных (кнопка «Бесплатные материалы» на «Методе», 11.11.2026).
+     Читаем после монтирования, а не через useSearchParams: страница
+     пререндерится статически, и тому понадобилась бы Suspense-граница. */
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search).get('price');
+    // Адрес доступен только на клиенте (страница статическая) — один раз после гидрации.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (p === 'free' || p === 'paid') setPrice(p);
+  }, []);
 
   /** Тип + стоимость + поиск. Ищем по названию И по типу продукта в текущей
    *  локали — по той самой подписи, что стоит в карточке («Квантовая

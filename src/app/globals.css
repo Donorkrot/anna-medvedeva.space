@@ -18936,6 +18936,7 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
 }
 .method-m7-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .method-m7-bg img { object-fit: cover; }
+.method-m7-bg img.method-m7-bg-low { display: none; }
 .method-m7-inner { position: absolute; inset: 0; z-index: 2; }
 .method-m7-inner .m4-hl { color: #c07a2e; }
 
@@ -19797,8 +19798,21 @@ main[data-lang="ua"] .cons-support { top: 51.09%; }
   /* Абзацы уже колонки: правее ~430px начинается свечение спирали фона */
   .method-hero-subtitle,
   .method-hero-body { max-width: 300px; }
-  /* Кадр фона сдвинут вправо на 5px (сдвигаем контейнер — точно в пикселях) */
-  .method-hero-bg { left: 5px; right: -5px; }
+  /* Кадр — в своей пропорции по ширине секции, прижат к НИЗУ (12.11.2026):
+     спираль внизу кадра продолжается в небе блока 2, а тот кроется 1:1.
+     Раньше был cover по выросшей секции (578 при 768 против 423 у кадра) с
+     прижатием вправо и сдвигом 5px — кадр укрупнялся в 1.37 раза, и спираль
+     на стыке уезжала от своего продолжения. Сверху свободные ~155px — заливка
+     секции #07070c (тон верха кадра), край кадра растушёван маской. */
+  .method-hero-bg { left: 0; right: 0; }
+  .method-hero-bg img {
+    top: auto !important; bottom: 0 !important;
+    height: auto !important;
+    aspect-ratio: 1440 / 800;
+    object-fit: fill !important;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 20%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 20%);
+  }
 
   /* «Пол» мелкого текста: те же селекторы и значения, что в блоке
      планшет-ландшафт 1024–1279, но в vw (F/1024·100vw) — на любой ширине
@@ -24488,7 +24502,10 @@ html:has(.shop)::-webkit-scrollbar { width: 0; height: 0; }
   transition: background 0.3s;
 }
 .home-reviews-cta:hover { background: #4a2e00; }
-@media (max-width: 768px) {
+/* Кнопка во всю колонку — только телефон (≤699, как и прочие мобильные
+   правила «Отзывов»): на планшете 700–768 84vw давали кнопку 645px во всю
+   ширину экрана (11.11.2026); там работает десктопный размер 220×51. */
+@media (max-width: 699px) {
   .home-reviews-cta { width: 84vw; margin-top: 7.4667vw; }
 }
 
@@ -25105,9 +25122,12 @@ html:has(.shop)::-webkit-scrollbar { width: 0; height: 0; }
    поднят до 14px@1024, а колонка осталась макетной (27%) — первый абзац рос до
    7 строк и наезжал на второй. Колонка шире, второй абзац ниже. */
 @media (min-width: 768px) and (max-width: 1279px) {
+  /* 11.11.2026: при 34% правый край строки уходил на 53% ширины и ложился
+     на край подиума под кристаллом (он с ~46%) — колонка 31%, край на 48%.
+     Первый абзац на RU от этого на строку длиннее, второй опущен до 67%. */
   .method-m9-p1,
-  .method-m9-p2 { width: 34%; }
-  .method-m9-p2 { top: 64%; }
+  .method-m9-p2 { width: 31%; }
+  .method-m9-p2 { top: 67%; }
 }
 
 /* «Метод», десктоп и планшет: стык «Не требует веры» → «Где применяется»
@@ -25654,7 +25674,7 @@ html:has(.shop)::-webkit-scrollbar { width: 0; height: 0; }
   .method #s12.s12-figma.s12-home .s12-social { gap: 44px; }
   .method #s12.s12-figma.s12-home .s12-social__link,
   .method #s12.s12-figma.s12-home .s12-social__link img { width: 40px; height: 40px; }
-  .method #s12.s12-figma.s12-home .s12-h-copy { font-size: 15px; }
+  .method #s12.s12-figma.s12-home .s12-h-copy { font-size: 16px; }
 }
 
 /* Окно отзыва на лежачем телефоне (высота ≤459): шапка с аватаром и кавычкой
@@ -25670,4 +25690,198 @@ html:has(.shop)::-webkit-scrollbar { width: 0; height: 0; }
   .review-lightbox__quote { display: none; }
   .review-lightbox__text p { font-size: 14px; line-height: 1.6; }
   .review-lightbox__close { top: 10px; right: 10px; width: 36px; height: 36px; font-size: 24px; }
+}
+
+/* ── Подвал главной на остальных страницах — лежачий телефон (≤768 ландшафт).
+   11.11.2026 подвал главной (`.s12-home`, макет 201:2378, 1440×664) включён
+   везде, кроме магазина, «Первой ступени» и «Академии». В портрете и на
+   десктопе он совпадает с главной сам (сверено диффом стилей на 375/768/1440),
+   а в ландшафте страницы жили на правилах СТАРОГО подвала:
+   — «Об Анне» уже на сетке 1440 + zoom (`.about-pg`), но с пропорцией 1440/495;
+   — «Консультация», «Наставничество» — блок `:is(.academy, …)` с 1440/495 и
+     мелкими кеглями без zoom (колонки навигации налезали на копирайт);
+   — «Оферта», «Политика», «Спасибо» — мобильный подвал вместо десктопного.
+   Делаем как на главной и «Методе»: десктопная раскладка на сетке 1440 и zoom
+   под ширину экрана; внутри zoom px — это px макета. Главная, «Об Анне» и
+   «Метод» уже в zoom-контексте и исключены (иначе zoom умножится). */
+@media (max-width: 768px) and (orientation: landscape) {
+  .about-pg .s12-footer.s12-figma.s12-home { aspect-ratio: 1440 / 664 !important; }
+  .about-pg #s12.s12-figma.s12-home .s12-h-nav { display: flex !important; }
+
+  #s12.s12-figma.s12-home:not(.home #s12):not(.about-pg #s12):not(.method #s12) {
+    width: 1440px;
+    zoom: calc(100vw / 1440px);
+    aspect-ratio: 1440 / 664 !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  #s12.s12-home:not(.home #s12):not(.about-pg #s12):not(.method #s12) .desktop-only { display: block !important; }
+  #s12.s12-home:not(.home #s12):not(.about-pg #s12):not(.method #s12) .mobile-only { display: none !important; }
+  #s12.s12-home:not(.home #s12):not(.about-pg #s12):not(.method #s12) .s12-headline-block,
+  #s12.s12-home:not(.home #s12):not(.about-pg #s12):not(.method #s12) .s12-currency-block { display: flex !important; flex-direction: column; }
+  #s12.s12-home:not(.home #s12):not(.about-pg #s12):not(.method #s12) .s12-social,
+  #s12.s12-home:not(.home #s12):not(.about-pg #s12):not(.method #s12) .s12-h-nav { display: flex !important; }
+  /* верхнее затемнение подвала главной (высоту 30.27% даёт общее правило s12-home) */
+  #s12.s12-figma.s12-home:not(.home #s12):not(.about-pg #s12):not(.method #s12)::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 30.27%;
+    pointer-events: none; z-index: 1;
+    background: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0) 100%);
+  }
+  /* кегли и зазоры прежнего landscape-подвала — обратно к макету */
+  #s12.s12-figma.s12-home:not(.home #s12):not(.about-pg #s12):not(.method #s12) .s12-headline,
+  #s12.s12-figma.s12-home:not(.home #s12):not(.about-pg #s12):not(.method #s12) .s12-currency-title { font-size: 28px; line-height: 1; }
+  #s12.s12-figma.s12-home:not(.home #s12):not(.about-pg #s12):not(.method #s12) .s12-tagline { font-size: 16px; line-height: 1; }
+  #s12.s12-figma.s12-home:not(.home #s12):not(.about-pg #s12):not(.method #s12) .s12-currency-body { font-size: 16px; }
+  #s12.s12-figma.s12-home:not(.home #s12):not(.about-pg #s12):not(.method #s12) .s12-headline-block { gap: 20px; }
+  #s12.s12-figma.s12-home:not(.home #s12):not(.about-pg #s12):not(.method #s12) .s12-currency-block { gap: 9px; }
+  #s12.s12-figma.s12-home:not(.home #s12):not(.about-pg #s12):not(.method #s12) .s12-social { gap: 44px; }
+  #s12.s12-figma.s12-home:not(.home #s12):not(.about-pg #s12):not(.method #s12) .s12-social__link,
+  #s12.s12-figma.s12-home:not(.home #s12):not(.about-pg #s12):not(.method #s12) .s12-social__link img { width: 40px; height: 40px; }
+  #s12.s12-figma.s12-home:not(.home #s12):not(.about-pg #s12):not(.method #s12) .s12-h-copy { font-size: 16px; }   /* как у главной в ландшафте */
+}
+
+/* «Метод», «Какие изменения» на планшете (768–1279, 11.11.2026): секция
+   залочена на 1440/810, а кегли планшета (14px@1024, 10.5 на 768) крупнее
+   пропорции — на RU карточка вылезала за низ секции на 57–73px, и следующий
+   блок резал её текст. Ужатие кегля не спасает (RU не влезал и на 8.8px),
+   поэтому секция растёт по карточке: та в потоке с полями макета (74 сверху),
+   а высота не меньше пропорции 1440/810. Кадр — cover на всю секцию. */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .method-m7 {
+    aspect-ratio: auto;
+    min-height: 56.25vw;                 /* 810/1440 */
+    padding: 5.139vw 0 5.556vw;          /* 74 сверху, 80 снизу (от 1440) */
+    box-sizing: border-box;
+    display: flex; align-items: flex-start; justify-content: center;
+  }
+  .method-m7-inner { position: relative; inset: auto; width: 100%; }
+  .method-m7-card { position: relative; left: auto; top: auto; margin: 0 auto; }
+  /* Кадр в своей пропорции (без укрупнения cover) двумя копиями: верхняя
+     прижата к верху — небо продолжает блок 2 (12.11.2026: при одной копии,
+     прижатой к низу, верх кадра обрезался и небо рвалось линией на стыке),
+     нижняя прижата к низу — руины продолжаются в «Чем отличается». Верхняя
+     гаснет маской на нижних 40%, сквозь неё проступает нижняя (сдвиг копий
+     ≤130px, колонны вертикальные — двоения не видно). */
+  .method-m7-bg img {
+    height: auto !important;
+    aspect-ratio: 1440 / 810;
+    object-fit: fill !important;
+  }
+  .method-m7-bg img.method-m7-bg-top {
+    top: 0 !important; bottom: auto !important; z-index: 1;
+    -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+  }
+  .method-m7-bg img.method-m7-bg-low {
+    display: block; top: auto !important; bottom: 0 !important;
+  }
+}
+
+/* «Метод», стык hero → блок 2 (12.11.2026): светлая волосяная линия во всю
+   ширину на десктопе, планшете и в ландшафте. Шов на дробном пикселе, кадр
+   блока 2 снапится к целому, и в щель просвечивала светлая подложка секции
+   #efe6d5. Как у m7: нахлёст 1px и прозрачная подложка. На портрете
+   телефона у блока свой градиент, правило его не касается. */
+@media (min-width: 768px), (orientation: landscape) {
+  .method-m2 { background: transparent; margin-top: -1px; }   /* нахлёст 1px + прозрачная подложка: дробная кромка кадра смешивается с кадром hero под ней, а не с заливкой (тёмная заливка давала тёмную линию на оранжевом небе) */
+}
+
+
+/* «Метод», «Отзывы» → «Принципы» на планшете (12.11.2026): шов на дробном
+   пикселе, сквозь него просвечивала чёрная подложка «Отзывов» тёмной
+   строкой во всю ширину (на 1024: −25 по яркости). Нахлёст 1px — заливка
+   «Принципов» в тон кадра её закрывает. Сам шов резкий, как на десктопе. */
+@media (min-width: 768px) {
+  .home-reviews--method + .method-m3 { margin-top: -1px; }
+}
+
+/* «Метод», планшет 768–1439 — «Отзывы» и FAQ в пропорции десктопа
+   (12.11.2026, просьба заказчика «блок отзывы очень большой, и FAQ»).
+   Остальные блоки страницы на планшете ужимаются вместе с шириной (кадры
+   в пропорции 1440), а эти два — общие компоненты с кеглями в px и clamp:
+   на 768 «Отзывы» были 806px (на 1440 — 853), FAQ 520–681. Тот же приём,
+   что в ландшафте телефона: сетка 1440 + zoom под ширину экрана, внутри
+   px десктопа 1:1 (vw внутри zoom считается от реального экрана и мельчил
+   бы вдвое). На 1440 zoom = 1 — десктоп не меняется. */
+@media (min-width: 768px) and (max-width: 1439px) {
+  .method .home-reviews--method,
+  .method #s-faq.method-faq { width: 1440px; zoom: calc(100vw / 1440px); }
+
+  .method .home-reviews--method { padding: 100px 0 97px; }
+  .method .home-reviews--method::before { height: 340px; }
+  .method .home-reviews--method .home-reviews-inner { width: 78.47%; }
+  .method .home-reviews--method .home-reviews-title { font-size: 46.08px; line-height: 1.12; }
+  .method .home-reviews--method .home-reviews-subtitle { font-size: 18px; }
+  .method .home-reviews--method .reviews-marquee { margin-top: 40px; -webkit-mask-image: none; mask-image: none; }
+  .method .home-reviews--method .reviews-scroller { overflow: visible; }
+  .method .home-reviews--method .reviews-track { width: 100%; gap: 30px; padding: 0; }
+  .method .home-reviews--method .review-card {
+    flex: 1 1 0; width: auto; height: 420px;
+    padding: 27px 24px 20px;
+  }
+  .method .home-reviews--method .review-card__quote { height: 30px; font-size: 63px; line-height: 0.48; margin-bottom: 12px; }
+  .method .home-reviews--method .review-card__body { flex: 0 0 250px; }
+  .method .home-reviews--method .review-card__text { font-size: 15.4944px; line-height: 24.9925px; }
+  .method .home-reviews--method .review-card__more { font-size: 12.5px; margin-top: 12px; }
+  .method .home-reviews--method .review-card__foot { margin-top: 12px; padding-top: 6px; }
+  .method .home-reviews--method .review-card__avatar { width: 35px; height: 35px; font-size: 18px; }
+  .method .home-reviews--method .review-card__author { font-size: 15px; }
+  .method .home-reviews--method .review-card__verified { font-size: 12.75px; }
+  .method .home-reviews--method .reviews-pager { display: none; }
+  .method .home-reviews--method .home-reviews-cta {
+    width: 295px; min-width: 220px; height: 51px; padding: 0;
+    margin-top: 69px; font-size: 16px;
+  }
+
+  .method #s-faq.method-faq .faq-bg { display: block; height: 100%; }
+  .method #s-faq.method-faq .faq-inner { max-width: 780px; padding: 80px 0 93px; box-sizing: content-box; margin: 0 auto; }
+  .method #s-faq.method-faq .faq-title { font-size: 44px; line-height: 1.1; margin-bottom: 52px; }
+  .method #s-faq.method-faq .faq-item__icon { width: 20px; height: 20px; }
+  .method #s-faq.method-faq .faq-item__a { padding-bottom: 24px; }
+}
+
+/* «Метод», планшет 768–1279 — кнопки в пропорции десктопа (12.11.2026).
+   История: сначала выровняли по кнопке hero (у hero кегль с пределом 13px,
+   у прочих — чистая доля ширины: на 768 hero 217×27 / 13px, прочие 156×27 /
+   8.5px), затем ширину дважды просили «немного больше» (240 → 265), затем
+   «как в десктопе, адаптируй под планшет». Десктоп — 295×51, кегль 16
+   (вторая кнопка hero 14.72, поле 30.72). Здесь та же пропорция от ширины
+   265 (×0.898): 265×46, кегль 14.4 / 13.2, поле 27.6. Высота и кегль в px —
+   не тают вместе с шириной, как раньше (27px на 768). С ~1293px ширина
+   переходит на 20.49vw, но блок кончается на 1279 — дальше десктоп.
+   Ландшафт телефона (высота ≤459) живёт на своих правилах. */
+@media (min-width: 768px) and (max-width: 1279px) and (min-height: 460px) {
+  .method-hero-btn,
+  .method-m4-btn, .method-m5-btn, .method-m6-btn,
+  .method-m8-btn, .method-m9-btn {
+    width: auto;
+    min-width: max(20.49vw, 265px);
+    height: 46px;
+    padding: 0 20px;
+    font-size: 14.37px;                 /* 16 × 265/295 */
+  }
+  .method-hero-btn--ghost,
+  .method-m9-btn--ghost {
+    min-width: 0;
+    padding: 0 27.6px;                  /* 30.72 × 0.898 */
+  }
+  .method-hero-btn--ghost { font-size: 13.22px; }   /* 14.72 × 0.898 */
+  /* «О Мастере» под отзывами: секция в zoom-сетке 1440 — кнопку из неё
+     выводим обратным zoom, чтобы мерить в px экрана. */
+  .method .home-reviews--method .home-reviews-cta {
+    zoom: calc(1440px / 100vw);
+    width: auto;
+    min-width: max(20.49vw, 265px);
+    height: 46px;
+    padding: 0 20px;
+    margin-top: 4.7917vw;               /* 69/1440 */
+    font-size: 14.37px;
+  }
+  /* Вторая кнопка «Не требует веры» встаёт за первой с зазором 12.44, как в
+     hero (иначе выросшая первая наезжала на неё). */
+  .method-m9-btn--ghost { left: calc(19.861% + max(20.49vw, 265px) + 12.44px); }
+  /* «Обучение методу» — ниже на 8px (просьба заказчика): кнопка выросла
+     до 46px, и на 768 над ней оставалось 8px до карточки, под ней 24.
+     Стало 16/16 на 768, 23/39 на 1024, 50/54 на 1180. */
+  .method-m8-btn { top: calc(84.13% + 8px); }
 }

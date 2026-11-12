@@ -266,7 +266,7 @@ export default function MethodPage() {
               <a href={localizePath('/consultation', lang)} className="method-hero-btn">
                 {tr('method_btn_try')}
               </a>
-              <a href={localizePath('/shop', lang)} className="method-hero-btn method-hero-btn--ghost">
+              <a href={`${localizePath('/shop', lang)}?price=free`} className="method-hero-btn method-hero-btn--ghost">
                 {tr('method_btn_free')}
               </a>
             </div>
@@ -314,7 +314,7 @@ export default function MethodPage() {
             ))}
           </div>
           <a className="mh-btn" href={localizePath('/consultation', lang)}>{tr('method_btn_try')}</a>
-          <a className="mh-btn mh-btn--ghost" href={localizePath('/shop', lang)}>{tr('method_btn_free')}</a>
+          <a className="mh-btn mh-btn--ghost" href={`${localizePath('/shop', lang)}?price=free`}>{tr('method_btn_free')}</a>
           <p className="mh-author">{tr('method_author_line').replace(' · ', '\n')}</p>
         </div>
       </section>
@@ -405,6 +405,19 @@ export default function MethodPage() {
             fill
             sizes="(max-width: 767px) 1px, 100vw"
             quality={75}
+            className="method-m7-bg-top"
+            style={{ objectFit: 'cover' }}
+          />
+          {/* Планшет 768–1279: секция выше кадра (растёт по карточке). Верхняя
+              копия прижата к верху — стык с блоком 2, нижняя к низу — стык с
+              «Чем отличается»; между ними верхняя гаснет маской. */}
+          <Image
+            src="/images/backgrounds/method-ruins-v1.jpg"
+            alt=""
+            fill
+            sizes="(min-width: 768px) and (max-width: 1279px) 100vw, 1px"
+            quality={75}
+            className="method-m7-bg-low"
             style={{ objectFit: 'cover' }}
           />
         </div>
@@ -1129,9 +1142,7 @@ export default function MethodPage() {
           />
           <a
             className="method-m11-link method-m11-l3"
-            href="https://drive.google.com/drive/folders/1V5KF6JG-TGjbRFOk_Y0n7wxdmd0SG49V"
-            target="_blank"
-            rel="noopener noreferrer"
+            href={`${localizePath('/shop', lang)}?price=free`}
             aria-label={tr('method_b11_card3')}
           />
         </div>
@@ -1157,7 +1168,7 @@ export default function MethodPage() {
           {([
             { key: 'method_b11_card1', icon: 'person', href: localizePath('/consultation', lang), ext: false },
             { key: 'method_b11_card2', icon: 'academy', href: localizePath('/academy', lang), ext: false },
-            { key: 'method_b11_card3', icon: 'doc', href: 'https://drive.google.com/drive/folders/1V5KF6JG-TGjbRFOk_Y0n7wxdmd0SG49V', ext: true },
+            { key: 'method_b11_card3', icon: 'doc', href: `${localizePath('/shop', lang)}?price=free`, ext: false },   /* магазин, «Бесплатные» (11.11.2026; был Google Drive) */
           ] as { key: TranslationKey; icon: string; href: string; ext: boolean }[]).map((c, i) => (
             <a
               key={c.key}
