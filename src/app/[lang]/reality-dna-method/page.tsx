@@ -800,7 +800,7 @@ export default function MethodPage() {
             <p className="m4n-q">{renderRich(tr('method_b4_q'))}</p>
             <div className="m4n-box">
               <p className="m4n-func">{renderRich(tr('method_b4_func'))}</p>
-              <p className="m4n-box-t"><span className="m4n-box-ic" aria-hidden="true">?</span>{renderRich(tr('method_b4_box'))}</p>
+              <p className="m4n-box-t"><span className="m4n-box-ic" aria-hidden="true">?</span><span className="m4n-box-tx">{renderRich(tr('method_b4_box'))}</span></p>
             </div>
             <a href={localizePath('/first-stage', lang)} className="m4n-btn">{tr('method_btn_enter')}</a>
           </div>
