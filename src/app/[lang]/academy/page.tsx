@@ -50,7 +50,7 @@ export default function AcademyPage() {
             src="/images/academy/hero-bg.jpg"
             alt=""
             fill
-            sizes="100vw"
+            sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px"
             priority
             quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
@@ -63,7 +63,7 @@ export default function AcademyPage() {
             src="/images/academy/hero-m-bg.jpg"
             alt=""
             fill
-            sizes="100vw"
+            sizes="(max-width: 768px) and (orientation: portrait) 100vw, 1px"
             priority
             quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
@@ -97,7 +97,7 @@ export default function AcademyPage() {
             src="/images/academy/about-d-bg.jpg"
             alt=""
             fill
-            sizes="100vw"
+            sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px"
             quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
@@ -108,7 +108,7 @@ export default function AcademyPage() {
             src="/images/academy/about-m-bg.jpg"
             alt=""
             fill
-            sizes="100vw"
+            sizes="(max-width: 768px) and (orientation: portrait) 100vw, 1px"
             quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
@@ -186,7 +186,7 @@ export default function AcademyPage() {
             src="/images/academy/ri-d-bg.jpg"
             alt=""
             fill
-            sizes="100vw"
+            sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px"
             quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
@@ -197,7 +197,7 @@ export default function AcademyPage() {
             src="/images/academy/ri-m-bg.jpg"
             alt=""
             fill
-            sizes="100vw"
+            sizes="(max-width: 768px) and (orientation: portrait) 100vw, 1px"
             quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
@@ -236,7 +236,7 @@ export default function AcademyPage() {
             src="/images/academy/study-d-bg.jpg"
             alt=""
             fill
-            sizes="100vw"
+            sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px"
             quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
@@ -247,7 +247,7 @@ export default function AcademyPage() {
             src="/images/academy/study-m-bg.jpg"
             alt=""
             fill
-            sizes="100vw"
+            sizes="(max-width: 768px) and (orientation: portrait) 100vw, 1px"
             quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
@@ -313,7 +313,7 @@ export default function AcademyPage() {
             src="/images/academy/whatif-d-bg.jpg"
             alt=""
             fill
-            sizes="100vw"
+            sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px"
             quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
@@ -324,7 +324,7 @@ export default function AcademyPage() {
             src="/images/academy/whatif-m-bg.jpg"
             alt=""
             fill
-            sizes="100vw"
+            sizes="(max-width: 768px) and (orientation: portrait) 100vw, 1px"
             quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
@@ -377,7 +377,7 @@ export default function AcademyPage() {
             src="/images/academy/result-d-bg.jpg"
             alt=""
             fill
-            sizes="100vw"
+            sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px"
             quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
@@ -388,7 +388,7 @@ export default function AcademyPage() {
             src="/images/academy/result-m-bg.jpg"
             alt=""
             fill
-            sizes="100vw"
+            sizes="(max-width: 768px) and (orientation: portrait) 100vw, 1px"
             quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
@@ -462,7 +462,7 @@ export default function AcademyPage() {
             src="/images/academy/forwho-d-bg.jpg"
             alt=""
             fill
-            sizes="100vw"
+            sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px"
             quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
@@ -473,7 +473,7 @@ export default function AcademyPage() {
             src="/images/academy/forwho-m-bg.jpg"
             alt=""
             fill
-            sizes="100vw"
+            sizes="(max-width: 768px) and (orientation: portrait) 100vw, 1px"
             quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
@@ -516,7 +516,7 @@ export default function AcademyPage() {
             src="/images/academy/condition-bg.jpg"
             alt=""
             fill
-            sizes="100vw"
+            sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px"
             quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
@@ -527,7 +527,7 @@ export default function AcademyPage() {
             src="/images/academy/condition-m-bg.jpg"
             alt=""
             fill
-            sizes="100vw"
+            sizes="(max-width: 768px) and (orientation: portrait) 100vw, 1px"
             quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
@@ -550,7 +550,7 @@ export default function AcademyPage() {
             src="/images/academy/step1-bg.jpg"
             alt=""
             fill
-            sizes="100vw"
+            sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px"
             quality={75}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
@@ -561,7 +561,7 @@ export default function AcademyPage() {
             src="/images/academy/step1-m-bg.jpg"
             alt=""
             fill
-            sizes="100vw"
+            sizes="(max-width: 768px) and (orientation: portrait) 100vw, 1px"
             quality={75}
             style={{ objectFit: 'cover', objectPosition: 'bottom' }}
           />

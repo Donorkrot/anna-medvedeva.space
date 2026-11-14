@@ -71,7 +71,7 @@ export default function FirstStagePage() {
             src="/images/first-stage/hero-bg.jpg"
             alt=""
             fill
-            sizes="100vw"
+            sizes="(min-width: 769px) 100vw, 1px"
             priority
             quality={70}
             style={{ objectFit: 'cover', objectPosition: 'center' }}
@@ -83,7 +83,7 @@ export default function FirstStagePage() {
             src="/images/first-stage/hero-m-bg.jpg"
             alt=""
             fill
-            sizes="100vw"
+            sizes="(max-width: 768px) 100vw, 1px"
             priority
             quality={70}
             style={{ objectFit: 'cover', objectPosition: 'center' }}

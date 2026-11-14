@@ -24,6 +24,15 @@ const KIND_LABEL: Record<ShopProductKind, string> = {
   book: 'книга',
 };
 
+/**
+ * Страницы товаров пререндерятся статически (14.11.2026, скорость): без этого
+ * маршрут был динамическим (ƒ) и каждая страница рендерилась на запрос.
+ * Неизвестный slug по-прежнему отдаёт notFound() — dynamicParams не трогаем.
+ */
+export function generateStaticParams() {
+  return Object.keys(SHOP_LANDINGS).map((slug) => ({ slug }));
+}
+
 export async function generateMetadata({
   params,
 }: {

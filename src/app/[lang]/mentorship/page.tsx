@@ -404,12 +404,12 @@ export default function MentorshipPage() {
           />
           <Image
             className="m8-bg-m"
-            src="/images/backgrounds/mentorship-block8-mobile-v2.png"
+            src="/images/backgrounds/mentorship-block8-mobile-v3.webp"
             alt=""
             fill
             sizes="100vw"
             quality={100}
-            unoptimized  /* AVIF-энкодер dev-сервера вечно виснет на этом PNG → фон не грузился */
+            unoptimized  /* AVIF-энкодер dev-сервера висел на PNG-версии; v3 — WebP q90 (963 → 86 КБ, 14.11.2026), отдаётся как есть */
             style={{ objectFit: 'cover' }}
           />
         </div>

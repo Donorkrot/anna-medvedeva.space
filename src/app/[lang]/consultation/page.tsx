@@ -63,7 +63,7 @@ export default function ConsultationPage() {
                   src={v("/images/backgrounds/consultation/c1-bg.jpg")}
                   alt=""
                   fill
-                  sizes="100vw"
+                  sizes="(min-width: 769px) 100vw, (orientation: landscape) 100vw, 1px"
                   style={{ objectFit: 'cover', objectPosition: 'center center' }}
                   quality={75}
                   priority
@@ -74,7 +74,7 @@ export default function ConsultationPage() {
                   src={v("/images/backgrounds/consultation/c1-photo.jpg")}
                   alt={tr('a11y_anna_alt')}
                   fill
-                  sizes="(max-width: 768px) 100vw, 37vw"
+                  sizes="(min-width: 769px) 37vw, (orientation: landscape) 37vw, 1px"
                   style={{ objectFit: 'cover', objectPosition: 'center bottom' }}
                   quality={75}
                 />
@@ -137,7 +137,7 @@ export default function ConsultationPage() {
                   src={v("/images/backgrounds/consultation/c1-bg.jpg")}
                   alt=""
                   fill
-                  sizes="(max-width: 768px) 100vw, 100vw"
+                  sizes="(max-width: 768px) and (orientation: portrait) 100vw, 1px"
                   style={{ objectFit: 'cover', objectPosition: 'center top' }}
                   quality={95}
                   priority
@@ -148,7 +148,7 @@ export default function ConsultationPage() {
                   src={v("/images/backgrounds/consultation/c1-photo.jpg")}
                   alt={tr('a11y_anna_alt')}
                   fill
-                  sizes="(max-width: 768px) 100vw, 100vw"
+                  sizes="(max-width: 768px) and (orientation: portrait) 100vw, 1px"
                   style={{ objectFit: 'cover', objectPosition: 'center bottom' }}
                   quality={95}
                   priority
